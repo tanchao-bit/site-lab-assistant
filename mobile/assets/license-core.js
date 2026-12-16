@@ -1,0 +1,12 @@
+(()=>{'use strict';const enc=new TextEncoder();
+const b64=a=>{const bytes=new Uint8Array(a);let text='';for(let i=0;i<bytes.length;i+=4096)text+=String.fromCharCode(...bytes.subarray(i,i+4096));return btoa(text).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');};
+const un64=s=>Uint8Array.from(atob(s.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0));
+const normalize=s=>String(s).trim().toUpperCase().replace(/^JC[-\s]?/,'').replace(/[\s-]/g,'');
+function device(s){const n=normalize(s);if(!/^[A-F0-9]{32}$/.test(n))throw Error('设备码不完整，请重新复制');return n;}
+function format(s){return 'JC-'+device(s).match(/.{4}/g).join('-');}
+function payload(code){return 'JC1.'+JC_AUTHORITY.keyId+'.'+device(code)+'.PERMANENT';}
+async function sign(privateKey,code){const key=await crypto.subtle.importKey('jwk',privateKey,{name:'ECDSA',namedCurve:'P-256'},false,['sign']);const text=payload(code),sig=await crypto.subtle.sign({name:'ECDSA',hash:'SHA-256'},key,enc.encode(text));return text+'.'+b64(sig);}
+async function verify(token,code){try{const p=String(token).replace(/\s/g,'').split('.');if(p.length!==5||p.slice(0,4).join('.')!==payload(code))return false;const key=await crypto.subtle.importKey('jwk',JC_AUTHORITY.publicKey,{name:'ECDSA',namedCurve:'P-256'},false,['verify']);return await crypto.subtle.verify({name:'ECDSA',hash:'SHA-256'},key,un64(p[4]),enc.encode(p.slice(0,4).join('.')));}catch{return false;}}
+async function encrypt(value,password){const salt=crypto.getRandomValues(new Uint8Array(16)),iv=crypto.getRandomValues(new Uint8Array(12)),base=await crypto.subtle.importKey('raw',enc.encode(password),'PBKDF2',false,['deriveKey']),key=await crypto.subtle.deriveKey({name:'PBKDF2',hash:'SHA-256',salt,iterations:210000},base,{name:'AES-GCM',length:256},false,['encrypt']);return{format:'jc-owner-vault',version:1,salt:b64(salt),iv:b64(iv),data:b64(await crypto.subtle.encrypt({name:'AES-GCM',iv},key,enc.encode(JSON.stringify(value))))};}
+async function decrypt(v,password){if(v?.format!=='jc-owner-vault'||v.version!==1)throw Error('请选择有效的授权备份');try{const base=await crypto.subtle.importKey('raw',enc.encode(password),'PBKDF2',false,['deriveKey']),key=await crypto.subtle.deriveKey({name:'PBKDF2',hash:'SHA-256',salt:un64(v.salt),iterations:210000},base,{name:'AES-GCM',length:256},false,['decrypt']);return JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:un64(v.iv)},key,un64(v.data))));}catch{throw Error('密码不正确或备份已损坏');}}
+window.JCLicenseCore={device,format,sign,verify,encrypt,decrypt};})();

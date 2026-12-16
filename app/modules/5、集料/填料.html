@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head><script src="../../assets/file-bridge.js"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<title>填料试验综合软件</title>
+<style>
+:root{--green:#126b54;--deep:#164f42;--mint:#e8f5f0;--line:#cbdcd5;--bg:#f3f7f5;--orange:#e58a22;--red:#c83d3d;--text:#17342d;--muted:#64756f}
+*{box-sizing:border-box}body{margin:0;font-family:"Microsoft YaHei",Arial,sans-serif;color:var(--text);background:var(--bg);font-size:15px}button,input,select,textarea{font:inherit}button{cursor:pointer}.app-head{position:sticky;top:0;z-index:20;background:linear-gradient(120deg,#164f42,#0f7054);color:#fff;padding:12px 18px;box-shadow:0 4px 14px #0002}.head-row{display:flex;align-items:center;gap:12px;max-width:1500px;margin:auto}.logo{width:48px;height:48px;display:grid;place-items:center;border-radius:13px;background:#f1b844;color:#17473b;font-size:26px;font-weight:900}.title{flex:1}.title h1{font-size:22px;margin:0 0 4px}.title small{opacity:.82}.actions{display:flex;gap:8px;flex-wrap:wrap}.actions button,.btn{border:1px solid #ffffff66;border-radius:10px;padding:10px 15px;background:#ffffff10;color:#fff;font-weight:700}.actions button.primary{background:#e68a23;border-color:#e68a23}.shell{max-width:1500px;margin:auto}.tabs{position:sticky;top:73px;z-index:18;background:#fff;border:1px solid var(--line);border-top:0;display:flex;gap:5px;padding:8px;overflow-x:auto;scrollbar-width:thin}.tab{flex:0 0 auto;border:0;background:#fff;color:#455c55;border-radius:10px;padding:10px 15px;white-space:nowrap}.tab.active{background:var(--mint);color:var(--green);font-weight:800}.tab.hidden{display:none}.main{padding:16px}.page{display:none}.page.active{display:block}.card{background:#fff;border:1px solid var(--line);border-radius:15px;margin-bottom:15px;overflow:hidden;box-shadow:0 2px 8px #17342d0b}.card-head{padding:14px 16px;border-bottom:1px solid #dce8e3;background:linear-gradient(90deg,#f7fbf9,#fff);display:flex;align-items:center;justify-content:space-between;gap:10px}.card-head h2,.card-head h3{margin:0}.card-body{padding:15px}.grid{display:grid;grid-template-columns:repeat(4,minmax(150px,1fr));gap:12px}.grid.two{grid-template-columns:repeat(2,minmax(180px,1fr))}.field label{display:block;font-size:13px;font-weight:700;margin:0 0 6px}.field input,.field select,.field textarea{width:100%;border:1px solid #bdcec7;border-radius:9px;padding:10px;background:#fff;color:var(--text);min-height:42px}.field textarea{min-height:82px;resize:vertical}.note{background:#eef7f3;border-left:4px solid var(--green);border-radius:8px;padding:10px 12px;line-height:1.65;color:#45635a;margin:10px 0}.warn{background:#fff5e8;border-color:#dc8b25}.danger{background:#fff0f0;border-color:var(--red);color:#9c2727}.choices{display:flex;flex-wrap:wrap;gap:9px}.check{display:flex;align-items:center;gap:7px;padding:9px 12px;border:1px solid var(--line);border-radius:9px;background:#fff}.check:has(input:checked){border-color:#62a98f;background:var(--mint);color:var(--green);font-weight:700}.table-wrap{overflow:auto;border:1px solid var(--line);border-radius:11px}.data-table{border-collapse:collapse;width:100%;min-width:720px;background:#fff}.data-table.compact{min-width:580px}.data-table th,.data-table td{border:1px solid #d1dfda;padding:7px 6px;text-align:center;vertical-align:middle}.data-table th{background:#eef6f3;font-size:13px}.data-table input,.data-table select{width:100%;min-width:66px;border:1px solid #bfd0ca;border-radius:6px;padding:7px;text-align:center;background:#fff}.calc{font-weight:700;color:#116a52}.status{display:inline-block;border-radius:99px;padding:4px 10px;font-weight:800}.pass{background:#e2f6ea;color:#08733e}.fail{background:#fde7e7;color:#b22e2e}.pending{background:#eef1f0;color:#697873}.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:12px}.metric{padding:12px;border:1px solid var(--line);border-radius:11px;background:#f8fbfa;min-height:78px}.metric span{display:block;color:var(--muted);font-size:13px}.metric strong{display:block;color:var(--green);font-size:22px;margin-top:5px}.canvas-wrap{border:1px solid var(--line);border-radius:12px;padding:8px;background:#fff;margin-top:12px}.canvas-wrap canvas{display:block;width:100%;height:330px}.split{display:grid;grid-template-columns:1fr 1fr;gap:12px}.subcard{border:1px solid var(--line);border-radius:12px;padding:12px}.subcard h3{margin:0 0 10px;color:var(--green)}.btnbar{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}.btn{color:var(--green);background:var(--mint);border-color:#b8d9cd}.btn.solid{color:#fff;background:var(--green);border-color:var(--green)}.btn.red{color:#a32828;background:#fff0f0;border-color:#efbaba}.modal{display:none;position:fixed;inset:0;z-index:100;background:#0008;padding:20px;align-items:center;justify-content:center}.modal.open{display:flex}.dialog{background:#fff;width:min(680px,100%);max-height:90vh;overflow:auto;border-radius:16px;padding:18px}.dialog h2{margin-top:0}.history-item{border:1px solid var(--line);border-radius:10px;padding:12px;margin:8px 0;display:flex;gap:10px;align-items:center}.history-item .info{flex:1}.report-sheet{width:210mm;min-height:297mm;margin:auto;background:#fff;padding:13mm 12mm;color:#111}.report-sheet h1{text-align:center;font-size:24px;margin:0 0 12px}.report-meta{width:100%;border-collapse:collapse;margin-bottom:8px}.report-meta td{border:1px solid #222;padding:7px}.report-table{width:100%;border-collapse:collapse;table-layout:fixed}.report-table th,.report-table td{border:1px solid #111;padding:7px 5px;text-align:center;line-height:1.35;word-break:break-word}.report-table th{background:#f2f2f2}.report-foot{font-size:12px;margin-top:10px;color:#555}.hide{display:none!important}
+@media(max-width:760px){body{font-size:14px}.app-head{padding:9px 10px}.logo{width:42px;height:42px}.title h1{font-size:18px}.title small{display:none}.head-row{align-items:flex-start;flex-wrap:wrap}.title{padding-top:7px}.actions{width:100%;display:grid;grid-template-columns:repeat(5,1fr);gap:5px}.actions button{padding:8px 3px;font-size:12px}.tabs{top:110px;padding:6px}.tab{padding:9px 11px}.main{padding:9px}.card-head,.card-body{padding:11px}.grid,.grid.two{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.field input,.field select{padding:9px 7px}.split{grid-template-columns:1fr}.metrics{grid-template-columns:repeat(2,1fr)}.metric{min-height:68px}.metric strong{font-size:19px}.table-wrap{overflow:visible}.data-table,.data-table.compact{min-width:0;table-layout:fixed;font-size:12px}.data-table th,.data-table td{padding:5px 2px;word-break:break-word}.data-table input,.data-table select{min-width:0;padding:6px 2px;font-size:12px}.canvas-wrap canvas{height:260px}.report-sheet{width:100%;min-height:0;padding:8px}.report-sheet h1{font-size:19px}.report-table{font-size:11px}.report-table th,.report-table td{padding:5px 2px}.report-meta{font-size:12px}.report-meta td{padding:5px}.choices{gap:6px}.check{padding:7px 8px;font-size:12px}}
+@media(max-width:420px){.actions button{font-size:11px}.grid,.grid.two{grid-template-columns:1fr 1fr}.data-table{font-size:10.5px}.data-table input{font-size:11px}.canvas-wrap canvas{height:230px}}
+@media print{body{background:#fff}.app-head,.tabs,.no-print,.modal{display:none!important}.main{padding:0}.page{display:none!important}#reportPage{display:block!important}.card{border:0;box-shadow:none;margin:0}.card-head{display:none}.card-body{padding:0}.report-sheet{width:100%;min-height:0;padding:7mm 8mm}.report-sheet h1{font-size:21px;margin-bottom:8px}.report-meta td{padding:5px}.report-table{font-size:11px}.report-table th,.report-table td{padding:5px 3px}.report-table tr{break-inside:avoid;page-break-inside:avoid}@page{size:A4 portrait;margin:7mm}}
+.selection-grid{display:grid;grid-template-columns:repeat(3,minmax(220px,1fr));gap:10px}.selection-grid .check{min-height:54px;padding:12px 16px}.selection-grid input[type=checkbox],.report-param input[type=checkbox]{width:19px;height:19px;accent-color:var(--green);flex:0 0 auto}.report-config{margin-top:16px;padding-top:14px;border-top:12px solid var(--bg)}.config-hint{color:var(--muted);font-size:13px;margin:-4px 0 10px}.report-tools{display:flex;align-items:center;gap:8px;flex-wrap:wrap;background:#f4f8f6;border:1px solid var(--line);border-radius:11px;padding:10px;margin-bottom:10px}.report-param-grid{display:grid;grid-template-columns:repeat(3,minmax(240px,1fr));gap:10px}.report-param{border:1px solid var(--line);border-radius:11px;background:#fff;padding:10px}.report-param-head{display:flex;align-items:center;gap:8px;font-weight:700;margin-bottom:8px}.req-caption{display:block;font-size:11px;color:var(--muted);margin:0 0 4px}.req-box{width:100%;border:1px solid #bed1ca;border-radius:7px;padding:8px 10px;color:#27483f;background:#fff}.req-box:focus{outline:2px solid #93c8b5;border-color:#5a9f86}.grade-reqs{display:grid;grid-template-columns:repeat(3,1fr);gap:5px}.grade-reqs .req-box{padding:7px 5px;text-align:center}@media(max-width:760px){.selection-grid,.report-param-grid{grid-template-columns:1fr}.selection-grid .check{min-height:48px}.report-config{border-top-width:8px}.grade-reqs{grid-template-columns:repeat(3,minmax(0,1fr))}.report-tools{gap:5px}.report-tools .btn{padding:8px 10px}}
+.liquid-chart-wrap{margin-top:10px;padding:7px}.liquid-chart-wrap canvas{height:230px}@media(max-width:760px){.liquid-chart-wrap canvas{height:210px}}
+</style>
+<link rel="stylesheet" href="../../assets/module.css"><script defer src="../../assets/module-bridge.js"></script><script defer src="../../assets/module-ux.js"></script><link rel="stylesheet" href="../../assets/module-ux.css"></head>
+<body>
+<header class="app-head"><div class="head-row"><div class="logo">填</div><div class="title"><h1>填料试验综合软件</h1><small>JTG 3432—2024 · 填料质量检验与报告</small></div><div class="actions no-print"><button class="primary" id="exampleBtn">载入示例</button><button id="draftBtn">暂存</button><button id="saveBtn">保存</button><button id="historyBtn">历史</button><button id="printBtn">打印报告</button></div></div></header>
+<div class="shell">
+<nav class="tabs no-print" id="tabs">
+ <button class="tab active" data-page="setupPage">试验选择</button>
+ <button class="tab test-tab" data-test="gradation" data-page="gradationPage">筛分</button>
+ <button class="tab test-tab" data-test="density" data-page="densityPage">密度</button>
+ <button class="tab test-tab" data-test="moisture" data-page="moisturePage">含水率</button>
+ <button class="tab test-tab" data-test="hydrophilic" data-page="hydrophilicPage">亲水系数</button>
+ <button class="tab test-tab" data-test="stability" data-page="stabilityPage">安定性</button>
+ <button class="tab test-tab" data-test="plasticity" data-page="plasticityPage">液塑限</button>
+ <button class="tab" data-page="reportPage">检测报告</button>
+</nav>
+<main class="main">
+<section class="page active" id="setupPage">
+ <div class="card"><div class="card-head"><h2>1 基本信息与试验选择</h2><span>编号、方法和技术要求联动</span></div><div class="card-body">
+  <div class="grid">
+   <div class="field"><label>填料编号</label><input id="sampleNo"><div class="btnbar"><button class="btn" id="nextNo">生成下一个编号</button></div></div>
+   <div class="field"><label>取样位置</label><input id="sampleLocation" placeholder="如：拌和站矿粉仓"></div>
+   <div class="field"><label>填料类型</label><select id="fillerType"><option>矿粉</option><option>水泥</option><option>消石灰</option><option>粉煤灰</option><option>回收粉</option><option>自定义</option></select></div>
+   <div class="field"><label>公路等级</label><select id="roadClass"><option value="high">高速公路、一级公路</option><option value="other">其他等级公路</option></select></div>
+  </div>
+  <div class="note">试验依据统一为《公路工程集料试验规程》JTG 3432—2024；质量判定按 JTG F40—2004 表4.10.1，并随公路等级自动切换。</div>
+  <h3>选择需要开展的试验</h3><div class="selection-grid" id="testChoices">
+   <label class="check"><input type="checkbox" data-testcheck="gradation" checked>筛分</label><label class="check"><input type="checkbox" data-testcheck="density" checked>密度</label><label class="check"><input type="checkbox" data-testcheck="moisture" checked>含水率</label><label class="check"><input type="checkbox" data-testcheck="hydrophilic" checked>亲水系数</label><label class="check"><input type="checkbox" data-testcheck="stability" checked>安定性</label><label class="check"><input type="checkbox" data-testcheck="plasticity" checked>液塑限及塑性指数</label>
+  </div>
+  <div class="report-config"><h3>报告参数选择</h3><div class="config-hint">只勾选需要出现在报告中的参数；下方技术要求已按规范联动，也可直接手动修改。填“—”时仅报告检测值，不作符合性判定。</div>
+   <div class="report-tools"><button class="btn" id="selectAll">全选参数</button><button class="btn" id="clearAll">全部取消</button><button class="btn" id="resetRequirements">恢复规范要求</button><span>技术要求修改后，报告和结果判定同步采用修改值。</span></div>
+   <div class="report-param-grid" id="reportChoices">
+    <div class="report-param" data-rtest="gradation"><label class="report-param-head"><input type="checkbox" data-report="gradation" checked>颗粒级配</label><span class="req-caption">0.60 / 0.15 / 0.075mm通过率要求</span><div class="grade-reqs"><input class="req-box" id="reqGrad06"><input class="req-box" id="reqGrad015"><input class="req-box" id="reqGrad0075"></div></div>
+    <div class="report-param" data-rtest="density"><label class="report-param-head"><input type="checkbox" data-report="density" checked>表观密度</label><span class="req-caption">技术要求</span><input class="req-box" id="reqDensity"></div>
+    <div class="report-param" data-rtest="density"><label class="report-param-head"><input type="checkbox" data-report="relative" checked>表观相对密度</label><span class="req-caption">技术要求</span><input class="req-box" id="reqRelative" value="—"></div>
+    <div class="report-param" data-rtest="moisture"><label class="report-param-head"><input type="checkbox" data-report="moisture" checked>含水率</label><span class="req-caption">技术要求</span><input class="req-box" id="reqMoisture"></div>
+    <div class="report-param" data-rtest="hydrophilic"><label class="report-param-head"><input type="checkbox" data-report="hydrophilic" checked>亲水系数</label><span class="req-caption">技术要求</span><input class="req-box" id="reqHydrophilic"></div>
+    <div class="report-param" data-rtest="stability"><label class="report-param-head"><input type="checkbox" data-report="stability" checked>加热安定性</label><span class="req-caption">技术要求</span><input class="req-box" id="reqStability"></div>
+    <div class="report-param" data-rtest="plasticity"><label class="report-param-head"><input type="checkbox" data-report="liquid" checked>液限 wL</label><span class="req-caption">技术要求</span><input class="req-box" id="reqLiquid" value="—"></div>
+    <div class="report-param" data-rtest="plasticity"><label class="report-param-head"><input type="checkbox" data-report="plastic" checked>塑限 wp</label><span class="req-caption">技术要求</span><input class="req-box" id="reqPlastic" value="—"></div>
+    <div class="report-param" data-rtest="plasticity"><label class="report-param-head"><input type="checkbox" data-report="pi" checked>塑性指数 Ip</label><span class="req-caption">技术要求</span><input class="req-box" id="reqPi"></div>
+   </div>
+  </div>
+ </div></div>
+</section>
+
+
+<section class="page" id="gradationPage">
+ <div class="card"><div class="card-head"><h2>2 填料筛分试验</h2><span id="gradMethodBadge">T 0351 水洗法</span></div><div class="card-body">
+  <div class="grid"><div class="field"><label>筛分方法</label><select id="gradMethod"><option value="wash">T 0351—2000 水洗法</option><option value="vacuum">T 0356—2024 负压筛法</option></select></div><div class="field"><label>试验日期</label><input type="date" id="gradDate"></div><div class="field"><label>试验次数</label><select id="gradCount"><option value="2">2次（规范平行试验）</option><option value="1">1次</option></select></div></div>
+  <div class="note" id="gradNote"></div><div id="gradationTables"></div>
+  <div class="metrics"><div class="metric"><span>0.6mm平均通过率</span><strong id="gp06">—</strong></div><div class="metric"><span>0.15mm平均通过率</span><strong id="gp015">—</strong></div><div class="metric"><span>0.075mm平均通过率</span><strong id="gp0075">—</strong></div><div class="metric"><span>级配判定</span><strong id="gradStatus">待检测</strong></div></div>
+  <div class="canvas-wrap"><canvas id="gradationChart"></canvas></div>
+ </div></div>
+</section>
+
+<section class="page" id="densityPage">
+ <div class="card"><div class="card-head"><h2>3 填料密度试验</h2><span>T 0352—2024 李氏比重瓶法</span></div><div class="card-body">
+  <div class="grid"><div class="field"><label>试验日期</label><input type="date" id="densityDate"></div><div class="field"><label>浸液</label><select id="densityLiquid"><option>水或去离子水</option><option>精制煤油</option></select></div><div class="field"><label>恒温水浴 / 水密度</label><input value="23±0.5℃ / 0.99756g/cm³" readonly></div></div>
+  <div class="note">称量转移前、后盛样器具与试样的质量，实际试样质量由软件相减；表观密度精确至0.001g/cm³，两次密度差不得超过0.02g/cm³。</div>
+  <div class="table-wrap"><table class="data-table compact"><thead><tr><th>次数</th><th>转移前器具+试样 m₁(g)</th><th>转移后器具+残余 m₂(g)</th><th>初读数 V₁(mL)</th><th>终读数 V₂(mL)</th><th>试样质量(g)</th><th>表观密度(g/cm³)</th><th>表观相对密度</th></tr></thead><tbody>
+   <tr><td>1</td><td><input id="d_m11" type="number" step="0.001"></td><td><input id="d_m21" type="number" step="0.001"></td><td><input id="d_v11" type="number" step="0.01"></td><td><input id="d_v21" type="number" step="0.01"></td><td class="calc" id="d_mass1">—</td><td class="calc" id="d_rho1">—</td><td class="calc" id="d_rel1">—</td></tr>
+   <tr><td>2</td><td><input id="d_m12" type="number" step="0.001"></td><td><input id="d_m22" type="number" step="0.001"></td><td><input id="d_v12" type="number" step="0.01"></td><td><input id="d_v22" type="number" step="0.01"></td><td class="calc" id="d_mass2">—</td><td class="calc" id="d_rho2">—</td><td class="calc" id="d_rel2">—</td></tr>
+  </tbody></table></div>
+  <div class="metrics"><div class="metric"><span>平均表观密度</span><strong id="densityAvg">—</strong><small id="densityDiff"></small></div><div class="metric"><span>平均表观相对密度</span><strong id="relativeAvg">—</strong></div><div class="metric"><span>技术要求</span><strong id="densityReq">≥2.50</strong></div><div class="metric"><span>结果判定</span><strong id="densityStatus">待检测</strong></div></div>
+ </div></div>
+</section>
+
+<section class="page" id="moisturePage">
+ <div class="card"><div class="card-head"><h2>4 填料含水率试验</h2><span>T 0359—2024 烘干法</span></div><div class="card-body">
+  <div class="grid two"><div class="field"><label>试验日期</label><input type="date" id="moistureDate"></div></div>
+  <div class="note">每份试样约100g；含水率精确至0.1%，两次平行差经修约后不得超过0.5%。</div>
+  <div class="table-wrap"><table class="data-table compact"><thead><tr><th>次数</th><th>容器质量 m₁(g)</th><th>烘干前试样+容器 m₂(g)</th><th>烘干后试样+容器 m₃(g)</th><th>水分质量(g)</th><th>干试样质量(g)</th><th>含水率(%)</th></tr></thead><tbody>
+   <tr><td>1</td><td><input id="w_m11" type="number" step="0.01"></td><td><input id="w_m21" type="number" step="0.01"></td><td><input id="w_m31" type="number" step="0.01"></td><td class="calc" id="w_water1">—</td><td class="calc" id="w_dry1">—</td><td class="calc" id="w_val1">—</td></tr>
+   <tr><td>2</td><td><input id="w_m12" type="number" step="0.01"></td><td><input id="w_m22" type="number" step="0.01"></td><td><input id="w_m32" type="number" step="0.01"></td><td class="calc" id="w_water2">—</td><td class="calc" id="w_dry2">—</td><td class="calc" id="w_val2">—</td></tr>
+  </tbody></table></div>
+  <div class="metrics"><div class="metric"><span>平均含水率</span><strong id="moistureAvg">—</strong><small id="moistureDiff"></small></div><div class="metric"><span>技术要求</span><strong id="moistureReq">≤1.0%</strong></div><div class="metric"><span>平行结果</span><strong id="moistureParallel">待检测</strong></div><div class="metric"><span>结果判定</span><strong id="moistureStatus">待检测</strong></div></div>
+ </div></div>
+</section>
+
+<section class="page" id="hydrophilicPage">
+ <div class="card"><div class="card-head"><h2>5 填料亲水系数试验</h2><span>T 0353—2000</span></div><div class="card-body">
+  <div class="grid two"><div class="field"><label>试验日期</label><input type="date" id="hydroDate"></div></div>
+  <div class="note">分别取两份水中沉淀体积与两份煤油中沉淀体积，均以连续两次相隔12h体积不变时为准；亲水系数按两组平均体积之比计算，精确至0.1。</div>
+  <div class="table-wrap"><table class="data-table compact"><thead><tr><th>编号</th><th>水中沉淀体积 V<sub>B</sub>(mL)</th><th>煤油中沉淀体积 V<sub>H</sub>(mL)</th><th>单组比值（辅助）</th></tr></thead><tbody><tr><td>1</td><td><input id="h_vb1" type="number" step="0.1"></td><td><input id="h_vh1" type="number" step="0.1"></td><td class="calc" id="h_ratio1">—</td></tr><tr><td>2</td><td><input id="h_vb2" type="number" step="0.1"></td><td><input id="h_vh2" type="number" step="0.1"></td><td class="calc" id="h_ratio2">—</td></tr></tbody></table></div>
+  <div class="metrics"><div class="metric"><span>水中平均体积</span><strong id="hydroWaterAvg">—</strong></div><div class="metric"><span>煤油中平均体积</span><strong id="hydroOilAvg">—</strong></div><div class="metric"><span>亲水系数</span><strong id="hydroAvg">—</strong><small id="hydroReq">技术要求&lt;1</small></div><div class="metric"><span>结果判定</span><strong id="hydroStatus">待检测</strong></div></div>
+ </div></div>
+</section>
+
+<section class="page" id="stabilityPage">
+ <div class="card"><div class="card-head"><h2>6 填料加热安定性试验</h2><span>T 0355—2000</span></div><div class="card-body">
+  <div class="grid"><div class="field"><label>试验日期</label><input type="date" id="stabilityDate"></div><div class="field"><label>矿粉质量(g)</label><input type="number" step="0.1" id="stabilityMass"></div><div class="field"><label>加热温度</label><input value="200℃" readonly></div><div class="field"><label>观察结论</label><select id="stabilityResult"><option value="">请选择</option><option>加热后无明显颜色变化</option><option>加热后颜色有明显变化</option></select></div></div>
+  <div class="grid two" style="margin-top:12px"><div class="field"><label>加热前颜色/外观</label><input id="stabilityBefore"></div><div class="field"><label>加热后颜色变化情况</label><textarea id="stabilityAfter"></textarea></div></div>
+  <div class="note">将试样边加热边搅拌至200℃，停止加热、冷却后观察颜色变化；规范要求记录实测情况，不设置数值合格限。</div>
+  <div class="metrics"><div class="metric"><span>安定性记录</span><strong id="stabilityDisplay">待检测</strong></div></div>
+ </div></div>
+</section>
+
+<section class="page" id="plasticityPage">
+ <div class="card"><div class="card-head"><h2>7 填料液限、塑限与塑性指数</h2><span>T 0354—2024</span></div><div class="card-body">
+  <div class="grid"><div class="field"><label>试验日期</label><input type="date" id="plasticityDate"></div><div class="field"><label>液限试验次数</label><select id="liquidCount"><option value="2">2次平行试验</option><option value="1">1次试验</option></select></div><div class="field"><label>液限方法</label><input value="T 0170 碟式液限仪法" readonly></div><div class="field"><label>塑限方法</label><input value="T 0119 滚搓法" readonly></div><div class="field"><label>试样状态</label><select id="plasticMode"><option value="normal">可测液限和塑限</option><option value="nonplastic">无塑性（无法测出）</option></select></div></div>
+  <div class="note">按T 0354：液限采用碟式液限仪法、塑限采用滚搓法。每次液限至少布置3个点，25击以上和以下各有测点，以含水率—击数对数关系取25击对应液限；不得用液塑限联合测定仪替代。</div>
+  <div id="plasticNormal">
+   <div class="split" id="liquidTests"></div>
+   <h3>塑限滚搓法原始称量</h3><div class="table-wrap"><table class="data-table compact"><thead><tr><th>次数</th><th>盒质量(g)</th><th>盒+湿试样(g)</th><th>盒+干试样(g)</th><th>塑限含水率(%)</th></tr></thead><tbody><tr><td>1</td><td><input id="p_box1" type="number" step="0.01"></td><td><input id="p_wet1" type="number" step="0.01"></td><td><input id="p_dry1" type="number" step="0.01"></td><td class="calc" id="p_wp1">—</td></tr><tr id="pRow2"><td>2</td><td><input id="p_box2" type="number" step="0.01"></td><td><input id="p_wet2" type="number" step="0.01"></td><td><input id="p_dry2" type="number" step="0.01"></td><td class="calc" id="p_wp2">—</td></tr></tbody></table></div>
+  </div>
+  <div class="metrics"><div class="metric"><span>平均液限 wL</span><strong id="liquidAvg">—</strong><small id="liquidDiff"></small></div><div class="metric"><span>平均塑限 wp</span><strong id="plasticAvg">—</strong></div><div class="metric"><span>塑性指数 Ip</span><strong id="piValue">—</strong><small id="piReq">技术要求&lt;4</small></div><div class="metric"><span>结果判定</span><strong id="piStatus">待检测</strong></div></div>
+ </div></div>
+</section>
+
+<section class="page" id="reportPage">
+ <div class="card"><div class="card-body"><div class="report-sheet" id="reportSheet"></div></div></div>
+</section>
+</main></div>
+
+<div class="modal" id="historyModal"><div class="dialog"><h2>历史记录</h2><div id="historyList"></div><div class="btnbar"><button class="btn" id="closeHistory">关闭</button></div></div></div>
+<script>
+'use strict';
+const $=id=>document.getElementById(id), $$=s=>[...document.querySelectorAll(s)];
+const today=()=>new Date(Date.now()-new Date().getTimezoneOffset()*60000).toISOString().slice(0,10);
+function bankRound(value,dec=0){if(!Number.isFinite(value))return NaN;const f=10**dec,n=value*f,fl=Math.floor(n),r=n-fl,eps=1e-10;let z;if(r>0.5+eps)z=fl+1;else if(r<0.5-eps)z=fl;else z=fl%2===0?fl:fl+1;return z/f}
+const n=id=>{const v=parseFloat($(id)?.value);return Number.isFinite(v)?v:NaN};
+const fmt=(v,d=1,unit='')=>Number.isFinite(v)?bankRound(v,d).toFixed(d)+unit:'—';
+const avg=a=>{const b=a.filter(Number.isFinite);return b.length?b.reduce((x,y)=>x+y,0)/b.length:NaN};
+function setText(id,text,cls){const e=$(id);if(!e)return;e.textContent=text;if(cls)e.className=cls}
+function resultClass(ok){return ok===null?'pending':ok?'pass':'fail'}
+const TESTS=['gradation','density','moisture','hydrophilic','stability','plasticity'];
+const SIEVES=['0.6','0.3','0.15','0.075'];
+const DRAFT_KEY='fillerComprehensiveDraftV1',HISTORY_KEY='fillerComprehensiveHistoryV1';
+let results={};
+let requirementsReady=false,requirementsContext='',requirementsUpdating=false;
+
+function requirementDefaults(){const high=$('roadClass').value==='high';return {reqGrad06:'100',reqGrad015:'90～100',reqGrad0075:(high?'75':'70')+'～100',reqDensity:'≥'+(high?'2.50':'2.45')+' g/cm³',reqRelative:'—',reqMoisture:'≤1.0%',reqHydrophilic:'<1.0',reqStability:'实测记录',reqLiquid:'—',reqPlastic:'—',reqPi:'<4'}}
+function applyRequirementDefaults(force=false){const ctx=$('roadClass').value;if(!force&&requirementsReady&&requirementsContext===ctx)return;requirementsUpdating=true;const d=requirementDefaults();Object.entries(d).forEach(([id,v])=>{if($(id))$(id).value=v});requirementsReady=true;requirementsContext=ctx;requirementsUpdating=false}
+function markRequirementsContext(){requirementsReady=true;requirementsContext=$('roadClass').value}
+function reqText(id,fallback='—'){const v=$(id)?.value?.trim();return v||fallback}
+function parseRequirement(text){let s=String(text||'').trim();if(!s||s==='—'||s==='-'||/实测|记录|无要求/.test(s))return null;const nums=(s.match(/-?\d+(?:\.\d+)?/g)||[]).map(Number);if(!nums.length)return null;if(/[～~至]/.test(s)&&nums.length>=2)return {type:'range',a:nums[0],b:nums[1]};if(/≥|＞=|>=/.test(s))return {type:'min',a:nums[0]};if(/≤|＜=|<=/.test(s))return {type:'max',a:nums[0]};if(/>|＞/.test(s))return {type:'gt',a:nums[0]};if(/<|＜/.test(s))return {type:'lt',a:nums[0]};if(nums.length>=2&&/\d\s*-\s*\d/.test(s))return {type:'range',a:nums[0],b:nums[1]};return {type:'equal',a:nums[0]}}
+function meetsRequirement(value,text){if(!Number.isFinite(value))return null;const r=parseRequirement(text);if(!r)return null;if(r.type==='min')return value>=r.a-1e-9;if(r.type==='gt')return value>r.a;if(r.type==='max')return value<=r.a+1e-9;if(r.type==='lt')return value<r.a;if(r.type==='range')return value>=Math.min(r.a,r.b)-1e-9&&value<=Math.max(r.a,r.b)+1e-9;if(r.type==='equal')return Math.abs(value-r.a)<1e-9;return null}
+
+function defaultNo(){const ym=today().slice(0,7).replace('-','');return `YP-${ym}-TL-001`}
+function nextSampleNo(){const current=$('sampleNo').value||defaultNo(),m=current.match(/^(.*?)(\d{3})$/);let prefix=m?m[1]:`YP-${today().slice(0,7).replace('-','')}-TL-`,num=m?+m[2]:0;const used=new Set(loadHistory().map(x=>x.sampleNo));do{num++}while(used.has(prefix+String(num).padStart(3,'0')));$('sampleNo').value=prefix+String(num).padStart(3,'0');calcAll()}
+function syncSelection(){TESTS.forEach(t=>{const on=document.querySelector(`[data-testcheck="${t}"]`)?.checked;document.querySelector(`[data-test="${t}"]`)?.classList.toggle('hidden',!on);$$(`[data-rtest="${t}"]`).forEach(e=>e.classList.toggle('hide',!on))});}
+function showPage(id){$$('.page').forEach(p=>p.classList.toggle('active',p.id===id));$$('.tab').forEach(t=>t.classList.toggle('active',t.dataset.page===id));if(id==='reportPage')renderReport();if(id==='gradationPage')drawGradation();if(id==='plasticityPage')drawLiquid();window.scrollTo({top:0,behavior:'smooth'})}
+$$('.tab').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));
+$$('[data-testcheck]').forEach(c=>c.addEventListener('change',()=>{syncSelection();calcAll()}));
+$('selectAll').onclick=()=>{$$('[data-report]').forEach(x=>x.checked=true);calcAll()};
+$('clearAll').onclick=()=>{$$('[data-report]').forEach(x=>x.checked=false);calcAll()};
+$('resetRequirements').onclick=()=>{applyRequirementDefaults(true);calcAll()};
+$('nextNo').onclick=nextSampleNo;
+
+function renderGradationInputs(){const method=$('gradMethod').value,count=+$('gradCount').value;let h='';if(method==='wash'){
+ h='<div class="table-wrap"><table class="data-table"><thead><tr><th rowspan="2">筛孔(mm)</th>';
+ for(let k=1;k<=count;k++)h+=`<th colspan="4">第${k}次</th>`;h+='<th rowspan="2">平均通过率(%)</th><th rowspan="2">技术要求(%)</th></tr><tr>';
+ for(let k=1;k<=count;k++)h+='<th>筛上质量(g)</th><th>分计筛余(%)</th><th>累计筛余(%)</th><th>通过率(%)</th>';h+='</tr></thead><tbody>';
+ SIEVES.forEach((s,i)=>{h+=`<tr><th>${s}</th>`;for(let k=1;k<=count;k++)h+=`<td><input type="number" step="0.01" id="g_r${k}_${i}"></td><td class="calc" id="g_p${k}_${i}">—</td><td class="calc" id="g_c${k}_${i}">—</td><td class="calc" id="g_pass${k}_${i}">—</td>`;h+=`<td class="calc" id="g_avg_${i}">—</td><td id="g_req_${i}">—</td></tr>`});
+ h+='<tr><th>原试样干质量</th>';for(let k=1;k<=count;k++)h+=`<td colspan="4"><input type="number" step="0.01" id="g_m0_${k}" placeholder="约100g"></td>`;h+='<td colspan="2">—</td></tr><tr><th>&lt;0.075mm质量</th>';for(let k=1;k<=count;k++)h+=`<td colspan="4" class="calc" id="g_pan_${k}">—</td>`;h+='<td colspan="2">由原质量减各筛筛余</td></tr></tbody></table></div>';
+ }else{
+ h='<div class="table-wrap"><table class="data-table"><thead><tr><th>筛孔(mm)</th>';for(let k=1;k<=count;k++)h+=`<th>第${k}次筛上质量(g)</th><th>第${k}次筛余率(%)</th><th>第${k}次通过率(%)</th>`;h+='<th>平均通过率(%)</th><th>技术要求(%)</th></tr></thead><tbody>';
+ SIEVES.forEach((s,i)=>{h+=`<tr><th>${s}</th>`;for(let k=1;k<=count;k++)h+=`<td><input type="number" step="0.01" id="v_r${k}_${i}"></td><td class="calc" id="v_rate${k}_${i}">—</td><td class="calc" id="g_pass${k}_${i}">—</td>`;h+=`<td class="calc" id="g_avg_${i}">—</td><td id="g_req_${i}">—</td></tr>`});h+='<tr><th>筛分前干试样质量</th>';for(let k=1;k<=count;k++)h+=`<td colspan="3"><input type="number" step="0.01" id="v_m0_${k}" placeholder="约50g"></td>`;h+='<td colspan="2">同一份试样由0.075mm起逐筛</td></tr></tbody></table></div>';
+ }
+ $('gradationTables').innerHTML=h;$$('#gradationTables input').forEach(e=>e.addEventListener('input',calcAll));updateGradMethodText();calcAll()
+}
+function updateGradMethodText(){const vacuum=$('gradMethod').value==='vacuum';$('gradMethodBadge').textContent=vacuum?'T 0356 负压筛法':'T 0351 水洗法';$('gradNote').textContent=vacuum?'负压筛法每个筛孔使用独立试样，逐筛测得筛余；两次平均通过率精确至0.1%，重复性允许误差2%。':'水洗法以约100g烘干试样进行平行试验；软件按原干质量和各筛筛余计算分计、累计筛余及通过率，两次平均精确至0.1%，重复性允许误差2%。'}
+function autoGradMethod(){const type=$('fillerType').value;if(['水泥','消石灰','粉煤灰','回收粉'].includes(type))$('gradMethod').value='vacuum';updateGradMethodText();renderGradationInputs();autoDensityLiquid()}
+function autoDensityLiquid(){const t=$('fillerType').value;$('densityLiquid').value=['水泥','消石灰','粉煤灰','回收粉'].includes(t)?'精制煤油':'水或去离子水'}
+
+function calcGradation(){const method=$('gradMethod').value,count=+$('gradCount').value,all=[];for(let k=1;k<=count;k++){let passes=[];if(method==='wash'){const m=n(`g_m0_${k}`);let cum=0;SIEVES.forEach((s,i)=>{const r=n(`g_r${k}_${i}`);let p=NaN,pass=NaN;if(Number.isFinite(m)&&m>0&&Number.isFinite(r)){p=r/m*100;cum+=p;pass=100-cum}setText(`g_p${k}_${i}`,fmt(p,2));setText(`g_c${k}_${i}`,fmt(Number.isFinite(p)?cum:NaN,2));setText(`g_pass${k}_${i}`,fmt(pass,2));passes[i]=pass});const sum=SIEVES.reduce((z,s,i)=>z+(Number.isFinite(n(`g_r${k}_${i}`))?n(`g_r${k}_${i}`):0),0);setText(`g_pan_${k}`,Number.isFinite(m)?fmt(m-sum,2,' g'):'—')}else{const m=n(`v_m0_${k}`);SIEVES.forEach((s,i)=>{const r=n(`v_r${k}_${i}`),rate=Number.isFinite(m)&&m>0&&Number.isFinite(r)?r/m*100:NaN,pass=Number.isFinite(rate)?100-rate:NaN;setText(`v_rate${k}_${i}`,fmt(rate,2));setText(`g_pass${k}_${i}`,fmt(pass,2));passes[i]=pass})}all.push(passes)}
+ const reqTexts=[reqText('reqGrad06'),'—',reqText('reqGrad015'),reqText('reqGrad0075')],averages=[];SIEVES.forEach((s,i)=>{const vals=all.map(a=>a[i]).filter(Number.isFinite),a=vals.length===count?avg(vals):NaN;averages[i]=a;setText(`g_avg_${i}`,fmt(a,1));$('g_req_'+i).textContent=reqTexts[i];if(vals.length===2&&Math.abs(bankRound(vals[0],1)-bankRound(vals[1],1))>2)$('g_avg_'+i).innerHTML=fmt(a,1)+'<br><small style="color:#b22e2e">平行差超2%</small>'});let complete=[0,2,3].every(i=>Number.isFinite(averages[i]));let checks=[0,2,3].map(i=>meetsRequirement(averages[i],reqTexts[i])),pass=checks.every(x=>x!==false);let parallel=all.length<2||SIEVES.every((s,i)=>!Number.isFinite(all[0][i])||!Number.isFinite(all[1][i])||Math.abs(bankRound(all[0][i],1)-bankRound(all[1][i],1))<=2);const ok=complete?(pass&&parallel):null;setText('gp06',fmt(averages[0],1,'%'));setText('gp015',fmt(averages[2],1,'%'));setText('gp0075',fmt(averages[3],1,'%'));setText('gradStatus',ok===null?'待检测':ok?'合格':'不合格',resultClass(ok));results.gradation={averages,ok,parallel,complete,checks};drawGradation()}
+
+function calcDensity(){const vals=[],rels=[];for(let k=1;k<=2;k++){const mass=n(`d_m1${k}`)-n(`d_m2${k}`),dv=n(`d_v2${k}`)-n(`d_v1${k}`),rho=Number.isFinite(mass)&&Number.isFinite(dv)&&mass>0&&dv>0?mass/dv:NaN,rel=rho/0.99756;setText(`d_mass${k}`,fmt(mass,3));setText(`d_rho${k}`,fmt(rho,3));setText(`d_rel${k}`,fmt(rel,3));vals.push(rho);rels.push(rel)}const a=vals.every(Number.isFinite)?avg(vals):NaN,ar=rels.every(Number.isFinite)?avg(rels):NaN,diff=vals.every(Number.isFinite)?Math.abs(bankRound(vals[0],3)-bankRound(vals[1],3)):NaN,parallel=Number.isFinite(diff)?diff<=.02+1e-9:null,reqOk=meetsRequirement(a,reqText('reqDensity')),ok=Number.isFinite(a)?reqOk!==false&&parallel:null;setText('densityAvg',fmt(a,3,' g/cm³'));setText('relativeAvg',fmt(ar,3));setText('densityReq',reqText('reqDensity'));setText('densityStatus',ok===null?'待检测':ok?'合格':'不合格',resultClass(ok));$('densityDiff').textContent=Number.isFinite(diff)?`平行差 ${fmt(diff,3)}，要求≤0.020`:'—';$('densityDiff').style.color=parallel===false?'#b22e2e':'';results.density={avg:a,relative:ar,diff,parallel,ok,reqOk}}
+function waterContent(prefix,k){const m1=n(`${prefix}_m1${k}`),m2=n(`${prefix}_m2${k}`),m3=n(`${prefix}_m3${k}`);return Number.isFinite(m1)&&Number.isFinite(m2)&&Number.isFinite(m3)&&m3>m1?(m2-m3)/(m3-m1)*100:NaN}
+function calcMoisture(){const vals=[];for(let k=1;k<=2;k++){const m1=n(`w_m1${k}`),m2=n(`w_m2${k}`),m3=n(`w_m3${k}`),v=waterContent('w',k);vals.push(v);setText(`w_water${k}`,fmt(m2-m3,2));setText(`w_dry${k}`,fmt(m3-m1,2));setText(`w_val${k}`,fmt(v,1))}const rounded=vals.map(v=>bankRound(v,1)),a=vals.every(Number.isFinite)?bankRound(avg(vals),1):NaN,diff=vals.every(Number.isFinite)?Math.abs(rounded[0]-rounded[1]):NaN,parallel=Number.isFinite(diff)?diff<=.5+1e-9:null,reqOk=meetsRequirement(a,reqText('reqMoisture')),ok=Number.isFinite(a)?reqOk!==false&&parallel:null;setText('moistureAvg',fmt(a,1,'%'));setText('moistureParallel',parallel===null?'待检测':parallel?'符合':'应重试',resultClass(parallel));setText('moistureStatus',ok===null?'待检测':ok?'合格':'不合格',resultClass(ok));$('moistureDiff').textContent=Number.isFinite(diff)?`修约后平行差 ${fmt(diff,1)}%`:'—';results.moisture={avg:a,diff,parallel,ok,reqOk}}
+function calcHydro(){const vb=[n('h_vb1'),n('h_vb2')],vh=[n('h_vh1'),n('h_vh2')];for(let k=0;k<2;k++)setText(`h_ratio${k+1}`,fmt(vb[k]/vh[k],2));const ab=vb.every(Number.isFinite)?avg(vb):NaN,ah=vh.every(Number.isFinite)?avg(vh):NaN,eta=Number.isFinite(ab)&&Number.isFinite(ah)&&ah>0?bankRound(ab/ah,1):NaN,reqOk=meetsRequirement(eta,reqText('reqHydrophilic')),ok=Number.isFinite(eta)?reqOk!==false:null;setText('hydroWaterAvg',fmt(ab,1,' mL'));setText('hydroOilAvg',fmt(ah,1,' mL'));setText('hydroAvg',fmt(eta,1));setText('hydroStatus',ok===null?'待检测':ok?'合格':'不合格',resultClass(ok));results.hydrophilic={avg:eta,ok,reqOk}}
+function calcStability(){const val=$('stabilityResult').value,complete=!!val&&Number.isFinite(n('stabilityMass')),ok=complete?val.includes('无明显'):null;setText('stabilityDisplay',complete?val:'待检测',resultClass(ok));results.stability={value:val,detail:$('stabilityAfter').value,ok,complete}}
+
+function liquidTable(test){let h=`<div class="subcard"><h3>第${test}次液限${+$('liquidCount').value===2?'平行':''}试验</h3><div class="table-wrap"><table class="data-table compact"><thead><tr><th>点</th><th>击数N</th><th>盒质量(g)</th><th>盒+湿样(g)</th><th>盒+干样(g)</th><th>含水率(%)</th></tr></thead><tbody>`;for(let j=1;j<=3;j++)h+=`<tr><td>${j}</td><td><input type="number" step="1" id="l_n${test}_${j}"></td><td><input type="number" step="0.01" id="l_b${test}_${j}"></td><td><input type="number" step="0.01" id="l_w${test}_${j}"></td><td><input type="number" step="0.01" id="l_d${test}_${j}"></td><td class="calc" id="l_wc${test}_${j}">—</td></tr>`;return h+`</tbody></table></div><div class="metric" style="margin-top:10px"><span>曲线25击对应液限</span><strong id="l_result${test}">—</strong><small id="l_check${test}"></small></div><div class="canvas-wrap liquid-chart-wrap"><canvas id="liquidChart${test}"></canvas></div></div>`}
+function renderLiquidTests(skipCalc=false){const count=+$('liquidCount').value;$('liquidTests').innerHTML=Array.from({length:count},(_,i)=>liquidTable(i+1)).join('');$('liquidTests').classList.toggle('split',count===2);$('pRow2')?.classList.toggle('hide',count===1);$$('#liquidTests input').forEach(e=>e.addEventListener('input',calcAll));if(!skipCalc)calcAll()}
+function linearFit(xs,ys){const m=avg(xs),my=avg(ys),den=xs.reduce((s,x)=>s+(x-m)**2,0);if(!den)return null;const b=xs.reduce((s,x,i)=>s+(x-m)*(ys[i]-my),0)/den,a=my-b*m;return {a,b,predict:x=>a+b*x}}
+function calcLiquid(){const count=+$('liquidCount').value;if($('plasticMode').value==='nonplastic'){results.plasticity={nonplastic:true,wl:NaN,wp:NaN,ip:'无塑性',ok:true};setText('liquidAvg','无法测出');setText('plasticAvg','无法测出');setText('piValue','无塑性');setText('piStatus','按无塑性报告','pass');$('plasticNormal').classList.add('hide');drawLiquid();return}$('plasticNormal').classList.remove('hide');const liquids=[],fits=[];for(let t=1;t<=count;t++){const xs=[],ys=[];for(let j=1;j<=3;j++){const N=n(`l_n${t}_${j}`),box=n(`l_b${t}_${j}`),wet=n(`l_w${t}_${j}`),dry=n(`l_d${t}_${j}`),wc=Number.isFinite(box)&&Number.isFinite(wet)&&Number.isFinite(dry)&&dry>box?(wet-dry)/(dry-box)*100:NaN;setText(`l_wc${t}_${j}`,fmt(wc,1));if(Number.isFinite(N)&&N>0&&Number.isFinite(wc)){xs.push(N);ys.push(wc)}}const logXs=xs.map(Math.log10),fit=xs.length>=3?linearFit(logXs,ys):null,wl=fit?fit.predict(Math.log10(25)):NaN;fits.push({fit,xs,ys});liquids.push(wl);setText(`l_result${t}`,fmt(wl,1,'%'));const below=xs.some(x=>x<25),above=xs.some(x=>x>25);$('l_check'+t).textContent=fit?(below&&above?'点位覆盖25击两侧':'需有25击以上和以下测点'):'需录入3个有效点';$('l_check'+t).style.color=fit&&below&&above?'#08733e':'#b22e2e'}
+ const wpCount=count,wps=[];for(let k=1;k<=2;k++){const box=n(`p_box${k}`),wet=n(`p_wet${k}`),dry=n(`p_dry${k}`),wp=Number.isFinite(box)&&Number.isFinite(wet)&&Number.isFinite(dry)&&dry>box?(wet-dry)/(dry-box)*100:NaN;wps.push(wp);setText(`p_wp${k}`,fmt(wp,1))}
+ const usedWp=wps.slice(0,wpCount),wl=liquids.every(Number.isFinite)?bankRound(avg(liquids),1):NaN,wp=usedWp.every(Number.isFinite)?bankRound(avg(usedWp),1):NaN,diff=count===2&&liquids.every(Number.isFinite)?Math.abs(bankRound(liquids[0],1)-bankRound(liquids[1],1)):NaN;let tol=Number.isFinite(wl)&&wl>=50?2:1,parallel=count===1?true:Number.isFinite(diff)?diff<=tol+1e-9:null;const coverage=fits.every(z=>z.fit&&z.xs.some(x=>x<25)&&z.xs.some(x=>x>25)),ip=Number.isFinite(wl)&&Number.isFinite(wp)&&wp<wl?bankRound(wl-wp,0):NaN,reqOk=meetsRequirement(ip,reqText('reqPi')),ok=Number.isFinite(ip)?reqOk!==false&&parallel&&coverage:null;setText('liquidAvg',fmt(wl,1,'%'));setText('plasticAvg',fmt(wp,1,'%'));setText('piValue',fmt(ip,0));setText('piStatus',ok===null?'待检测':ok?'合格':'不合格',resultClass(ok));$('liquidDiff').textContent=count===1?'单次试验结果':Number.isFinite(diff)?`平行差 ${fmt(diff,1)}%，按平均液限${wl>=50?'≥50%':'<50%'}允许≤${tol.toFixed(1)}%${coverage?'':'；测点未覆盖25击两侧'}`:'—';$('liquidDiff').style.color=count===2&&(parallel===false||!coverage)?'#b22e2e':'';results.plasticity={nonplastic:false,count,wl,wp,ip,diff,tol,parallel,coverage,ok,reqOk,fits,liquids,wps:usedWp};drawLiquid()}
+
+function canvasBase(canvas,title,xlabel,ylabel,xmin,xmax,ymin,ymax,showXLabels=true){const dpr=devicePixelRatio||1,rect=canvas.getBoundingClientRect(),w=Math.max(300,rect.width),h=parseFloat(getComputedStyle(canvas).height)||300;canvas.width=w*dpr;canvas.height=h*dpr;const c=canvas.getContext('2d');c.scale(dpr,dpr);c.clearRect(0,0,w,h);c.fillStyle='#fff';c.fillRect(0,0,w,h);const m={l:56,r:22,t:38,b:48},pw=w-m.l-m.r,ph=h-m.t-m.b,X=x=>m.l+(x-xmin)/(xmax-xmin)*pw,Y=y=>m.t+ph-(y-ymin)/(ymax-ymin)*ph;c.font='13px Microsoft YaHei';c.fillStyle='#17342d';c.textAlign='center';c.fillText(title,w/2,20);c.strokeStyle='#dbe6e2';c.lineWidth=1;for(let i=0;i<=5;i++){const y=ymin+(ymax-ymin)*i/5;c.beginPath();c.moveTo(m.l,Y(y));c.lineTo(w-m.r,Y(y));c.stroke();c.fillStyle='#52655f';c.textAlign='right';c.fillText(bankRound(y,1),m.l-7,Y(y)+4)}for(let i=0;i<=5;i++){const x=xmin+(xmax-xmin)*i/5;c.beginPath();c.moveTo(X(x),m.t);c.lineTo(X(x),m.t+ph);c.stroke();if(showXLabels){c.fillStyle='#52655f';c.textAlign='center';c.fillText(bankRound(x,2),X(x),h-28)}}c.strokeStyle='#3d554e';c.beginPath();c.moveTo(m.l,m.t);c.lineTo(m.l,m.t+ph);c.lineTo(w-m.r,m.t+ph);c.stroke();c.save();c.translate(16,m.t+ph/2);c.rotate(-Math.PI/2);c.fillText(ylabel,0,0);c.restore();c.fillText(xlabel,m.l+pw/2,h-6);return {c,X,Y,w,h,m}}
+function drawGradation(){const canvas=$('gradationChart');if(!canvas||!results.gradation)return;const vals=results.gradation.averages||[],base=canvasBase(canvas,'填料通过率曲线','筛孔尺寸（mm，等间距）','通过率（%）',0,3,0,105,false),{c,X,Y}=base,parsed=[parseRequirement(reqText('reqGrad06')),null,parseRequirement(reqText('reqGrad015')),parseRequirement(reqText('reqGrad0075'))],bounds=r=>!r?[NaN,NaN]:r.type==='range'?[Math.min(r.a,r.b),Math.max(r.a,r.b)]:r.type==='equal'?[r.a,r.a]:r.type==='min'||r.type==='gt'?[r.a,100]:r.type==='max'||r.type==='lt'?[0,r.a]:[NaN,NaN],reqLow=parsed.map(r=>bounds(r)[0]),reqHigh=parsed.map(r=>bounds(r)[1]),order=[3,2,1,0],labels=['0.075','0.15','0.30','0.60'];function line(data,color,dash=[]){c.strokeStyle=color;c.setLineDash(dash);c.lineWidth=2;c.beginPath();let start=true;order.forEach((idx,x)=>{const y=data[idx];if(!Number.isFinite(y))return;if(start){c.moveTo(X(x),Y(y));start=false}else c.lineTo(X(x),Y(y))});c.stroke();c.setLineDash([])}line(reqLow,'#d94848',[6,5]);line(reqHigh,'#d94848',[6,5]);line(vals,'#08745a');labels.forEach((label,x)=>{c.fillStyle='#fff';c.fillRect(X(x)-29,base.h-39,58,20);c.fillStyle='#3e5550';c.textAlign='center';c.fillText(label,X(x),base.h-28)});order.forEach((idx,x)=>{if(Number.isFinite(vals[idx])){c.fillStyle='#08745a';c.beginPath();c.arc(X(x),Y(vals[idx]),4,0,Math.PI*2);c.fill()}})}
+function drawLiquid(){const r=results.plasticity;if(!r||r.nonplastic||!r.fits)return;r.fits.forEach((z,i)=>{const canvas=$(`liquidChart${i+1}`);if(!canvas)return;const ys=z.ys||[],xs=z.xs||[];if(!ys.length)return;const xmin=Math.max(0,Math.floor(Math.min(...xs)-4)),xmax=Math.ceil(Math.max(...xs)+4),ymin=Math.max(0,Math.floor(Math.min(...ys)-3)),ymax=Math.ceil(Math.max(...ys)+3),base=canvasBase(canvas,`第${i+1}次液限碟式仪曲线`,'击数 N','含水率（%）',xmin,xmax,ymin,ymax),{c,X,Y}=base;if(z.fit){c.strokeStyle='#0b7960';c.lineWidth=2;c.beginPath();for(let j=0;j<=80;j++){const N=xmin+(xmax-xmin)*j/80,y=z.fit.predict(Math.log10(Math.max(N,.1)));j?c.lineTo(X(N),Y(y)):c.moveTo(X(N),Y(y))}c.stroke()}xs.forEach((N,j)=>{c.fillStyle='#0b7960';c.beginPath();c.arc(X(N),Y(ys[j]),4,0,Math.PI*2);c.fill()});if(25>=xmin&&25<=xmax){c.strokeStyle='#cf3d3d';c.setLineDash([5,4]);c.beginPath();c.moveTo(X(25),Y(ymin));c.lineTo(X(25),Y(ymax));c.stroke();c.setLineDash([]);c.fillStyle='#fff';c.fillRect(X(25)-21,base.h-39,42,20);c.fillStyle='#a52d2d';c.textAlign='center';c.fillText('25击',X(25),base.h-28)}})}
+
+function calcAll(){updateRequirements();calcGradation();calcDensity();calcMoisture();calcHydro();calcStability();calcLiquid();renderReport()}
+function updateRequirements(){applyRequirementDefaults(false);setText('densityReq',reqText('reqDensity'));setText('moistureReq',reqText('reqMoisture'));setText('hydroReq','技术要求 '+reqText('reqHydrophilic'));setText('piReq','技术要求 '+reqText('reqPi'));const shown=[reqText('reqGrad06'), '—',reqText('reqGrad015'),reqText('reqGrad0075')];shown.forEach((v,i)=>{const e=$('g_req_'+i);if(e)e.textContent=v});updateGradMethodText()}
+function overallDates(){const vals=['gradDate','densityDate','moistureDate','hydroDate','stabilityDate','plasticityDate'].map(id=>$(id)?.value).filter(Boolean).sort();return vals.length?(vals[0]===vals.at(-1)?vals[0]:`${vals[0]} 至 ${vals.at(-1)}`):'—'}
+function selected(t){return document.querySelector(`[data-testcheck="${t}"]`)?.checked}
+function reportSelected(k){return document.querySelector(`[data-report="${k}"]`)?.checked}
+function verdict(ok){return ok===null||ok===undefined?'—':ok?'合格':'不合格'}
+function renderReport(){let rows=[],seq=1;const add=(group,item,req,value,ok)=>rows.push(`<tr><td>${seq++}</td><td>${group}</td><td>${item}</td><td>${req}</td><td>${value}</td><td class="${ok===true?'calc':''}">${verdict(ok)}</td></tr>`),customOk=(v,id)=>meetsRequirement(v,reqText(id));
+ if(selected('density')&&reportSelected('density'))add('密度','表观密度',reqText('reqDensity'),fmt(results.density?.avg,3,' g/cm³'),results.density?.ok);
+ if(selected('density')&&reportSelected('relative'))add('密度','表观相对密度',reqText('reqRelative'),fmt(results.density?.relative,3),customOk(results.density?.relative,'reqRelative'));
+ if(selected('moisture')&&reportSelected('moisture'))add('含水率','含水率',reqText('reqMoisture'),fmt(results.moisture?.avg,1,'%'),results.moisture?.ok);
+ if(selected('hydrophilic')&&reportSelected('hydrophilic'))add('亲水系数','亲水系数',reqText('reqHydrophilic'),fmt(results.hydrophilic?.avg,1),results.hydrophilic?.ok);
+ if(selected('stability')&&reportSelected('stability'))add('加热安定性','200℃加热颜色变化',reqText('reqStability'),results.stability?.value||'—',/实测|记录|—/.test(reqText('reqStability'))?null:results.stability?.ok);
+ if(selected('plasticity')&&reportSelected('liquid'))add('液塑限','液限 wL',reqText('reqLiquid'),results.plasticity?.nonplastic?'无塑性':fmt(results.plasticity?.wl,1,'%'),results.plasticity?.nonplastic?null:customOk(results.plasticity?.wl,'reqLiquid'));
+ if(selected('plasticity')&&reportSelected('plastic'))add('液塑限','塑限 wp',reqText('reqPlastic'),results.plasticity?.nonplastic?'无塑性':fmt(results.plasticity?.wp,1,'%'),results.plasticity?.nonplastic?null:customOk(results.plasticity?.wp,'reqPlastic'));
+ if(selected('plasticity')&&reportSelected('pi'))add('液塑限','塑性指数 Ip',reqText('reqPi'),results.plasticity?.nonplastic?'无塑性':fmt(results.plasticity?.ip,0),results.plasticity?.ok);
+ let grad='';if(selected('gradation')&&reportSelected('gradation')){const a=results.gradation?.averages||[];grad=`<h2 style="text-align:center;font-size:18px;margin:14px 0 7px">颗粒级配（通过百分率）</h2><table class="report-table"><tr><th>筛孔(mm)</th><th>0.60</th><th>0.30</th><th>0.15</th><th>0.075</th></tr><tr><th>平均通过率(%)</th>${a.map(x=>`<td>${fmt(x,1)}</td>`).join('')}</tr><tr><th>技术范围(%)</th><td>${reqText('reqGrad06')}</td><td>—</td><td>${reqText('reqGrad015')}</td><td>${reqText('reqGrad0075')}</td></tr><tr><th>级配判定</th><td colspan="4" class="calc">${verdict(results.gradation?.ok)}</td></tr></table>`}
+ $('reportSheet').innerHTML=`<h1>填料试验检测报告</h1><table class="report-meta"><tr><td><b>填料编号：</b>${$('sampleNo').value||'—'}</td><td><b>取样位置：</b>${$('sampleLocation').value||'—'}</td></tr><tr><td><b>填料类型：</b>${$('fillerType').value}</td><td><b>检测日期：</b>${overallDates()}</td></tr><tr><td><b>试验依据：</b>JTG 3432—2024</td><td><b>判定依据：</b>JTG F40—2004 表4.10.1</td></tr></table><table class="report-table"><colgroup><col style="width:7%"><col style="width:17%"><col style="width:25%"><col style="width:20%"><col style="width:20%"><col style="width:11%"></colgroup><thead><tr><th>序号</th><th>检测项目</th><th>检测参数</th><th>技术要求</th><th>检测值</th><th>判定</th></tr></thead><tbody>${rows.length?rows.join(''):'<tr><td colspan="6">未选择报告参数</td></tr>'}</tbody></table>${grad}<div class="report-foot">注：筛分、密度和含水率的平行试验允许差已纳入软件判定；加热安定性按实测情况记录。</div>`}
+
+function captureState(){const values={};$$('input[id],select[id],textarea[id]').forEach(e=>{values[e.id]=e.type==='checkbox'?e.checked:e.value});$$('[data-testcheck]').forEach((e,i)=>values[`__test_${e.dataset.testcheck}`]=e.checked);$$('[data-report]').forEach(e=>values[`__report_${e.dataset.report}`]=e.checked);return {version:1,sampleNo:$('sampleNo').value,savedAt:new Date().toISOString(),values}}
+function restoreState(state){if(!state?.values)return;const v=state.values;$$('[data-testcheck]').forEach(e=>{if(`__test_${e.dataset.testcheck}` in v)e.checked=!!v[`__test_${e.dataset.testcheck}`]});$$('[data-report]').forEach(e=>{if(`__report_${e.dataset.report}` in v)e.checked=!!v[`__report_${e.dataset.report}`]});['fillerType','roadClass','gradMethod','gradCount','liquidCount'].forEach(id=>{if(id in v&&$(id))$(id).value=v[id]});renderGradationInputs();renderLiquidTests();Object.entries(v).forEach(([id,val])=>{const e=$(id);if(e)e.type==='checkbox'?e.checked=!!val:e.value=val});markRequirementsContext();syncSelection();calcAll()}
+function loadHistory(){try{return JSON.parse(localStorage.getItem(HISTORY_KEY)||'[]')}catch{return[]}}
+function saveHistory(){const s=captureState(),h=loadHistory(),same=h.findIndex(x=>x.sampleNo===s.sampleNo);if(same>=0){if(!confirm('该编号已有历史记录，是否覆盖？'))return;h[same]=s}else h.unshift(s);localStorage.setItem(HISTORY_KEY,JSON.stringify(h));alert('已保存为历史记录。')}
+function showHistory(){const h=loadHistory();$('historyList').innerHTML=h.length?h.map((x,i)=>`<div class="history-item"><div class="info"><b>${x.sampleNo||'未编号'}</b><br><small>${new Date(x.savedAt).toLocaleString()}</small></div><button class="btn" data-load="${i}">恢复</button><button class="btn red" data-delete="${i}">删除</button></div>`).join(''):'<div class="note">暂无历史记录</div>';$$('[data-load]').forEach(b=>b.onclick=()=>{restoreState(h[+b.dataset.load]);$('historyModal').classList.remove('open')});$$('[data-delete]').forEach(b=>b.onclick=()=>{if(confirm('删除这条历史记录？')){h.splice(+b.dataset.delete,1);localStorage.setItem(HISTORY_KEY,JSON.stringify(h));showHistory()}});$('historyModal').classList.add('open')}
+function fillExample(){const set=(id,v)=>{if($(id))$(id).value=v};const ds=today();['gradDate','densityDate','moistureDate','hydroDate','stabilityDate','plasticityDate'].forEach(id=>set(id,ds));set('sampleLocation','沥青拌和站矿粉仓');set('fillerType','矿粉');set('roadClass','high');set('gradMethod','wash');set('gradCount','2');renderGradationInputs();[[0,1,4,15],[0,2,4,14]].forEach((a,k)=>{set(`g_m0_${k+1}`,100);a.forEach((v,i)=>set(`g_r${k+1}_${i}`,v))});[[242.684,192.216,0.24,19.23],[242.185,191.985,0.18,19.14]].forEach((a,k)=>{set(`d_m1${k+1}`,a[0]);set(`d_m2${k+1}`,a[1]);set(`d_v1${k+1}`,a[2]);set(`d_v2${k+1}`,a[3])});[[32.18,132.76,131.80],[31.96,132.21,131.25]].forEach((a,k)=>{set(`w_m1${k+1}`,a[0]);set(`w_m2${k+1}`,a[1]);set(`w_m3${k+1}`,a[2])});set('h_vb1',22.0);set('h_vb2',22.5);set('h_vh1',26.0);set('h_vh2',26.5);set('stabilityMass',100.0);set('stabilityBefore','灰白色、无团粒结块');set('stabilityAfter','冷却后颜色无明显变化');set('stabilityResult','加热后无明显颜色变化');set('plasticMode','normal');const liquid=[[[18,24.60,34.635,32.68],[25,25.12,35.136,33.23],[33,24.83,34.359,32.59]],[[17,24.92,35.113,33.12],[24,25.03,34.844,32.97],[34,24.76,34.282,32.52]]];liquid.slice(0,+$('liquidCount').value).forEach((test,t)=>test.forEach((a,j)=>{set(`l_n${t+1}_${j+1}`,a[0]);set(`l_b${t+1}_${j+1}`,a[1]);set(`l_w${t+1}_${j+1}`,a[2]);set(`l_d${t+1}_${j+1}`,a[3])}));[[24.72,34.452,32.73],[24.86,34.608,32.89]].forEach((a,k)=>{set(`p_box${k+1}`,a[0]);set(`p_wet${k+1}`,a[1]);set(`p_dry${k+1}`,a[2])});syncSelection();calcAll();alert('已按当前页面载入合格示例数据。')}
+
+document.addEventListener('input',e=>{if(e.target.matches('.req-box')&&!requirementsUpdating)markRequirementsContext();if(e.target.matches('input,textarea'))calcAll()});document.addEventListener('change',e=>{if(e.target.matches('.req-box')&&!requirementsUpdating)markRequirementsContext();if(e.target.matches('select,input[type=checkbox]'))calcAll()});
+$('roadClass').addEventListener('change',()=>{applyRequirementDefaults(true);calcAll()});$('fillerType').addEventListener('change',autoGradMethod);$('gradMethod').addEventListener('change',renderGradationInputs);$('gradCount').addEventListener('change',renderGradationInputs);$('liquidCount').addEventListener('change',renderLiquidTests);$('plasticMode').addEventListener('change',calcAll);
+$('exampleBtn').onclick=fillExample;$('draftBtn').onclick=()=>{localStorage.setItem(DRAFT_KEY,JSON.stringify(captureState()));alert('已暂存。下次打开将自动恢复当前数据。')};$('saveBtn').onclick=saveHistory;$('historyBtn').onclick=showHistory;$('closeHistory').onclick=()=>$('historyModal').classList.remove('open');$('printBtn').onclick=()=>{renderReport();showPage('reportPage');setTimeout(()=>window.print(),200)};$('historyModal').addEventListener('click',e=>{if(e.target===$('historyModal'))$('historyModal').classList.remove('open')});
+function init(){if(!$('sampleNo').value)$('sampleNo').value=defaultNo();['gradDate','densityDate','moistureDate','hydroDate','stabilityDate','plasticityDate'].forEach(id=>{if(!$(id).value)$(id).value=today()});applyRequirementDefaults(true);renderLiquidTests(true);renderGradationInputs();syncSelection();const draft=localStorage.getItem(DRAFT_KEY);if(draft){try{restoreState(JSON.parse(draft))}catch{calcAll()}}else calcAll()}
+init();
+</script>
+
+<!-- suite-ux-phase1 -->
+<style>
+/* 独立软件的公共交互补强，报告仍采用各专业原有表式。 */
+.suite-draft-hidden{display:none!important}
+#suite-ux-note{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);max-width:90vw;padding:12px 18px;background:#174b3d;color:white;border-radius:10px;z-index:10000;box-shadow:0 4px 18px #0003;font:15px/1.5 'Microsoft YaHei',sans-serif}
+#suite-ux-note[hidden]{display:none}
+.suite-report-meta{margin-bottom:16px!important}
+.reportInfo+.reportTable,.report-info+table,.report-meta+table,.reportMeta+table{margin-top:16px!important}
+@media(max-width:700px){
+ .top,.hdr{position:relative!important;top:auto!important}
+ .mobileNav,.tabs{top:0!important}
+ .topActions{grid-template-columns:repeat(5,minmax(0,1fr))!important}
+ .field:has(select[data-bind$=".basis"]){grid-column:1/-1}
+ .field input,.field select,.fg input,.fg select{min-width:0;max-width:100%;font-size:16px;min-height:40px}
+ .tableWrap,.table-wrap{max-width:100%;overscroll-behavior-x:contain}
+ .grid>*{min-width:0}
+ button{min-height:36px}
+}
+@media print{#suite-ux-note,#suite-clear-page,.toast,#toast,.backTop,#backTop,body>div:not([id])[style*="position:fixed"],body>div:not([id])[style*="position: fixed"]{display:none!important}.suite-report-meta{margin-bottom:4mm!important}.reportInfo+.reportTable,.report-info+table,.report-meta+table,.reportMeta+table{margin-top:4mm!important}}
+
+</style>
+<script>
+/* 工地试验助手：页面级交互和持久化；不接触历史删除与材料资料库。 */
+window.clearSuitePageInputs=function(){
+ const page=document.querySelector('.page.active');
+ if(!page||/home|setup|select|report/i.test(page.id)){alert('基础信息和报告不自动清空，请进入要清空的单项试验页面。');return;}
+ const frame=page.querySelector('#liquidModuleFrame');if(frame){try{frame.contentWindow.clearData();setTimeout(()=>window.suiteUX?.persist(),100);}catch{frame.contentWindow.postMessage({source:'coarse-host',action:'clear'},'*');setTimeout(()=>window.suiteUX?.persist(),150);}return;}
+ const inputs=[...page.querySelectorAll('input,textarea')].filter(e=>!e.disabled&&!e.readOnly&&!['checkbox','radio','date','hidden','button'].includes(e.type));
+ for(const e of inputs){const label=e.closest('.field,.fg')?.querySelector('label')?.textContent||'',key=[e.id,e.dataset.bind,e.dataset.key].filter(Boolean).join(' ');if(/count|method|basis|coef|std|volume|containerMass|calibr|rowCount/i.test(key)||/标定|标准样|标准试样|修正系数|容积筒|试验次数|试件数量/.test(label))continue;e.value='';e.dispatchEvent(new Event('input',{bubbles:true}));e.dispatchEvent(new Event('change',{bubbles:true}));}
+};
+window.installSuiteUX=function(cfg){
+ 'use strict';
+ const all=(s,r=document)=>[...r.querySelectorAll(s)],visible=e=>!!(e?.getClientRects().length)&&!e.closest('[hidden]');
+ let timer,refreshTimer,storageWarned=false;const boundFrameDocs=new WeakSet(),boundFrames=new WeakSet();
+ const note=msg=>{let e=document.getElementById('suite-ux-note');if(!e){e=document.createElement('div');e.id='suite-ux-note';e.setAttribute('role','status');document.body.append(e);}e.textContent=msg;e.hidden=false;setTimeout(()=>e.hidden=true,4500);};
+ function persist(){clearTimeout(timer);try{cfg.persist();storageWarned=false;}catch(e){if(!storageWarned){storageWarned=true;note('自动暂存失败，请检查浏览器存储空间，暂勿关闭页面。');}console.error('自动暂存失败',e);}}
+ function schedule(){clearTimeout(timer);timer=setTimeout(persist,250);}
+ const normalized=v=>String(v??'').trim().toUpperCase();
+ function history(){try{return cfg.history?.()||[];}catch{return[];}}
+ function recordNo(r){return r.sampleNo??r.sample??r.no??r.state?.info?.sampleNo??r.state?.sampleNo??r.data?.sampleNo??r.data?.info?.sampleNo??r.info?.sampleNo??'';}
+ function nextNumber(value){const n=String(value||'').trim(),m=n.match(/^(.*?)(\d+)$/);if(!m)return null;const now=new Date(),ym=now.getFullYear()+String(now.getMonth()+1).padStart(2,'0');const prefix=m[1].replace(/(^|-)\d{6}(?=-)/,(_,sep)=>sep+ym),changed=prefix!==m[1],used=new Set(history().map(x=>normalized(recordNo(x))));let i=changed?1:Number(m[2])+1;while(used.has(normalized(prefix+String(i).padStart(m[2].length,'0'))))i++;return prefix+String(i).padStart(m[2].length,'0');}
+ if(cfg.nextNoReturns&&typeof window.nextNo==='function'){const originalNext=window.nextNo;window.nextNo=function(){return nextNumber(cfg.getNo())||originalNext.apply(this,arguments);};}
+ function groupReport(){
+  const roots=all('.reportSheet,.report-sheet,#reportSheet,#reportContent,.report-page,.reportPage,#page-report');
+  for(const root of roots){
+   for(const meta of all('.reportInfo,.report-info,.report-meta,.reportMeta',root))meta.classList.add('suite-report-meta');
+   for(const table of all('table',root)){
+    const rows=[...table.rows],head=rows.find(r=>[...r.cells].some(c=>c.textContent.trim()==='检测项目'));if(!head)continue;
+    const column=[...head.cells].findIndex(c=>c.textContent.trim()==='检测项目'),count=head.cells.length,dataRows=rows.slice(rows.indexOf(head)+1),entries=[];
+    let remaining=0,name='',template=null,valid=true;
+    for(const row of dataRows){
+     let cell=null;if([...row.cells].some(c=>c.colSpan!==1)){valid=false;break;}
+     if(row.cells.length===count){cell=row.cells[column];name=cell.textContent.trim();template=cell.cloneNode(true);remaining=cell.rowSpan-1;}
+     else if(row.cells.length===count-1&&remaining>0){remaining--;}
+     else{valid=false;break;}
+     if(!name||[...row.cells].some(c=>c!==cell&&c.rowSpan!==1)){valid=false;break;}
+     entries.push({row,cell,name,template});
+    }
+    if(!valid||!entries.length||new Set(entries.map(e=>e.row.parentElement)).size!==1)continue;
+    const groups=new Map();for(const e of entries){if(!groups.has(e.name))groups.set(e.name,[]);groups.get(e.name).push(e);}
+    const ordered=[...groups.values()].flat(),reorder=ordered.some((e,i)=>e!==entries[i]);
+    for(const group of groups.values())group.forEach((e,i)=>{if(i===0){if(!e.cell){e.cell=e.template.cloneNode(true);e.row.insertBefore(e.cell,e.row.cells[column]||null);}if(e.cell.rowSpan!==group.length)e.cell.rowSpan=group.length;}else if(e.cell)e.cell.remove();});
+    if(reorder){const parent=entries[0].row.parentElement;for(const e of ordered)parent.append(e.row);if(head.cells[0].textContent.trim()==='序号')ordered.forEach((e,i)=>{if(/^\d+$/.test(e.row.cells[0].textContent.trim()))e.row.cells[0].textContent=String(i+1);});}
+   }
+  }
+ }
+ function refresh(){
+  all('iframe#liquidModuleFrame').forEach(f=>{const bind=()=>{try{const d=f.contentDocument;if(d&&!boundFrameDocs.has(d)){boundFrameDocs.add(d);d.addEventListener('input',schedule);d.addEventListener('change',schedule);}}catch{}};bind();if(!boundFrames.has(f)){boundFrames.add(f);f.addEventListener('load',()=>setTimeout(bind,150));}});
+  all('button').forEach(b=>{if(/^暂存$/.test(b.textContent.trim())){b.hidden=true;b.setAttribute('aria-hidden','true');b.classList.add('suite-draft-hidden');}});
+  if(cfg.clear&&!document.getElementById('suite-clear-page')){
+   const anchor=all('button').find(b=>/^(?:💾\s*)?保存$/.test(b.textContent.trim())&&visible(b));
+   if(anchor){const b=document.createElement('button');b.id='suite-clear-page';b.type='button';b.className=anchor.className;b.textContent='清空本页';b.onclick=()=>{if(confirm('仅清空当前页面的录入数据，保留其他页面、历史及常用参数。继续吗？')){cfg.clear();persist();refresh();}};anchor.before(b);}
+  }
+  groupReport();
+ }
+ document.addEventListener('input',schedule);document.addEventListener('change',schedule);
+ document.addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;
+  if(cfg.history&&cfg.getNo&&/^(?:💾\s*)?保存(?:数据|记录)?$/.test(b.textContent.trim())){
+   const no=normalized(cfg.getNo());if(!no){e.preventDefault();e.stopImmediatePropagation();note('请先填写试验编号。');return;}
+   const duplicates=history().filter(r=>normalized(recordNo(r))===no);if(duplicates.length&&(!cfg.confirmOverwrite||duplicates.some(r=>String(recordNo(r))!==String(cfg.getNo())))){e.preventDefault();e.stopImmediatePropagation();note('本编号已存在，请使用下一个编号后保存，原记录未被覆盖。');return;}
+  }
+  if(cfg.setNo&&(/^(?:生成)?下一个(?:试验)?编号$/.test(b.textContent.trim())||/^(nextNo|nextNoBtn)$/.test(b.id)||b.dataset.act==='nextNo')){const next=nextNumber(cfg.getNo());if(next){e.preventDefault();e.stopImmediatePropagation();cfg.setNo(next);persist();note('下一编号：'+next);return;}}
+  setTimeout(()=>{schedule();refresh();},0);
+ },true);
+ window.addEventListener('pagehide',persist);window.addEventListener('beforeunload',persist);
+ document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')persist();});
+ window.addEventListener('beforeprint',groupReport);
+ new MutationObserver(()=>{clearTimeout(refreshTimer);refreshTimer=setTimeout(refresh,80);}).observe(document.body,{childList:true,subtree:true});
+ refresh();window.suiteUX={persist,refresh,nextNumber};
+};
+
+installSuiteUX({persist:()=>{localStorage.setItem(DRAFT_KEY,JSON.stringify(captureState()));},history:()=>loadHistory(),getNo:()=>document.getElementById('sampleNo')?.value,setNo:v=>{const e=document.getElementById('sampleNo');e.value=v;e.dispatchEvent(new Event('input',{bubbles:true}));},confirmOverwrite:true,nextNoReturns:false,clear:()=>clearSuitePageInputs()});
+</script>
+</body></html>

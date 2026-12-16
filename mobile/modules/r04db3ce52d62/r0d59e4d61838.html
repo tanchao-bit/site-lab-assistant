@@ -1,0 +1,502 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head><script data-license-tool="tool-15" src="../../assets/license-gate.js"></script><link rel="stylesheet" href="../../assets/license.css"><script src="../../assets/file-bridge.js"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>混凝土配合比设计计算器</title>
+<style>
+:root{--primary:#1a73e8;--primary-dark:#1557b0;--bg:#f0f2f5;--card-bg:#fff;--border:#d0d5dd;--text:#1d2939;--text-secondary:#667085;--danger:#d92d20;--warning:#f79009;--success:#12b76a;--shadow:0 1px 3px rgba(16,24,40,0.08),0 1px 2px rgba(16,24,40,0.06);--shadow-lg:0 4px 12px rgba(16,24,40,0.1);--radius:10px;--radius-sm:6px}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--text);line-height:1.6;min-height:100vh}
+.header{background:linear-gradient(135deg,#1a3a5c 0%,#1a5276 50%,#1a73e8 100%);color:#fff;padding:18px 32px;display:flex;align-items:center;justify-content:space-between;box-shadow:0 2px 8px rgba(0,0,0,0.12)}
+.header h1{font-size:1.35rem;font-weight:600}
+.header .badge{font-size:.75rem;background:rgba(255,255,255,0.2);padding:4px 12px;border-radius:20px}
+.container{max-width:1400px;margin:0 auto;padding:20px 24px}
+.main-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start}
+.card{background:var(--card-bg);border-radius:var(--radius);box-shadow:var(--shadow);padding:20px 24px;margin-bottom:16px}
+.card-title{font-size:.95rem;font-weight:600;color:var(--text);margin-bottom:14px;padding-bottom:10px;border-bottom:2px solid #e8f0fe;display:flex;align-items:center;gap:8px}
+.icon{width:20px;height:20px;border-radius:4px;display:inline-flex;align-items:center;justify-content:center;font-size:.7rem;font-weight:700}
+.icon-param{background:#e8f0fe;color:var(--primary)}
+.icon-mat{background:#fef3c7;color:#b45309}
+.icon-result{background:#d1fae5;color:#065f46}
+.form-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:10px 14px;margin-bottom:8px}
+.form-group{display:flex;flex-direction:column;gap:4px}
+.form-group label{font-size:.8rem;font-weight:500;color:var(--text-secondary);white-space:nowrap}
+.form-group label .unit{font-weight:400;color:#98a2b3;font-size:.72rem}
+.form-group input,.form-group select{padding:8px 10px;border:1px solid var(--border);border-radius:var(--radius-sm);font-size:.88rem;color:var(--text);background:#fff;transition:border .2s;width:100%}
+.form-group input:focus,.form-group select:focus{outline:0;border-color:var(--primary);box-shadow:0 0 0 3px rgba(26,115,232,.12)}
+.form-group input.error{border-color:var(--danger)}
+.form-group.hidden{display:none}
+.sub-label{font-size:.78rem;font-weight:600;color:var(--text);margin:10px 0 6px}
+.stone-fractions{display:flex;flex-direction:column;gap:8px}
+.stone-row{display:flex;gap:8px;align-items:end}
+.stone-row .form-group{flex:1}
+.btn-sm{padding:6px 12px;border:1px solid var(--border);border-radius:var(--radius-sm);background:#fff;cursor:pointer;font-size:.8rem;color:var(--text-secondary);transition:all .15s;white-space:nowrap}
+.btn-sm:hover{background:#f0f2f5}
+.btn-sm.danger{color:var(--danger);border-color:#fecaca}
+.btn-sm.danger:hover{background:#fef2f2}
+.btn-sm.add{color:var(--primary);border-color:#bfdbfe;font-weight:500}
+.btn-sm.add:hover{background:#eff6ff}
+.btn-calc{width:100%;padding:12px 20px;background:var(--primary);color:#fff;border:none;border-radius:var(--radius-sm);font-size:.95rem;font-weight:600;cursor:pointer;transition:all .2s;margin-top:12px}
+.btn-calc:hover{background:var(--primary-dark);box-shadow:var(--shadow-lg)}
+.result-table{width:100%;border-collapse:collapse;font-size:.88rem}
+.result-table th,.result-table td{padding:10px 14px;text-align:left;border-bottom:1px solid #eaecf0}
+.result-table th{background:#f9fafb;font-weight:600;color:var(--text-secondary);font-size:.78rem}
+.result-table td{font-weight:500}
+.result-table tr:last-child td{border-bottom:none}
+.result-table .highlight{color:var(--primary);font-weight:700;font-size:1rem}
+.alert{padding:12px 16px;border-radius:var(--radius-sm);font-size:.85rem;margin-bottom:12px;display:flex;align-items:center;gap:8px}
+.alert-danger{background:#fef2f2;color:#991b1b;border:1px solid #fecaca}
+.alert-warning{background:#fffbeb;color:#92400e;border:1px solid #fde68a}
+.alert-info{background:#eff6ff;color:#1e40af;border:1px solid #bfdbfe}
+.step-flow{font-size:.75rem;color:var(--text-secondary);margin-top:8px;line-height:1.8;text-align:center}
+.step-flow span{display:inline-block;background:#f0f2f5;padding:2px 8px;border-radius:3px;margin:2px}
+@media(max-width:960px){.main-grid{grid-template-columns:1fr}.header{padding:14px 16px}.header h1{font-size:1.1rem}.container{padding:12px}}
+tfoot td{font-weight:700;border-top:2px solid var(--border)!important}
+</style>
+<link rel="stylesheet" href="../../assets/module.css"><script defer src="../../assets/module-bridge.js"></script><script defer src="../../assets/module-ux.js"></script><link rel="stylesheet" href="../../assets/module-ux.css"></head>
+<body>
+<div class="header"><h1>🏗️ 混凝土配合比设计计算器</h1><span class="badge">JGJ 55 经验法</span></div>
+<div class="container">
+<div class="main-grid">
+<div id="inputs-panel">
+<div class="card">
+<div class="card-title"><span class="icon icon-param">P</span>设计参数</div>
+<div class="form-row">
+<div class="form-group"><label>设计标号</label><select id="grade"><option value="15">C15</option><option value="20">C20</option><option value="25">C25</option><option value="30" selected>C30</option><option value="35">C35</option><option value="40">C40</option><option value="45">C45</option><option value="50">C50</option></select></div>
+<div class="form-group"><label>计算方法</label><select id="calcMethod" onchange="toggleMethodFields()"><option value="mass" selected>质量法</option><option value="volume">体积法</option></select></div>
+<div class="form-group"><label>设计坍落度 <span class="unit">mm</span></label><input type="number" id="slump" value="180" min="10" max="280" step="5"></div>
+</div></div>
+
+<div class="card">
+<div class="card-title"><span class="icon icon-mat">C</span>水泥 — P.O 42.5</div>
+<div class="form-row">
+<div class="form-group"><label>标准稠度用水量 <span class="unit">g</span></label><input type="number" id="cementConsistency" value="135" min="110" max="160" step="1"></div>
+<div class="form-group"><label>28d抗压强度 <span class="unit">MPa</span></label><input type="number" id="cementStrength" value="48.0" min="30" max="65" step="0.1"></div>
+<div class="form-group volume-only hidden"><label>密度 <span class="unit">kg/m³</span></label><input type="number" id="cementDensity" value="3100" min="2800" max="3300" step="10"></div>
+</div></div>
+
+<div class="card">
+<div class="card-title"><span class="icon icon-mat">F</span>粉煤灰</div>
+<div class="form-row">
+<div class="form-group"><label>规格型号</label><select id="flyashGrade"><option value="1" selected>F类Ⅰ级</option><option value="2">F类Ⅱ级</option></select></div>
+<div class="form-group"><label>活性指数 <span class="unit">%</span></label><input type="number" id="flyashActivity" value="75" min="50" max="100" step="1"></div>
+<div class="form-group volume-only hidden"><label>密度 <span class="unit">kg/m³</span></label><input type="number" id="flyashDensity" value="2200" min="1800" max="2600" step="10"></div>
+</div></div>
+
+<div class="card">
+<div class="card-title"><span class="icon icon-mat">S</span>砂 — 粒径0~5mm</div>
+<div class="form-row">
+<div class="form-group"><label>种类</label><select id="sandType"><option value="manufactured" selected>机制砂</option><option value="river">河沙</option></select></div>
+<div class="form-group"><label>细度模数</label><input type="number" id="sandFineness" value="2.8" min="1.5" max="4.0" step="0.1"></div>
+<div class="form-group"><label>MB值 <span class="unit">g/kg</span></label><input type="number" id="sandMB" value="1.0" min="0" max="10" step="0.1"></div>
+<div class="form-group"><label>吸水率 <span class="unit">%</span></label><input type="number" id="sandAbsorption" value="1.4" min="0" max="10" step="0.1"></div>
+<div class="form-group volume-only hidden"><label>密度 <span class="unit">kg/m³</span></label><input type="number" id="sandDensity" value="2650" min="2400" max="2800" step="10"></div>
+</div></div>
+
+<div class="card">
+<div class="card-title"><span class="icon icon-mat">G</span>石</div>
+<div class="form-row">
+<div class="form-group"><label>种类</label><select id="stoneType"><option value="crushed" selected>碎石</option><option value="pebble">卵石</option></select></div>
+<div class="form-group"><label>最大粒径 <span class="unit">mm</span></label><select id="stoneMaxSize"><option value="16">16</option><option value="20" selected>20</option><option value="26.5">26.5</option><option value="31.5">31.5</option><option value="40">40</option></select></div>
+<div class="form-group"><label>级配情况</label><select id="stoneGradation"><option value="good">很好</option><option value="normal" selected>一般</option><option value="poor">很差</option></select></div>
+<div class="form-group volume-only hidden"><label>密度 <span class="unit">kg/m³</span></label><input type="number" id="stoneDensity" value="2700" min="2500" max="2900" step="10"></div>
+</div>
+<div class="sub-label">📏 各分档石掺配比例 <span style="font-weight:400;color:#98a2b3">（比例之和须为100%）</span></div>
+<div class="stone-fractions" id="stoneFractions"></div>
+<button class="btn-sm add" onclick="addStoneFraction()" style="margin-top:8px">+ 添加分档</button>
+</div>
+
+<div class="card">
+<div class="card-title"><span class="icon icon-mat">W</span>减水剂</div>
+<div class="form-row">
+<div class="form-group"><label>减水率 <span class="unit">%</span></label><input type="number" id="wrRate" value="25" min="5" max="40" step="1"></div>
+<div class="form-group"><label>推荐掺量下限 <span class="unit">%</span></label><input type="number" id="wrDosageMin" value="1.0" min="0.1" max="5" step="0.1"></div>
+<div class="form-group"><label>推荐掺量上限 <span class="unit">%</span></label><input type="number" id="wrDosageMax" value="2.0" min="0.1" max="5" step="0.1"></div>
+</div></div>
+
+<button class="btn-calc" onclick="calculate()">🔄 自动计算配合比</button>
+<div style="display:flex;gap:8px;margin-top:10px">
+<button class="btn-sm" onclick="if(saveData()){alert('✅ 数据已保存')}else{alert('❌ 保存失败')}" style="flex:1;padding:10px;font-weight:500">💾 保存数据</button>
+<button class="btn-sm" onclick="if(confirm('确定恢复默认数据？'))resetData()" style="flex:1;padding:10px;font-weight:500">🔄 恢复默认</button>
+<button class="btn-sm" onclick="exitApp()" style="flex:1;padding:10px;font-weight:500;color:var(--danger)">🚪 退出</button>
+</div>
+<div id="calcError" style="margin-top:8px"></div>
+</div>
+
+<div id="results-panel">
+<div class="card">
+<div class="card-title"><span class="icon icon-result">R</span>配合比计算结果</div>
+<div id="resultsContent"><p style="color:var(--text-secondary);text-align:center;padding:40px 0">👈 请填写左侧参数后点击"自动计算配合比"</p></div>
+</div></div>
+
+</div>
+<div class="step-flow" style="margin-top:20px">
+<span>①定粉煤灰掺量</span> → <span>②定水胶比</span> → <span>③定用水量</span> → <span>④定胶材用量</span> → <span>⑤粉煤灰/水泥</span> → <span>⑥减水剂</span> → <span>⑦砂率</span> → <span>⑧砂石用量</span>
+</div>
+</div>
+<script>
+var FLYASH_BY_CEMENT=[
+  {max:42.5,value:0},{max:45.0,value:0},{max:46.0,value:5},
+  {max:47.0,value:10},{max:48.0,value:15},{max:49.0,value:20},
+  {max:51.0,value:25},{max:Infinity,value:30}
+];
+var FLYASH_BY_GRADE={15:25,20:30,25:25,30:20,35:15,40:10,45:5,50:0};
+var WB_TABLE=[
+  {min:-Infinity,max:42.5,v:{15:null,20:null,25:null,30:null,35:null,40:null,45:null,50:null}},
+  {min:42.5,max:45.0,v:{15:0.59,20:0.55,25:0.50,30:0.46,35:0.42,40:0.38,45:0.36,50:0.32}},
+  {min:45.0,max:47.0,v:{15:0.60,20:0.56,25:0.51,30:0.47,35:0.43,40:0.39,45:0.37,50:0.33}},
+  {min:47.0,max:49.0,v:{15:0.61,20:0.57,25:0.52,30:0.48,35:0.44,40:0.40,45:0.37,50:0.34}},
+  {min:49.0,max:51.0,v:{15:0.62,20:0.58,25:0.53,30:0.49,35:0.45,40:0.41,45:0.38,50:0.34}},
+  {min:51.0,max:Infinity,v:{15:0.63,20:0.59,25:0.54,30:0.49,35:0.45,40:0.41,45:0.38,50:0.35}}
+];
+var BASE_WATER={
+  'pebble_16':227.5,'pebble_20':217.5,'pebble_26.5':212.5,'pebble_31.5':207.5,'pebble_40':197.5,
+  'crushed_16':247.5,'crushed_20':237.5,'crushed_26.5':232.5,'crushed_31.5':227.5,'crushed_40':217.5
+};
+var CEMENTITIOUS_LIMITS={
+  15:[250,290],20:[270,310],25:[300,340],30:[330,380],
+  35:[360,400],40:[385,430],45:[420,460],50:[440,500]
+};
+var STONE_SIZE_OPTIONS=['5-10mm','10-16mm','10-20mm','16-25mm','16-31.5mm','20-40mm'];
+
+function $(id){return document.getElementById(id);}
+function val(id){return parseFloat($(id).value)||0;}
+function ival(id){return parseInt($(id).value)||0;}
+function clamp(v,lo,hi){return Math.max(lo,Math.min(hi,v));}
+function round1(v){return Math.round(v*10)/10;}
+function roundInt(v){return Math.round(v);}
+function round3(v){return Math.round(v*1000)/1000;}
+
+function toggleMethodFields(){
+  var m=$('calcMethod').value;
+  var els=document.querySelectorAll('.volume-only');
+  for(var i=0;i<els.length;i++)els[i].classList.toggle('hidden',m!=='volume');
+}
+
+var stoneFractionCounter=2;
+function initStoneFractions(){stoneFractionCounter=2;renderStoneFractions();}
+
+function makeSizeSelect(id,selected){
+  var s='<select id="'+id+'" style="padding:8px 10px;border:1px solid var(--border);border-radius:var(--radius-sm);font-size:.88rem;width:100%">';
+  for(var i=0;i<STONE_SIZE_OPTIONS.length;i++){
+    s+='<option value="'+STONE_SIZE_OPTIONS[i]+'"'+(STONE_SIZE_OPTIONS[i]===selected?' selected':'')+'>'+STONE_SIZE_OPTIONS[i]+'</option>';
+  }
+  s+='</select>';
+  return s;
+}
+
+function renderStoneFractions(){
+  var c=$('stoneFractions');
+  var h='';
+  var defaults=['5-10mm','16-31.5mm','10-20mm'];
+  var ratios=stoneFractionCounter===2?[60,40]:[35,35,30];
+  for(var i=0;i<stoneFractionCounter;i++){
+    h+='<div class="stone-row">'+
+      '<div class="form-group"><label>分档'+(i+1)+' 粒径规格</label>'+makeSizeSelect('stoneSize'+i,defaults[i]||'10-20mm')+'</div>'+
+      '<div class="form-group" style="max-width:120px"><label>掺配比例 <span class="unit">%</span></label><input type="number" id="stoneRatio'+i+'" value="'+ratios[i]+'" min="0" max="100" step="1" onchange="validateStoneRatios()"></div>'+
+      (stoneFractionCounter>2?'<button class="btn-sm danger" onclick="removeStoneFraction('+i+')" style="margin-bottom:2px">X</button>':'')+
+      '</div>';
+  }
+  c.innerHTML=h;
+}
+
+function addStoneFraction(){
+  if(stoneFractionCounter>=3)return;
+  stoneFractionCounter++;
+  renderStoneFractions();
+}
+
+function removeStoneFraction(idx){
+  if(stoneFractionCounter<=2)return;
+  stoneFractionCounter--;
+  renderStoneFractions();
+}
+
+function validateStoneRatios(){
+  var sum=0;
+  for(var i=0;i<stoneFractionCounter;i++)sum+=val('stoneRatio'+i);
+  for(var i=0;i<stoneFractionCounter;i++){
+    var el=$('stoneRatio'+i);
+    if(el)el.classList.toggle('error',Math.abs(sum-100)>0.5);
+  }
+}
+
+function getStoneFractions(){
+  var f=[];
+  for(var i=0;i<stoneFractionCounter;i++){
+    f.push({
+      name:($('stoneSize'+i)||{}).value||('分档'+(i+1)),
+      ratio:val('stoneRatio'+i)
+    });
+  }
+  return f;
+}
+function calculate(){
+  var err=$('calcError');err.innerHTML='';
+  var grade=ival('grade');
+  var cs=val('cementStrength');
+  var cc=val('cementConsistency');
+  var fgl=ival('flyashGrade');
+  var fa=val('flyashActivity');
+  var st=$('sandType').value;
+  var sf=val('sandFineness');
+  var smb=val('sandMB');
+  var sa=val('sandAbsorption');
+  var gtt=$('stoneType').value;
+  var gms=$('stoneMaxSize').value;
+  var ggr=$('stoneGradation').value;
+  var wr=val('wrRate');
+  var wrmn=val('wrDosageMin');
+  var wrmx=val('wrDosageMax');
+  var sl=val('slump');
+  var method=$('calcMethod').value;
+
+  var sfs=getStoneFractions();
+  var rs=sfs.reduce(function(s,f){return s+f.ratio;},0);
+  if(Math.abs(rs-100)>0.5){err.innerHTML='<div class="alert alert-danger">⚠ 各分档石掺配比例之和必须为100%，当前为'+rs.toFixed(1)+'%</div>';return;}
+  if(wrmn>=wrmx){err.innerHTML='<div class="alert alert-danger">⚠ 减水剂推荐掺量下限应小于上限</div>';return;}
+  if(cs<42.5){err.innerHTML='<div class="alert alert-danger">⛔ 水泥28d抗压强度（'+cs+' MPa）低于42.5 MPa，不符合P.O 42.5要求，请更换材料！</div>';return;}
+  if(smb>5.0){err.innerHTML='<div class="alert alert-danger">⛔ 砂MB值（'+smb.toFixed(1)+'）大于5.0，严重不合格，请更换材料！</div>';return;}
+
+  // ===== STEP 1: fly ash content =====
+  var fp1=0;
+  for(var i=0;i<FLYASH_BY_CEMENT.length;i++){if(cs<=FLYASH_BY_CEMENT[i].max){fp1=FLYASH_BY_CEMENT[i].value;break;}}
+  var fp2=FLYASH_BY_GRADE[grade]||0;
+  var fp=(fp1+fp2)/2;
+  if(grade===50&&fp>10)fp=10;
+  var fpd=fp/100;
+
+  // ===== STEP 2: W/B ratio =====
+  // Modified formula: cmstr = cs*(1-fpd) + cs*activity*fpd
+  var cmstr=cs*(1-fpd)+cs*(fa/100)*fpd;
+  var wb=null;
+  for(var i=0;i<WB_TABLE.length;i++){
+    if(cmstr>WB_TABLE[i].min&&cmstr<=WB_TABLE[i].max){wb=WB_TABLE[i].v[grade];break;}
+  }
+  if(wb===null||wb===undefined)wb=(WB_TABLE[1].v[grade]||0.50);
+
+  // ===== STEP 3: water content =====
+  var wk=gtt+'_'+gms;
+  var bw=BASE_WATER[wk]||237.5;
+  bw+=(sl-180)/10*2.5;
+  var water=bw*(1-wr/100);
+
+  var cor1=(cc-135)*0.7;
+  var div=fgl===1?2:4;
+  var cor2=-(fpd*100/div);
+  var cor3=(sa-1.4)*800/100;
+  var cor4=(2.7-sf)*25;
+  var cor5=0;
+  if(grade===50)cor5=-10;else if(grade===45)cor5=-5;else if(grade===40||grade===35)cor5=-2;
+
+  water=water+cor1+cor2+cor3+cor4+cor5;
+  water=roundInt(water);
+  var waterOriginal=water;
+  if(grade===50)water=clamp(water,150,170);else water=clamp(water,160,180);
+  var waterWasClamped=waterOriginal!==water;
+
+  // ===== STEP 4: cementitious material =====
+  var cem0=water/wb;
+  var cl=CEMENTITIOUS_LIMITS[grade];
+  var cem=clamp(roundInt(cem0),cl[0],cl[1]);
+  var cemWasClamped=roundInt(cem0)!==cem;
+
+  if(cemWasClamped){
+    water=roundInt(cem*wb);
+    if(grade===50)water=clamp(water,150,170);else water=clamp(water,160,180);
+  }
+
+  // ===== STEP 5-6: fly ash & cement =====
+  var faAmt=roundInt(cem*fpd);
+  var cAmt=cem-faAmt;
+
+  // ===== STEP 7: water reducer (all in %) =====
+  var wrmid=(wrmn+wrmx)/2;
+  var wrd=(grade-30)*0.1/5+wrmid;
+  if(grade===50||grade===45)wrd+=0.1;
+  if(grade===15||grade===20)wrd-=0.1;
+  var mbc=(smb-1.5)*1.5/10;
+  wrd+=mbc;
+  wrd=round1(wrd);
+  if(wrd<0.3)wrd=0.3;
+  var wrAmt=round1(wrd/100*cem);
+
+  // ===== STEP 8: sand ratio =====
+  var sr=44+(30-grade)/5*1;
+  sr+=(sf-2.8)*10*1;
+  if(gtt==='pebble')sr-=3;
+  if(st==='river')sr-=2;
+  if(ggr==='good')sr-=1;else if(ggr==='poor')sr+=1;
+  sr=round1(clamp(sr,28,55));
+  var srd=sr/100;
+
+  // ===== STEP 9: sand & stone =====
+  var sand,stoneTotal;
+  var uw=2400+(grade-30)*2;
+  if(method==='mass'){
+    var aggT=uw-water-cAmt-faAmt;
+    sand=roundInt(srd*aggT);
+    stoneTotal=aggT-sand;
+  }else{
+    var cd=val('cementDensity'),fd=val('flyashDensity'),sdd=val('sandDensity'),gdd=val('stoneDensity');
+    var vAgg=0.99-water/1000-cAmt/cd-faAmt/fd;
+    var den=1/sdd+(1-srd)/(srd*gdd);
+    sand=roundInt(vAgg/den);
+    stoneTotal=roundInt(sand*(1-srd)/srd);
+  }
+
+  var sbf=sfs.map(function(f){
+    return{name:f.name,ratio:f.ratio,amount:roundInt(stoneTotal*f.ratio/100)};
+  });
+
+  // ===== build result =====
+  var alerts='';
+  if(cemWasClamped){
+    alerts+='<div class="alert alert-warning">⚠ 胶凝材料用量由 '+roundInt(cem0)+' 调整至限值 '+cem+' kg/m³（C'+grade+'限值：'+cl[0]+'~'+cl[1]+'），用水量已同步回调至 '+water+' kg/m³</div>';
+  }
+  if(waterWasClamped&&!cemWasClamped){
+    alerts+='<div class="alert alert-warning">⚠ 用水量由 '+waterOriginal+' 调整至限值 '+water+' kg/m³</div>';
+  }
+
+  var h='';
+  h+=alerts;
+  h+='<div class="alert alert-info">📋 中间参数：粉煤灰掺量 <b>'+fp+'%</b> | 水胶比 <b>'+round3(wb)+'</b> | 砂率 <b>'+sr+'%</b> | 胶材强度 <b>'+round1(cmstr)+' MPa</b> | '+(method==='mass'?'容重 <b>'+uw+' kg/m³</b>':'体积法')+'</div>';
+  h+='<table class="result-table"><thead><tr><th>材料</th><th>用量 (kg/m³)</th><th>占比</th></tr></thead><tbody>';
+  h+='<tr><td>💧 水</td><td class="highlight">'+water+'</td><td>—</td></tr>';
+  h+='<tr><td>🏗️ 水泥 (P.O 42.5)</td><td class="highlight">'+cAmt+'</td><td>'+round1(cAmt/cem*100)+'% 胶材</td></tr>';
+  h+='<tr><td>🌋 粉煤灰 (F类'+(fgl===1?'Ⅰ':'Ⅱ')+'级)</td><td class="highlight">'+faAmt+'</td><td>'+round1(faAmt/cem*100)+'% 胶材</td></tr>';
+  h+='<tr style="font-weight:600"><td>📦 胶凝材料合计</td><td>'+cem+'</td><td>100%</td></tr>';
+  h+='<tr><td>🏖️ 砂 ('+(st==='manufactured'?'机制砂':'河沙')+')</td><td class="highlight">'+sand+'</td><td>砂率 '+sr+'%</td></tr>';
+  for(var i=0;i<sbf.length;i++){
+    h+='<tr><td>🪨 石-'+sbf[i].name+'</td><td class="highlight">'+sbf[i].amount+'</td><td>'+sbf[i].ratio+'% 石</td></tr>';
+  }
+  h+='<tr style="font-weight:600"><td>📦 石合计</td><td>'+stoneTotal+'</td><td>100%</td></tr>';
+  h+='<tr><td>🧪 减水剂 (掺量'+round1(wrd)+'%)</td><td class="highlight">'+wrAmt+'</td><td>—</td></tr>';
+  h+='</tbody><tfoot><tr><td>📊 表观密度合计</td><td>'+(water+cAmt+faAmt+sand+stoneTotal+roundInt(wrAmt))+'</td><td>≈'+(method==='mass'?uw:'—')+' kg/m³</td></tr></tfoot></table>';
+  h+='<div class="step-flow" style="margin-top:12px;text-align:left"><span>坍落度修正:'+round1((sl-180)/10*2.5)+'</span><span>稠度修正:'+round1(cor1)+'</span><span>粉煤灰修正:'+round1(cor2)+'</span><span>吸水率修正:'+round1(cor3)+'</span><span>细度修正:'+round1(cor4)+'</span><span>标号修正:'+cor5+'</span><span>MB修正:'+round1(mbc)+'%</span></div>';
+  resultsContent.innerHTML=h; saveData();
+}
+
+function saveData(){
+  var data={
+    grade:$('grade').value,
+    calcMethod:$('calcMethod').value,
+    slump:val('slump'),
+    cementConsistency:val('cementConsistency'),
+    cementStrength:val('cementStrength'),
+    cementDensity:val('cementDensity'),
+    flyashGrade:$('flyashGrade').value,
+    flyashActivity:val('flyashActivity'),
+    flyashDensity:val('flyashDensity'),
+    sandType:$('sandType').value,
+    sandFineness:val('sandFineness'),
+    sandMB:val('sandMB'),
+    sandAbsorption:val('sandAbsorption'),
+    sandDensity:val('sandDensity'),
+    stoneType:$('stoneType').value,
+    stoneMaxSize:$('stoneMaxSize').value,
+    stoneGradation:$('stoneGradation').value,
+    stoneDensity:val('stoneDensity'),
+    wrRate:val('wrRate'),
+    wrDosageMin:val('wrDosageMin'),
+    wrDosageMax:val('wrDosageMax'),
+    stoneFractionCount:stoneFractionCounter,
+    stoneSizes:[],
+    stoneRatios:[]
+  };
+  for(var i=0;i<stoneFractionCounter;i++){
+    data.stoneSizes.push(($('stoneSize'+i)||{}).value||'');
+    data.stoneRatios.push(val('stoneRatio'+i));
+  }
+  try{localStorage.setItem('mixDesignData',JSON.stringify(data));return true;}catch(e){return false;}
+}
+
+function loadData(){
+  try{
+    var raw=localStorage.getItem('mixDesignData');
+    if(!raw)return false;
+    var d=JSON.parse(raw);
+    if(!d)return false;
+    if(d.grade)$('grade').value=d.grade;
+    if(d.calcMethod)$('calcMethod').value=d.calcMethod;
+    if(d.slump)$('slump').value=d.slump;
+    if(d.cementConsistency!==undefined)$('cementConsistency').value=d.cementConsistency;
+    if(d.cementStrength)$('cementStrength').value=d.cementStrength;
+    if(d.cementDensity!==undefined)$('cementDensity').value=d.cementDensity;
+    if(d.flyashGrade)$('flyashGrade').value=d.flyashGrade;
+    if(d.flyashActivity!==undefined)$('flyashActivity').value=d.flyashActivity;
+    if(d.flyashDensity!==undefined)$('flyashDensity').value=d.flyashDensity;
+    if(d.sandType)$('sandType').value=d.sandType;
+    if(d.sandFineness!==undefined)$('sandFineness').value=d.sandFineness;
+    if(d.sandMB!==undefined)$('sandMB').value=d.sandMB;
+    if(d.sandAbsorption!==undefined)$('sandAbsorption').value=d.sandAbsorption;
+    if(d.sandDensity!==undefined)$('sandDensity').value=d.sandDensity;
+    if(d.stoneType)$('stoneType').value=d.stoneType;
+    if(d.stoneMaxSize)$('stoneMaxSize').value=d.stoneMaxSize;
+    if(d.stoneGradation)$('stoneGradation').value=d.stoneGradation;
+    if(d.stoneDensity!==undefined)$('stoneDensity').value=d.stoneDensity;
+    if(d.wrRate!==undefined)$('wrRate').value=d.wrRate;
+    if(d.wrDosageMin!==undefined)$('wrDosageMin').value=d.wrDosageMin;
+    if(d.wrDosageMax!==undefined)$('wrDosageMax').value=d.wrDosageMax;
+    if(d.stoneFractionCount)stoneFractionCounter=d.stoneFractionCount;
+    renderStoneFractions();
+    if(d.stoneSizes){
+      for(var i=0;i<Math.min(d.stoneSizes.length,stoneFractionCounter);i++){
+        var el=$('stoneSize'+i);if(el)el.value=d.stoneSizes[i];
+      }
+    }
+    if(d.stoneRatios){
+      for(var i=0;i<Math.min(d.stoneRatios.length,stoneFractionCounter);i++){
+        var el=$('stoneRatio'+i);if(el)el.value=d.stoneRatios[i];
+      }
+    }
+    toggleMethodFields();
+    return true;
+  }catch(e){return false;}
+}
+
+function resetData(){
+  try{localStorage.removeItem('mixDesignData');}catch(e){}
+  location.reload();
+}
+
+function exitApp(){
+  try{window.close();}catch(e){}
+  document.body.innerHTML='<div style="display:flex;align-items:center;justify-content:center;height:100vh;font-family:sans-serif;color:#667085"><div style="text-align:center"><h2 style="color:#1d2939">👋 已退出</h2><p>请手动关闭此标签页</p></div></div>';
+}
+
+function init(){
+  initStoneFractions();
+  toggleMethodFields();
+  $('calcMethod').addEventListener('change',toggleMethodFields);
+  if(!loadData())saveData();
+}
+document.addEventListener('DOMContentLoaded',init);
+</script>
+
+<!-- concrete-mix-ux-v3 -->
+<style>:root{--primary:#08715a;--primary-dark:#065b49;--bg:#f2f6f5;--border:#cfded8;--radius:14px;--shadow:0 4px 18px #193f3010}
+body{background:#f2f6f5;color:#193b31;font-family:'Microsoft YaHei',sans-serif}
+.header{background:linear-gradient(120deg,#07523f,#0d7c61);padding:22px max(24px,calc((100vw - 1320px)/2))}
+.container{max-width:1400px;padding:24px;margin:0 auto}.card,.section{border:1px solid #d7e4de;box-shadow:0 4px 18px #193f300c;border-radius:14px;padding:24px;margin-bottom:20px}
+.card-title,h2{font-size:18px;color:#08624c;border-color:#d8e8e1;padding-bottom:12px}.form-group label{font-size:14px;line-height:1.6;color:#405e53}.form-group input,.form-group select{font-size:15px;padding:10px 11px;border:1px solid #cbdcd3;border-radius:7px;min-height:42px}
+.form-row{gap:16px 18px;margin-bottom:16px}.btn-primary,.btn-success{background:#08715a}.nav-bar{display:flex;flex-wrap:wrap;align-items:center;gap:12px;text-align:left;padding:16px 20px;border:1px solid #d7e4de;border-radius:14px}.nav-bar a{font-size:18px;margin:0 10px}.nav-bar span{margin-left:auto!important}.material-row{padding:14px;border-style:solid;background:#f8fbfa;border-radius:10px}.material-row .inline-flex{gap:10px;line-height:1.8}.material-row input,.material-row select{min-height:36px;font-size:14px;border:1px solid #cbdcd3;border-radius:5px;padding:6px}
+.design-main-actions{display:grid!important;grid-template-columns:repeat(3,1fr);gap:12px}.design-main-actions button{padding:12px!important;font-size:15px!important;font-weight:700;background:#e4f3ec;color:#075e48;border:1px solid #b9d9ca;border-radius:8px}
+#design-history{width:min(780px,94vw);max-height:85vh;overflow:auto;border:0;border-radius:16px;padding:24px;margin:auto}#design-history::backdrop{background:#123a3180}.design-history-head,.design-history-row{display:flex;gap:12px;align-items:center;padding:14px 0}.design-history-head h2,.design-history-row>div{flex:1}.design-history-row{border-bottom:1px solid #d8e5df}.design-history-row button,.design-history-head button{padding:9px 15px;border:1px solid #bad7c9;border-radius:8px;background:#f0f8f4;color:#09694e;cursor:pointer}
+@media(min-width:1050px){.main-grid{grid-template-columns:minmax(0,1.35fr) minmax(340px,1fr);gap:24px}.main-grid>*{min-width:0}.form-row{grid-template-columns:repeat(3,minmax(0,1fr))}.form-group{min-width:0}.form-group input[type=number]{width:100%}.section>.form-row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}.result-table th,.result-table td{padding:12px;font-size:14px}}
+@media(max-width:760px){.container{padding:10px}.main-grid{display:block}.card,.section{padding:15px;margin-bottom:12px}.form-row,.section>.form-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.form-group{min-width:0}.form-group input,.form-group select,.form-group input[type=number]{width:100%;min-width:0;font-size:16px}.nav-bar{padding:12px;gap:8px}.nav-bar a{font-size:16px}.nav-bar span{display:flex;gap:6px;margin:0!important;width:100%}.nav-bar span button{flex:1;margin:0!important}.section{max-width:100%;overflow-x:auto}.design-history-row{flex-wrap:wrap}.design-history-row>div{flex-basis:100%}}
+</style>
+<script>const designHistoryKey='concreteMixDesignHistoryV1',designSaveOriginal=saveData,designLoadOriginal=loadData;
+function designRaw(){return Object.fromEntries([...document.querySelectorAll('input[id],select[id]')].map(e=>[e.id,e.type==='checkbox'?e.checked:e.value]));}
+saveData=function(){if(!designSaveOriginal())return false;try{const d=JSON.parse(localStorage.getItem('mixDesignData'));d._raw=designRaw();localStorage.setItem('mixDesignData',JSON.stringify(d));return true;}catch{return false;}};
+loadData=function(){const ok=designLoadOriginal();try{const d=JSON.parse(localStorage.getItem('mixDesignData'));if(d?._raw)for(const[k,v]of Object.entries(d._raw)){const e=document.getElementById(k);if(e)e.type==='checkbox'?e.checked=v:e.value=v;}}catch{}return ok;};
+function designHistory(){try{return JSON.parse(localStorage.getItem(designHistoryKey)||'[]')}catch{return[]}}
+function saveDesignRecord(){if(!saveData())return alert('保存失败，请检查浏览器存储空间。');const name=prompt('保存名称：',document.getElementById('grade').value+' 配合比设计');if(!name?.trim())return;const h=designHistory();h.unshift({id:Date.now().toString(36),name:name.trim(),time:new Date().toLocaleString('zh-CN'),data:JSON.parse(localStorage.getItem('mixDesignData'))});localStorage.setItem(designHistoryKey,JSON.stringify(h));alert('已保存到历史记录。');}
+function openDesignHistory(){let dialog=document.getElementById('design-history');if(!dialog){dialog=document.createElement('dialog');dialog.id='design-history';document.body.append(dialog);}dialog.innerHTML='<div class="design-history-head"><h2>历史记录</h2><button type="button" onclick="document.getElementById(\'design-history\').close()">关闭</button></div>';const list=designHistory();for(const r of list){const row=document.createElement('div');row.className='design-history-row';const label=document.createElement('div');label.textContent=r.name+' · '+r.time;row.append(label);const load=document.createElement('button');load.textContent='载入';load.onclick=()=>{if(confirm('载入这条记录，替换当前界面？')){localStorage.setItem('mixDesignData',JSON.stringify(r.data));loadData();document.getElementById('resultsContent').innerHTML='';dialog.close();}};const del=document.createElement('button');del.textContent='删除';del.onclick=()=>{if(confirm('删除这条历史记录？')){localStorage.setItem(designHistoryKey,JSON.stringify(designHistory().filter(x=>x.id!==r.id)));openDesignHistory();}};row.append(load,del);dialog.append(row);}if(!list.length){const p=document.createElement('p');p.textContent='暂无历史记录';dialog.append(p);}if(!dialog.open)dialog.showModal();}
+resetData=function(){if(!confirm('清空当前录入数据？历史记录不受影响，材料类型和方法选择保留。'))return;document.querySelectorAll('input:not([type=checkbox]):not([type=radio])').forEach(e=>{if(!e.readOnly)e.value='';});document.getElementById('resultsContent').innerHTML='';saveData();};
+document.addEventListener('DOMContentLoaded',()=>{const old=[...document.querySelectorAll('button')].find(b=>b.textContent.includes('保存数据'));if(old){const parent=old.parentElement;parent.classList.add('design-main-actions');parent.innerHTML='<button class="btn-sm" onclick="saveDesignRecord()">保存</button><button class="btn-sm" onclick="openDesignHistory()">历史</button><button class="btn-sm" onclick="window.print()">报告 / 导出</button><button class="btn-sm" onclick="resetData()">清空</button>';}});
+let designTimer;for(const type of ['input','change'])document.addEventListener(type,()=>{clearTimeout(designTimer);designTimer=setTimeout(saveData,200);});window.addEventListener('pagehide',()=>saveData());window.addEventListener('beforeunload',()=>saveData());document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')saveData();});
+</script>
+</body>
+</html>

@@ -1,0 +1,60 @@
+{
+  "id": "H50B5AB11",
+  "name": "工地试验助手",
+  "version": {
+    "name": "1.2.3",
+    "code": 123
+  },
+  "description": "现场检测、规范查新与材料试验工具合集",
+  "launch_path": "index.html",
+  "developer": {
+    "name": "",
+    "email": ""
+  },
+  "permissions": {
+    "File": {},
+    "XMLHttpRequest": {},
+    "Invocation": {}
+  },
+  "plus": {
+    "statusbar": {
+      "background": "#18785e",
+      "style": "light"
+    },
+    "splashscreen": {
+      "autoclose": true,
+      "waiting": false
+    },
+    "screenOrientation": [
+      "portrait-primary",
+      "landscape-primary",
+      "landscape-secondary"
+    ],
+    "distribute": {
+      "android": {
+        "permissions": [
+          "<uses-permission android:name=\"android.permission.INTERNET\"/>"
+        ],
+        "packagename": "cn.jc.sitelab",
+        "usesCleartextTraffic": true
+      },
+      "icons": {
+        "android": {
+          "ldpi": "assets/app-icon.png",
+          "mdpi": "assets/app-icon.png",
+          "hdpi": "assets/app-icon.png",
+          "xhdpi": "assets/app-icon.png",
+          "xxhdpi": "assets/app-icon.png",
+          "xxxhdpi": "assets/app-icon.png"
+        }
+      }
+    }
+  },
+  "icons": {
+    "48": "assets/app-icon.png",
+    "72": "assets/app-icon.png",
+    "96": "assets/app-icon.png",
+    "144": "assets/app-icon.png",
+    "192": "assets/app-icon.png"
+  }
+}

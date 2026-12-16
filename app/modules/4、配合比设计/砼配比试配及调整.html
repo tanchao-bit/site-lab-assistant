@@ -1,0 +1,355 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head><script data-license-tool="tool-17" src="../../assets/license-gate.js"></script><link rel="stylesheet" href="../../assets/license.css"><script src="../../assets/file-bridge.js"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>混凝土配合比计算器</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:"Microsoft YaHei","SimHei",sans-serif;background:#f0f2f5;color:#333;min-height:100vh}
+.container{max-width:1400px;margin:0 auto;padding:10px 15px}
+h1{text-align:center;color:#1a3a5c;margin:15px 0;font-size:22px;border-bottom:2px solid #1a3a5c;padding-bottom:8px}
+h2{color:#2c5282;font-size:17px;margin:15px 0 10px;padding-left:10px;border-left:4px solid #3182ce}
+h3{color:#2d3748;font-size:15px;margin:10px 0 8px}
+.section{background:#fff;border-radius:8px;padding:15px 20px;margin-bottom:12px;box-shadow:0 1px 3px rgba(0,0,0,0.1)}
+.form-row{display:flex;flex-wrap:wrap;gap:10px 20px;margin-bottom:8px;align-items:flex-end}
+.form-group{display:flex;flex-direction:column;min-width:130px}
+.form-group label{font-size:13px;margin-bottom:3px;color:#4a5568;font-weight:bold}
+.form-group select,.form-group input{padding:6px 8px;border:1px solid #cbd5e0;border-radius:4px;font-size:13px;min-width:100px}
+.form-group input[type="number"]{width:100px}
+.btn{padding:7px 16px;border:none;border-radius:4px;cursor:pointer;font-size:13px;font-weight:bold;transition:all 0.2s}
+.btn-primary{background:#3182ce;color:#fff}.btn-primary:hover{background:#2b6cb0}
+.btn-success{background:#38a169;color:#fff}.btn-success:hover{background:#2f855a}
+.btn-danger{background:#e53e3e;color:#fff}.btn-danger:hover{background:#c53030}
+.btn-warning{background:#dd6b20;color:#fff}.btn-warning:hover{background:#c05621}
+.btn-add{background:#4299e1;color:#fff;padding:4px 10px;font-size:12px}
+.btn-del{background:#fc8181;color:#fff;padding:4px 10px;font-size:12px;margin-left:5px}
+table{width:100%;border-collapse:collapse;margin:10px 0;font-size:12px}
+table th,table td{border:1px solid #cbd5e0;padding:6px 8px;text-align:center}
+table th{background:#e2e8f0;font-weight:bold;color:#2d3748}
+table tr:hover{background:#f7fafc}
+.result-highlight{background:#f0fff4!important}
+.adj-row{background:#fff5f5!important}
+.material-row{background:#f7fafc;border:1px dashed #cbd5e0;border-radius:4px;padding:8px 10px;margin:5px 0}
+.inline-flex{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.note{font-size:12px;color:#718096;font-style:italic}
+.nav-bar{text-align:center;margin-bottom:15px;padding:10px 0;background:#fff;border-radius:8px;box-shadow:0 1px 3px rgba(0,0,0,0.08)}
+.nav-bar a{color:#3182ce;text-decoration:none;font-size:22px;margin:0 15px;cursor:pointer;font-weight:bold}
+.nav-bar a:hover{text-decoration:underline;color:#1a3a5c}
+.page{display:none}.page.active{display:block}
+.ledger-table{max-height:500px;overflow-y:auto}
+</style>
+<link rel="stylesheet" href="../../assets/module.css"><script defer src="../../assets/module-bridge.js"></script><script defer src="../../assets/module-ux.js"></script><link rel="stylesheet" href="../../assets/module-ux.css"></head>
+<body>
+<div class="container">
+<div class="nav-bar">
+<a onclick="showPage('main')">配合比计算</a> |
+<a onclick="showPage('ledger')">配合比台账</a>
+<span style="margin-left:30px">
+<button class="btn btn-primary" onclick="savePageData()" style="font-size:14px;padding:5px 15px">保存页面数据</button>
+<button class="btn btn-warning" onclick="resetPageData()" style="font-size:14px;padding:5px 15px;margin-left:8px">重置页面</button>
+<button class="btn btn-danger" onclick="exitApp()" style="font-size:14px;padding:5px 15px;margin-left:8px">退出</button>
+</span>
+</div>
+<div id="page-main" class="page active">
+<h1>混凝土配合比计算器</h1>
+<div class="section">
+<h2>一、配合比参数录入</h2>
+<div class="form-row">
+<div class="form-group"><label>混凝土标号</label><select id="grade" onchange="onGradeChange()"><option value="C15">C15</option><option value="C20">C20</option><option value="C25">C25</option><option value="C30">C30</option><option value="C35">C35</option><option value="C40">C40</option><option value="C45">C45</option><option value="C50">C50</option><option value="C55">C55</option><option value="C60">C60</option><option value="custom">自定义</option></select></div>
+<div class="form-group" id="customGradeGroup" style="display:none"><label>自定义标号</label><input type="text" id="customGrade" placeholder="如C65"></div>
+<div class="form-group"><label>混凝土种类</label><select id="concreteType" onchange="onTypeChange()"><option value="普通混凝土">普通混凝土</option><option value="水下混凝土">水下混凝土</option><option value="泵送混凝土">泵送混凝土</option><option value="抗渗混凝土">抗渗混凝土</option><option value="抗折混凝土">抗折混凝土</option><option value="抗冻混凝土">抗冻混凝土</option><option value="喷射混凝土">喷射混凝土</option><option value="自密实混凝土">自密实混凝土</option><option value="钢纤维混凝土">钢纤维混凝土</option><option value="大体积混凝土">大体积混凝土</option><option value="高性能混凝土">高性能混凝土</option><option value="微膨胀混凝土">微膨胀混凝土</option><option value="custom">自定义</option></select></div>
+<div class="form-group" id="customTypeGroup" style="display:none"><label>自定义种类</label><input type="text" id="customType" placeholder="如陶粒混凝土"></div>
+</div>
+<div class="form-row">
+<div class="form-group"><label>设计方法</label><select id="designMethod" onchange="onDesignMethodChange()"><option value="质量法">质量法</option><option value="体积法">体积法</option></select></div>
+<div class="form-group" id="densityGroup"><label>设计容重(kg/m³)</label><input type="number" id="designDensity" value="2400" step="1" min="1800"></div>
+<div class="form-group" id="airContentGroup" style="display:none"><label>含气量</label><div style="display:flex;align-items:center"><input type="number" id="airContent" value="1" min="1" max="10" step="1" style="width:60px"><span class="pct-sign">%</span></div></div>
+</div>
+<div class="form-row">
+<div class="form-group"><label>用水量(kg/m³)</label><input type="number" id="waterUsage" value="160" step="0.1" min="50"></div>
+<div class="form-group"><label>水胶比</label><input type="number" id="waterBinderRatio" value="0.35" step="0.01" min="0.2" max="0.8"></div>
+<div class="form-group"><label>砂率(%)</label><input type="number" id="sandRate" value="42" step="1" min="20" max="60"></div>
+<div class="form-group" id="cementDensityGroup" style="display:none"><label>水泥密度(kg/m³)</label><input type="number" id="cementDensity" value="3100" step="10" min="2000"></div>
+</div>
+<h3>掺合料 <button class="btn btn-add" onclick="addAdmixture()">+添加</button></h3>
+<div id="admixturesContainer"></div>
+<h3>砂 <button class="btn btn-add" onclick="addSand()">+添加砂</button></h3>
+<div id="sandsContainer"></div>
+<div class="form-group" id="sandMixedDensityGroup" style="display:none;margin-top:8px"><label>合成后砂的密度(kg/m³)</label><input type="number" id="sandMixedDensity" value="2650" step="10" min="2000"></div>
+<h3>石 (至少2档) <button class="btn btn-add" onclick="addStone()">+添加石</button></h3>
+<div id="stonesContainer"></div>
+<div class="form-group" id="stoneMixedDensityGroup" style="display:none;margin-top:8px"><label>合成后碎石的密度(kg/m³)</label><input type="number" id="stoneMixedDensity" value="2700" step="10" min="2000"></div>
+<h3>外加剂 <button class="btn btn-add" onclick="addChemicalAdmixture()">+添加</button></h3>
+<div id="chemicalAdmixturesContainer"></div>
+<h3>其他添加料 <button class="btn btn-add" onclick="addOtherMaterial()">+添加</button></h3>
+<div id="otherMaterialsContainer"></div>
+</div>
+<div class="section">
+<h2>二、基准配合比</h2>
+<div style="text-align:center;margin:10px 0"><button class="btn btn-primary" onclick="calcBaseMix()" style="font-size:15px;padding:10px 30px">计算基准配合比</button></div>
+<div id="baseMixResult"></div>
+</div>
+<div class="section" id="adjustmentSection" style="display:none">
+<h2>三、配比试配与调整</h2>
+<div class="form-row"><div class="form-group"><label>调整方法</label><select id="adjustMethod" onchange="onAdjustMethodChange()"><option value="添加材料法">添加材料法</option><option value="参数调整法">参数调整法</option></select></div></div>
+<div id="addMaterialPanel">
+<h3>添加材料 <button class="btn btn-add" onclick="addAdjustMaterial()">+添加调整项</button></h3>
+<div id="adjustMaterialsContainer"></div>
+<div style="text-align:center;margin:10px 0"><button class="btn btn-success" onclick="calcAdjustByMaterial()">计算调整后配合比</button></div>
+<div id="adjustMaterialResult"></div>
+</div>
+<div id="paramAdjustPanel" style="display:none">
+<h3>参数调整</h3>
+<div class="form-row"><div class="form-group"><label>用水量调整(±kg)</label><input type="number" id="adjWater" value="0" step="1"></div></div>
+<div class="form-row"><div class="form-group"><label>水胶比调整(±)</label><input type="number" id="adjWbr" value="0" step="0.01"></div></div>
+<div id="adjAdmixturesContainer"></div>
+<div class="form-row"><div class="form-group"><label>砂率调整(±%)</label><input type="number" id="adjSandRate" value="0" step="1"></div></div>
+<div id="adjSandsContainer"></div><div id="adjStonesContainer"></div>
+<div id="adjChemicalContainer"></div><div id="adjOtherContainer"></div>
+<div style="text-align:center;margin:10px 0"><button class="btn btn-success" onclick="calcAdjustByParam()">计算调整后配合比</button></div>
+<div id="adjustParamResult"></div>
+</div>
+</div>
+</div>
+<div id="page-ledger" class="page">
+<h1>配合比台账</h1>
+<div class="section">
+<div style="margin-bottom:10px"><button class="btn btn-primary" onclick="saveLedger()">保存台账</button></div>
+<div class="ledger-table"><table id="ledgerTable"><thead><tr><th>序号</th><th>配合比名称</th><th>设计方法</th><th>设计容重</th><th>各材料用量</th><th>操作</th></tr></thead><tbody id="ledgerBody"></tbody></table></div>
+</div>
+</div>
+</div>
+<script>
+// ========== 全局状态 ==========
+let admixtureCount=0,sandCount=0,stoneCount=0,chemicalCount=0,otherCount=0;
+let baseMixData=null;
+const sandSizes=["0-5mm","0-3mm","3-5mm"];
+const stoneSizes=["5-10mm","10-16mm","10-20mm","16-25mm","16-31.5mm","20-40mm","25-31.5mm","31.5-40mm"];
+const admNames=["粉煤灰","矿粉","硅灰","石粉","石灰石粉","沸石粉","钢渣粉","粒化高炉矿渣粉"];
+const chemNames=["减水剂","气密剂","速凝剂","引气剂","早强剂","缓凝剂"];
+
+// ========== 页面切换 ==========
+function showPage(n){document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));document.getElementById("page-"+n).classList.add("active");if(n==="ledger")loadLedger();}
+function exitApp(){if(confirm("确定要关闭页面吗？")){window.close();}}
+
+// ========== 获取标号/种类 ==========
+function getGrade(){var g=document.getElementById("grade").value;return g==="custom"?(document.getElementById("customGrade").value||"自定义"):g;}
+function getConcreteType(){var t=document.getElementById("concreteType").value;return t==="custom"?(document.getElementById("customType").value||"自定义"):t;}
+
+// ========== 联动 ==========
+function onGradeChange(){document.getElementById("customGradeGroup").style.display=document.getElementById("grade").value==="custom"?"":"none";}
+function onTypeChange(){document.getElementById("customTypeGroup").style.display=document.getElementById("concreteType").value==="custom"?"":"none";}
+function onDesignMethodChange(){var v=document.getElementById("designMethod").value==="体积法";document.getElementById("densityGroup").style.display=v?"none":"";document.getElementById("airContentGroup").style.display=v?"":"none";document.getElementById("cementDensityGroup").style.display=v?"":"none";document.getElementById("sandMixedDensityGroup").style.display=v?"":"none";document.getElementById("stoneMixedDensityGroup").style.display=v?"":"none";updateAllDensityFields();}
+function onAdjustMethodChange(){document.getElementById("addMaterialPanel").style.display=document.getElementById("adjustMethod").value==="添加材料法"?"":"none";document.getElementById("paramAdjustPanel").style.display=document.getElementById("adjustMethod").value==="参数调整法"?"":"none";}
+
+// ========== 删除行 ==========
+function delRow(id){var e=document.getElementById(id);if(e)e.style.display="none";}
+
+// ========== 掺合料 ==========
+function addAdmixture(){admixtureCount++;var v=document.getElementById("designMethod").value==="体积法";var n=admNames.map(function(x){return '<option value="'+x+'">'+x+'</option>';}).join("");var h='<div class="material-row" id="admRow'+admixtureCount+'"><div class="inline-flex"><span>掺合料'+admixtureCount+':</span><select id="admType'+admixtureCount+'" onchange="admCustomCheck('+admixtureCount+')">'+n+'<option value="custom">自定义</option></select><span id="admCustomSpan'+admixtureCount+'" style="display:none"><input type="text" id="admCustom'+admixtureCount+'" placeholder="名称" style="width:90px"></span><span>掺量(%)</span><input type="number" id="admDosage'+admixtureCount+'" value="0" step="0.1" min="0" max="100" style="width:70px">'+(v?'<span>密度(kg/m³)</span><input type="number" id="admDensity'+admixtureCount+'" value="2200" step="10" min="500" style="width:80px">':"")+'<button class="btn btn-del" onclick="delRow(\'admRow'+admixtureCount+'\')">删除</button></div></div>';document.getElementById("admixturesContainer").insertAdjacentHTML("beforeend",h);}
+function admCustomCheck(i){var s=document.getElementById("admType"+i);document.getElementById("admCustomSpan"+i).style.display=s.value==="custom"?"":"none";}
+
+// ========== 砂 ==========
+function addSand(ds){sandCount++;var opts=sandSizes.map(function(s,i){return '<option value="'+s+'"'+(s===ds?" selected":"")+'>'+s+'</option>';}).join("");var h='<div class="material-row" id="sandRow'+sandCount+'"><div class="inline-flex"><span>砂'+sandCount+' 粒径:</span><select id="sandSize'+sandCount+'">'+opts+'</select><span>掺配比例(%)</span><input type="number" id="sandRatio'+sandCount+'" value="'+(sandCount===1?100:0)+'" step="0.1" min="0" max="100" style="width:80px"><button class="btn btn-del" onclick="delRow(\'sandRow'+sandCount+'\')">删除</button></div></div>';document.getElementById("sandsContainer").insertAdjacentHTML("beforeend",h);}
+
+// ========== 石 ==========
+function addStone(ds){stoneCount++;var opts=stoneSizes.map(function(s){return '<option value="'+s+'"'+(s===ds?" selected":"")+'>'+s+'</option>';}).join("");var h='<div class="material-row" id="stoneRow'+stoneCount+'"><div class="inline-flex"><span>石'+stoneCount+' 粒径:</span><select id="stoneSize'+stoneCount+'">'+opts+'</select><span>掺配比例(%)</span><input type="number" id="stoneRatio'+stoneCount+'" value="'+(stoneCount<=2?50:0)+'" step="0.1" min="0" max="100" style="width:80px"><button class="btn btn-del" onclick="delRow(\'stoneRow'+stoneCount+'\')">删除</button></div></div>';document.getElementById("stonesContainer").insertAdjacentHTML("beforeend",h);}
+
+// ========== 外加剂 ==========
+function addChemicalAdmixture(){chemicalCount++;var n=chemNames.map(function(x){return '<option value="'+x+'">'+x+'</option>';}).join("");var h='<div class="material-row" id="chemRow'+chemicalCount+'"><div class="inline-flex"><span>外加剂'+chemicalCount+':</span><select id="chemType'+chemicalCount+'" onchange="chemCustomCheck('+chemicalCount+')">'+n+'<option value="custom">自定义</option></select><span id="chemCustomSpan'+chemicalCount+'" style="display:none"><input type="text" id="chemCustom'+chemicalCount+'" placeholder="名称" style="width:90px"></span><span>掺量(%)</span><input type="number" id="chemDosage'+chemicalCount+'" value="0" step="0.01" min="0" max="20" style="width:70px"><button class="btn btn-del" onclick="delRow(\'chemRow'+chemicalCount+'\')">删除</button></div></div>';document.getElementById("chemicalAdmixturesContainer").insertAdjacentHTML("beforeend",h);}
+function chemCustomCheck(i){var s=document.getElementById("chemType"+i);document.getElementById("chemCustomSpan"+i).style.display=s.value==="custom"?"":"none";}
+
+// ========== 其他添加料 ==========
+function addOtherMaterial(){otherCount++;var h='<div class="material-row" id="otherRow'+otherCount+'"><div class="inline-flex"><span>其他料'+otherCount+':</span><input type="text" id="otherName'+otherCount+'" placeholder="名称" style="width:100px"><span>添加方法</span><select id="otherMethod'+otherCount+'" onchange="otherMethodChange('+otherCount+')"><option value="单方质量法">单方质量法</option><option value="胶材比例法">胶材比例法</option></select><span>掺量</span><input type="number" id="otherDosage'+otherCount+'" value="0" step="0.1" min="0" style="width:80px"><span id="otherUnit'+otherCount+'" style="font-size:12px">kg/m³</span><span id="otherDensitySpan'+otherCount+'" style="display:none"><span>密度</span><input type="number" id="otherDensity'+otherCount+'" value="7800" step="10" style="width:70px"></span><button class="btn btn-del" onclick="delRow(\'otherRow'+otherCount+'\')">删除</button></div></div>';document.getElementById("otherMaterialsContainer").insertAdjacentHTML("beforeend",h);otherMethodChange(otherCount);}
+function otherMethodChange(i){var s=document.getElementById("otherMethod"+i);var isVol=document.getElementById("designMethod").value==="体积法";var isSingle=s.value==="单方质量法";document.getElementById("otherUnit"+i).textContent=isSingle?"kg/m³":"%";document.getElementById("otherDensitySpan"+i).style.display=(isVol&&isSingle)?"":"none";}
+
+// ========== 更新所有密度字段 ==========
+function updateAllDensityFields(){var isVol=document.getElementById("designMethod").value==="体积法";for(var i=1;i<=admixtureCount;i++){var r=document.getElementById("admRow"+i);if(!r||r.style.display==="none")continue;var de=document.getElementById("admDensity"+i);if(isVol&&!de){var dv=document.createElement("span");dv.textContent="密度(kg/m³)";var di=document.createElement("input");di.type="number";di.id="admDensity"+i;di.value="2200";di.step="10";di.min="500";di.style.width="80px";r.querySelector(".inline-flex").appendChild(dv);r.querySelector(".inline-flex").appendChild(di);}else if(!isVol&&de){de.previousElementSibling.remove();de.remove();}}for(var j=1;j<=otherCount;j++){otherMethodChange(j);}}
+// ========== 收集输入数据 ==========
+function collectInputData(){var isVol=document.getElementById("designMethod").value==="体积法";var dd=parseFloat(document.getElementById("designDensity").value)||2400;var ac=parseFloat(document.getElementById("airContent").value)||1;var wu=parseFloat(document.getElementById("waterUsage").value)||160;var wbr=parseFloat(document.getElementById("waterBinderRatio").value)||0.35;var sr=parseFloat(document.getElementById("sandRate").value)||42;var cd=parseFloat(document.getElementById("cementDensity").value)||3100;var smd=parseFloat(document.getElementById("sandMixedDensity").value)||2650;var stmd=parseFloat(document.getElementById("stoneMixedDensity").value)||2700;
+var adms=[],sands=[],stones=[],chems=[],others=[];
+for(var i=1;i<=admixtureCount;i++){var r=document.getElementById("admRow"+i);if(!r||r.style.display==="none")continue;var te=document.getElementById("admType"+i);var n=te.value==="custom"?(document.getElementById("admCustom"+i)?document.getElementById("admCustom"+i).value||"自定义":"自定义"):te.value;var d=parseFloat(document.getElementById("admDosage"+i).value)||0;var den=isVol?(parseFloat(document.getElementById("admDensity"+i)?document.getElementById("admDensity"+i).value:0)||2200):null;if(d>0)adms.push({name:n,dosage:d/100,density:den});}
+for(var i=1;i<=sandCount;i++){var r=document.getElementById("sandRow"+i);if(!r||r.style.display==="none")continue;var sz=document.getElementById("sandSize"+i).value;var rt=(parseFloat(document.getElementById("sandRatio"+i).value)||0)/100;sands.push({size:sz,ratio:rt,idx:i});}
+for(var i=1;i<=stoneCount;i++){var r=document.getElementById("stoneRow"+i);if(!r||r.style.display==="none")continue;var sz=document.getElementById("stoneSize"+i).value;var rt=(parseFloat(document.getElementById("stoneRatio"+i).value)||0)/100;stones.push({size:sz,ratio:rt,idx:i});}
+for(var i=1;i<=chemicalCount;i++){var r=document.getElementById("chemRow"+i);if(!r||r.style.display==="none")continue;var te=document.getElementById("chemType"+i);var n=te.value==="custom"?(document.getElementById("chemCustom"+i)?document.getElementById("chemCustom"+i).value||"自定义":"自定义"):te.value;var d=parseFloat(document.getElementById("chemDosage"+i).value)||0;if(d>0)chems.push({name:n,dosage:d/100});}
+for(var i=1;i<=otherCount;i++){var r=document.getElementById("otherRow"+i);if(!r||r.style.display==="none")continue;var n=document.getElementById("otherName"+i).value||"未命名";var m=document.getElementById("otherMethod"+i).value;var d=parseFloat(document.getElementById("otherDosage"+i).value)||0;var den=parseFloat(document.getElementById("otherDensity"+i)?document.getElementById("otherDensity"+i).value:0)||0;if(d>0||m==="单方质量法")others.push({name:n,method:m,dosage:m==="单方质量法"?d:d/100,density:den});}
+return{isVol:isVol,designDensity:dd,airContent:ac,waterUsage:wu,wbr:wbr,sandRate:sr,cementDensity:cd,sandMixedDensity:smd,stoneMixedDensity:stmd,admixtures:adms,sands:sands,stones:stones,chemicals:chems,others:others};
+}
+
+// ========== 计算基准配合比 ==========
+function calcBaseMix(){var d=collectInputData();if(d.sands.length<1){alert("请至少添加1档砂！");return;}if(d.stones.length<2){alert("请至少添加2档石！");return;}
+var bu=d.waterUsage/d.wbr;var atu=0;d.admixtures.forEach(function(a){a.usage=bu*a.dosage;atu+=a.usage;});
+var cu=bu-atu;
+d.chemicals.forEach(function(c){c.usage=bu*c.dosage;});
+var otu=0;d.others.forEach(function(o){if(o.method==="单方质量法")o.usage=o.dosage;else o.usage=bu*o.dosage;otu+=o.usage;});
+var su,stu;
+if(d.isVol){var kv=d.waterUsage/1000;if(cu>0)kv+=cu/d.cementDensity;d.admixtures.forEach(function(a){if(a.usage>0)kv+=a.usage/(a.density||2200);});d.others.forEach(function(o){if(o.usage>0&&o.density>0)kv+=o.usage/o.density;});kv+=d.airContent*0.01;var rv=1-kv;var sr=d.sandRate/100;var dn=sr/d.sandMixedDensity+(1-sr)/d.stoneMixedDensity;var M=rv/dn;su=rv>0?M*sr:0;stu=rv>0?M*(1-sr):0;
+}else{var km=d.waterUsage+cu+atu+otu;var rm=d.designDensity-km;su=rm*(d.sandRate/100);stu=rm-su;}
+d.sands.forEach(function(s){s.usage=su*(s.ratio||0);});d.stones.forEach(function(s){s.usage=stu*(s.ratio||0);});
+baseMixData=d;baseMixData.cementUsage=cu;baseMixData.binderUsage=bu;baseMixData.sandUsage=su;baseMixData.stoneUsage=stu;
+renderBaseMixTable();document.getElementById("adjustmentSection").style.display="";document.getElementById("adjustmentSection").scrollIntoView({behavior:"smooth"});
+}
+// ========== 渲染基准配合比表格 ==========
+function renderBaseMixTable(){var d=baseMixData;var g=getGrade();var t=getConcreteType();
+var hc=["水","水泥"];var ur=[d.waterUsage,d.cementUsage];
+d.admixtures.forEach(function(a){hc.push(a.name);ur.push(a.usage);});
+d.sands.forEach(function(s){hc.push("砂"+(d.sands.length>1?s.idx:1)+"("+s.size+")");ur.push(s.usage);});
+d.stones.forEach(function(s){hc.push("石"+s.idx+"("+s.size+")");ur.push(s.usage);});
+d.chemicals.forEach(function(c){hc.push(c.name);ur.push(c.usage);});
+d.others.forEach(function(o){hc.push(o.name);ur.push(o.usage);});
+// 找出外加剂在header中的起始位置
+var chemStart=-1;if(d.chemicals.length>0){chemStart=hc.indexOf(d.chemicals[0].name);}
+var tc=ur.map(function(v,i){if(chemStart>=0&&i>=chemStart&&i<chemStart+d.chemicals.length)return (v*0.025*1000).toFixed(2)+"g";return (v*0.025).toFixed(3);});
+var h='<h3>'+g+t+'（基准配比）</h3><table><tr><th>材料名称</th>'+hc.map(function(x){return '<th>'+x+'</th>';}).join("")+'</tr><tr><td>单方用量（kg/m³）</td>'+ur.map(function(v,i){if(chemStart>=0&&i>=chemStart&&i<chemStart+d.chemicals.length)return '<td>'+v.toFixed(2)+'</td>';return '<td>'+v.toFixed(0)+'</td>';}).join("")+'</tr><tr><td>25L试配用量（kg）</td>'+tc.map(function(v){return '<td>'+v+'</td>';}).join("")+'</tr></table><button class="btn btn-warning" onclick="addToLedger(\'base\')">添加到配比台账</button>';
+document.getElementById("baseMixResult").innerHTML=h;populateAdjustMaterials();}
+
+// ========== 添加材料法 ==========
+function addAdjustMaterial(){var d=baseMixData;if(!d){alert("请先计算基准配合比！");return;}
+var mo=[{name:"水",unit:"kg",trial:d.waterUsage*0.025,isChem:false},{name:"水泥",unit:"kg",trial:d.cementUsage*0.025,isChem:false}];
+d.admixtures.forEach(function(a){mo.push({name:a.name,unit:"kg",trial:a.usage*0.025,isChem:false});});
+d.sands.forEach(function(s){mo.push({name:"砂"+(d.sands.length>1?s.idx:1)+"("+s.size+")",unit:"kg",trial:s.usage*0.025,isChem:false});});
+d.stones.forEach(function(s){mo.push({name:"石"+s.idx+"("+s.size+")",unit:"kg",trial:s.usage*0.025,isChem:false});});
+d.chemicals.forEach(function(c){mo.push({name:c.name,unit:"g",trial:c.usage*0.025,isChem:true,trialG:c.usage*0.025*1000});});
+d.others.forEach(function(o){mo.push({name:o.name,unit:"kg",trial:o.usage*0.025,isChem:false});});
+var idx=Date.now();var opts=mo.map(function(m,i){return '<option value="'+i+'" data-unit="'+m.unit+'">'+m.name+'('+m.unit+')</option>';}).join("");
+var h='<div class="material-row" id="adjMatRow'+idx+'"><div class="inline-flex"><span>材料:</span><select id="adjMatType'+idx+'" onchange="updateAdjMatUnit('+idx+')">'+opts+'</select><span>增加质量</span><input type="number" id="adjMatVal'+idx+'" value="0" step="0.1" style="width:80px"><span id="adjMatUnit'+idx+'" style="font-size:12px">kg</span><button class="btn btn-del" onclick="delRow(\'adjMatRow'+idx+'\')">删除</button></div></div>';
+document.getElementById("adjustMaterialsContainer").insertAdjacentHTML("beforeend",h);updateAdjMatUnit(idx);}
+function updateAdjMatUnit(idx){var s=document.getElementById("adjMatType"+idx);if(!s)return;var o=s.selectedOptions[0];document.getElementById("adjMatUnit"+idx).textContent=o?o.dataset.unit:"kg";}
+
+// ========== 构建材料列表辅助函数 ==========
+function buildMaterialList(d){var ml=[{name:"水",usage:d.waterUsage,trial:d.waterUsage*0.025,unit:"kg",isChem:false}];ml.push({name:"水泥",usage:d.cementUsage,trial:d.cementUsage*0.025,unit:"kg",isChem:false});d.admixtures.forEach(function(a){ml.push({name:a.name,usage:a.usage,trial:a.usage*0.025,unit:"kg",isChem:false});});d.sands.forEach(function(s){ml.push({name:"砂"+(d.sands.length>1?s.idx:1)+"("+s.size+")",usage:s.usage,trial:s.usage*0.025,unit:"kg",isChem:false});});d.stones.forEach(function(s){ml.push({name:"石"+s.idx+"("+s.size+")",usage:s.usage,trial:s.usage*0.025,unit:"kg",isChem:false});});d.chemicals.forEach(function(c){ml.push({name:c.name,usage:c.usage,trial:c.usage*0.025,unit:"g",isChem:true,trialG:c.usage*0.025*1000});});d.others.forEach(function(o){ml.push({name:o.name,usage:o.usage,trial:o.usage*0.025,unit:"kg",isChem:false});});return ml;}
+// ========== 计算调整(添加材料法) ==========
+function calcAdjustByMaterial(){if(!baseMixData){alert("请先计算基准配合比！");return;}var d=baseMixData;
+var ml=buildMaterialList(d);
+var adj={};var cnt=document.getElementById("adjustMaterialsContainer");var sels=cnt.querySelectorAll("select");
+sels.forEach(function(sel){var i=sel.id.replace("adjMatType","");var ve=document.getElementById("adjMatVal"+i);if(!ve)return;var av=parseFloat(ve.value)||0;if(av<=0)return;var mi=parseInt(sel.value);if(!adj[mi])adj[mi]=0;adj[mi]+=av;});
+if(Object.keys(adj).length===0){alert("请至少添加一项调整材料！");return;}
+var nt=[];var snc=0;
+ml.forEach(function(m,i){var add=adj[i]||0;if(m.isChem)nt.push({name:m.name,newTrial:(m.trialG||0)+add,addVal:add,isChem:true,unit:"g"});else{var nv=m.trial+add;nt.push({name:m.name,newTrial:nv,addVal:add,isChem:false,unit:"kg"});snc+=nv;}});
+var nu=nt.map(function(m){if(m.isChem)return{name:m.name,newUsage:m.newTrial/0.025/1000,addVal:m.addVal,isChem:true};return{name:m.name,newUsage:m.newTrial/snc*d.designDensity,addVal:m.addVal,isChem:false};});
+var hc=nu.map(function(m){return m.name;});
+var sr=nu.map(function(m){if(m.isChem)return m.newUsage.toFixed(2);return m.newUsage.toFixed(0);});
+var tr=nu.map(function(m){if(m.isChem)return (m.newUsage*0.025*1000).toFixed(2)+"g";return (m.newUsage*0.025).toFixed(3);});
+var ar=nu.map(function(m){if(m.addVal>0)return "+"+(m.isChem?m.addVal.toFixed(1)+"g":m.addVal.toFixed(3)+"kg");return "0";});
+var origTr=ml.map(function(m){return m.isChem?(m.trialG||0).toFixed(2)+"g":m.trial.toFixed(3);});
+var h='<h3>'+getGrade()+getConcreteType()+'（调整后配合比 - 添加材料法）</h3><p class="note">调整方法：基于25L试配添加材料后重新按容重'+d.designDensity+'kg/m³分配</p><table><tr><th>材料名称</th>'+hc.map(function(x){return '<th>'+x+'</th>';}).join("")+'</tr><tr style="background:#fff5f5"><td>原25L试配</td>'+origTr.map(function(v){return '<td>'+v+'</td>';}).join("")+'</tr><tr style="background:#fffbeb"><td>添加质量</td>'+ar.map(function(v){return '<td>'+v+'</td>';}).join("")+'</tr><tr class="result-highlight"><td>调整后单方用量（kg/m³）</td>'+sr.map(function(v){return '<td>'+v+'</td>';}).join("")+'</tr><tr class="result-highlight"><td>调整后25L试配用量</td>'+tr.map(function(v){return '<td>'+v+'</td>';}).join("")+'</tr></table><button class="btn btn-warning" onclick="addAdjustToLedger(\'material\')">添加到配比台账</button>';
+document.getElementById("adjustMaterialResult").innerHTML=h;window._lastAdjustByMaterial={newUsages:nu,headerCells:hc};}
+
+// ========== 添加到台账(调整结果) ==========
+function addAdjustToLedger(type){if(type==="material"&&window._lastAdjustByMaterial){var d=window._lastAdjustByMaterial;var name=getGrade()+getConcreteType()+"（调整后-添加材料法）";var ms=d.newUsages.map(function(m){return{name:m.name,val:m.newUsage,isChem:m.isChem};});var item={name:name,designMethod:baseMixData.isVol?"体积法":"质量法",designDensity:baseMixData.designDensity,materials:ms};addLedgerItem(item);}}
+// ========== 填充参数调整面板 ==========
+function populateAdjustMaterials(){populateParamAdjustPanels();}
+function populateParamAdjustPanels(){var d=baseMixData;if(!d)return;
+// 掺合料
+var ah="";d.admixtures.forEach(function(a,i){ah+='<div class="form-group" style="min-width:150px"><label>'+a.name+'掺量调整(±%)</label><input type="number" id="adjAdm'+i+'" value="0" step="0.1"></div>';});
+document.getElementById("adjAdmixturesContainer").innerHTML=ah?'<h4>掺合料调整</h4><div class="form-row">'+ah+'</div>':"";
+// 砂
+var sh="";d.sands.forEach(function(s,i){sh+='<div class="form-group" style="min-width:150px"><label>砂'+(d.sands.length>1?s.idx:1)+'('+s.size+')比例(%)</label><input type="number" id="adjSandRatio'+i+'" value="'+(s.ratio*100).toFixed(1)+'" step="0.1" min="0" max="100"></div>';});
+document.getElementById("adjSandsContainer").innerHTML=sh?'<h4>砂比例调整（总和100%）</h4><div class="form-row">'+sh+'</div>':"";
+// 石
+var sth="";d.stones.forEach(function(s,i){sth+='<div class="form-group" style="min-width:150px"><label>石'+s.idx+'('+s.size+')比例(%)</label><input type="number" id="adjStoneRatio'+i+'" value="'+(s.ratio*100).toFixed(1)+'" step="0.1" min="0" max="100"></div>';});
+document.getElementById("adjStonesContainer").innerHTML=sth?'<h4>石比例调整（总和100%）</h4><div class="form-row">'+sth+'</div>':"";
+// 外加剂
+var ch="";d.chemicals.forEach(function(c,i){ch+='<div class="form-group" style="min-width:150px"><label>'+c.name+'掺量调整(±%)</label><input type="number" id="adjChem'+i+'" value="0" step="0.01"></div>';});
+document.getElementById("adjChemicalContainer").innerHTML=ch?'<h4>外加剂调整</h4><div class="form-row">'+ch+'</div>':"";
+// 其他
+var oh="";d.others.forEach(function(o,i){var u=o.method==="单方质量法"?"kg":"%";oh+='<div class="form-group" style="min-width:150px"><label>'+o.name+'调整(±'+u+')</label><input type="number" id="adjOther'+i+'" value="0" step="0.1"></div>';});
+document.getElementById("adjOtherContainer").innerHTML=oh?'<h4>其他添加料调整</h4><div class="form-row">'+oh+'</div>':"";
+}
+
+// ========== 参数调整法计算 ==========
+function calcAdjustByParam(){if(!baseMixData){alert("请先计算基准配合比！");return;}var d=baseMixData;
+var aw=parseFloat(document.getElementById("adjWater").value)||0;var awbr=parseFloat(document.getElementById("adjWbr").value)||0;var asr=parseFloat(document.getElementById("adjSandRate").value)||0;
+var nw=d.waterUsage+aw;var nwbr=d.wbr+awbr;var nsr=d.sandRate+asr;
+var nad=[];d.admixtures.forEach(function(a,i){var e=document.getElementById("adjAdm"+i);var adj=e?(parseFloat(e.value)||0)/100:0;nad.push(a.dosage+adj);});
+var nsr2=[];d.sands.forEach(function(s,i){var e=document.getElementById("adjSandRatio"+i);nsr2.push(e?(parseFloat(e.value)||0)/100:s.ratio);});var ss=nsr2.reduce(function(a,b){return a+b;},0);if(ss>0)nsr2=nsr2.map(function(r){return r/ss;});
+var nstr=[];d.stones.forEach(function(s,i){var e=document.getElementById("adjStoneRatio"+i);nstr.push(e?(parseFloat(e.value)||0)/100:s.ratio);});var sts=nstr.reduce(function(a,b){return a+b;},0);if(sts>0)nstr=nstr.map(function(r){return r/sts;});
+var ncd=[];d.chemicals.forEach(function(c,i){var e=document.getElementById("adjChem"+i);var adj=e?(parseFloat(e.value)||0)/100:0;ncd.push(c.dosage+adj);});
+var nov=[];d.others.forEach(function(o,i){var e=document.getElementById("adjOther"+i);var adj=e?(parseFloat(e.value)||0):0;nov.push(o.method==="单方质量法"?o.dosage+adj:o.dosage+adj/100);});
+var bu=nw/nwbr;var atu=0;var na=d.admixtures.map(function(a,i){var u=bu*nad[i];atu+=u;return{name:a.name,dosage:nad[i],usage:u,density:a.density};});
+var cu=bu-atu;var nc=d.chemicals.map(function(c,i){return{name:c.name,dosage:ncd[i],usage:bu*ncd[i]};});
+var otu=0;var no=d.others.map(function(o,i){var u=o.method==="单方质量法"?nov[i]:bu*nov[i];otu+=u;return{name:o.name,method:o.method,dosage:nov[i],usage:u,density:o.density};});
+var su,stu;
+if(d.isVol){var kv=nw/1000;if(cu>0)kv+=cu/d.cementDensity;na.forEach(function(a){if(a.usage>0)kv+=a.usage/(a.density||2200);});no.forEach(function(o){if(o.usage>0&&o.density>0)kv+=o.usage/o.density;});kv+=d.airContent*0.01;var rv=1-kv;var sr=nsr/100;var dn=sr/d.sandMixedDensity+(1-sr)/d.stoneMixedDensity;var M=rv/dn;su=rv>0?M*sr:0;stu=rv>0?M*(1-sr):0;}else{var km=nw+cu+atu+otu;var rm=d.designDensity-km;su=rm*(nsr/100);stu=rm-su;}
+var ns=d.sands.map(function(s,i){return{name:"砂"+(d.sands.length>1?s.idx:1)+"("+s.size+")",usage:su*nsr2[i],isChem:false};});
+var nst=d.stones.map(function(s,i){return{name:"石"+s.idx+"("+s.size+")",usage:stu*nstr[i],isChem:false};});
+// 构建单方用量数组
+var nsu=[{name:"水",val:nw,isChem:false},{name:"水泥",val:cu,isChem:false}];
+na.forEach(function(a){nsu.push({name:a.name,val:a.usage,isChem:false});});
+ns.forEach(function(s){nsu.push({name:s.name,val:s.usage,isChem:false});});
+nst.forEach(function(s){nsu.push({name:s.name,val:s.usage,isChem:false});});
+nc.forEach(function(c){nsu.push({name:c.name,val:c.usage,isChem:true});});
+no.forEach(function(o){nsu.push({name:o.name,val:o.usage,isChem:false});});
+// 原基准25L
+var orig=buildMaterialList(d);
+// 寻找足够大的L使得所有差值都为正
+var vl=26;var diffs=[];var found=false;
+while(vl<=200&&!found){found=true;diffs=[];for(var i=0;i<orig.length;i++){var f=vl/1000;var nv=nsu[i].val*f;if(nsu[i].isChem)nv=nv*1000;var diff=nv-orig[i].trial;if(orig[i].isChem)diff=nv-(orig[i].trialG||0);diffs.push(diff);if(diff<-0.001)found=false;}if(!found)vl++;}
+// 渲染
+var hc=orig.map(function(o){return o.name;});
+var sur2=nsu.map(function(m){if(m.isChem)return m.val.toFixed(2);return m.val.toFixed(0);});
+var origTr2=orig.map(function(o){return o.isChem?(o.trialG||0).toFixed(2)+"g":o.trial.toFixed(3);});
+var ntr=orig.map(function(o,i){var f=vl/1000;var v=nsu[i].val*f;if(nsu[i].isChem)return (v*1000).toFixed(2)+"g";return v.toFixed(3);});
+var dr=diffs.map(function(d,i){if(orig[i].isChem)return (d>=0?"+":"")+d.toFixed(2)+"g";return (d>=0?"+":"")+d.toFixed(3);});
+var h='<h3>'+getGrade()+getConcreteType()+'（参数调整法）</h3><p class="note">新参数: 用水量='+nw.toFixed(1)+', 水胶比='+nwbr.toFixed(2)+', 砂率='+nsr.toFixed(1)+'% | 需'+(vl/1000)+'L试配实现全正增量</p><table><tr><th>材料名称</th>'+hc.map(function(x){return '<th>'+x+'</th>';}).join("")+'</tr><tr><td>单方用量（kg/m³）</td>'+sur2.map(function(v){return '<td>'+v+'</td>';}).join("")+'</tr><tr><td>原基准配比25L试配用量</td>'+origTr2.map(function(v){return '<td>'+v+'</td>';}).join("")+'</tr><tr style="background:#f0fff4"><td>新配比'+(vl/1000)+'L试配用量</td>'+ntr.map(function(v){return '<td>'+v+'</td>';}).join("")+'</tr><tr style="background:#fff5f5"><td>形成新配比需增加的质量</td>'+dr.map(function(v){return '<td>'+v+'</td>';}).join("")+'</tr></table><button class="btn btn-warning" onclick="addParamAdjustToLedger()">添加到配比台账</button>';
+document.getElementById("adjustParamResult").innerHTML=h;window._lastParamAdjust={headerCells:hc,newSingleUsage:nsu,volL:vl};}
+function addParamAdjustToLedger(){var d=window._lastParamAdjust;if(!d)return;var name=getGrade()+getConcreteType()+"（调整后-参数调整法）";var item={name:name,designMethod:baseMixData.isVol?"体积法":"质量法",designDensity:baseMixData.designDensity,materials:d.newSingleUsage};addLedgerItem(item);}
+// ========== 配合比台账 ==========
+function getLedger(){try{return JSON.parse(localStorage.getItem("concrete_mix_ledger")||"[]");}catch(e){return[];}}
+function setLedger(d){localStorage.setItem("concrete_mix_ledger",JSON.stringify(d));}
+function addToLedger(src){if(!baseMixData)return;var d=baseMixData;var name=getGrade()+getConcreteType()+(src==="base"?"（基准配比）":"");var ml=buildMaterialList(d);var ms=ml.map(function(m){return{name:m.name,val:m.isChem?(m.trialG||0)/0.025/1000:m.trial/0.025,isChem:m.isChem};});var item={name:name,designMethod:d.isVol?"体积法":"质量法",designDensity:d.designDensity,materials:ms};addLedgerItem(item);}
+function addLedgerItem(item){var l=getLedger();l.push(item);setLedger(l);alert("已添加到配合比台账！");}
+function loadLedger(){var l=getLedger();var tb=document.getElementById("ledgerBody");if(l.length===0){tb.innerHTML='<tr><td colspan="6" style="text-align:center;color:#a0aec0;padding:20px">暂无保存的配合比</td></tr>';return;}tb.innerHTML=l.map(function(item,i){
+var msTable='<table style="font-size:11px;margin:2px 0"><tr>';
+item.materials.forEach(function(m){
+  msTable+='<th>'+m.name+'</th>';
+});
+msTable+='</tr><tr>';
+item.materials.forEach(function(m){
+  msTable+='<td>'+(m.isChem?m.val.toFixed(2):m.val.toFixed(0))+'</td>';
+});
+msTable+='</tr></table>';
+return '<tr><td>'+(i+1)+'</td><td>'+item.name+'</td><td>'+item.designMethod+'</td><td>'+item.designDensity+'</td><td style="padding:2px">'+msTable+'</td><td><button class="btn btn-danger" style="font-size:11px;padding:3px 8px" onclick="deleteLedgerItem('+i+')">删除</button></td></tr>';
+}).join("");}
+function deleteLedgerItem(idx){if(!confirm("确定删除此配合比？"))return;var l=getLedger();l.splice(idx,1);setLedger(l);loadLedger();}
+function saveLedger(){alert("台账已自动保存（浏览器本地存储）！");loadLedger();}
+
+// ========== 初始化 ==========
+function savePageData(){var data={};document.querySelectorAll("#page-main input,#page-main select").forEach(function(el){if(el.id)data[el.id]=el.value;});localStorage.setItem("mix_page_data",JSON.stringify(data));alert("页面数据已保存！");}
+function resetPageData(){if(confirm("确定重置所有输入数据？这将清除所有当前输入。")){localStorage.removeItem("mix_page_data");location.reload();}}
+function loadPageData(){var d=localStorage.getItem("mix_page_data");if(!d)return;try{var data=JSON.parse(d);Object.keys(data).forEach(function(k){var el=document.getElementById(k);if(el)el.value=data[k];});}catch(e){}}
+document.addEventListener("DOMContentLoaded",function(){
+addAdmixture();document.getElementById("admDosage1").value=15;document.getElementById("admType1").value="粉煤灰";
+addSand("0-5mm");addStone("5-10mm");addStone("10-20mm");
+addChemicalAdmixture();document.getElementById("chemDosage1").value=1.8;document.getElementById("chemType1").value="减水剂";
+loadPageData();
+onDesignMethodChange();
+});
+</script>
+
+<!-- concrete-mix-ux-v3 -->
+<style>:root{--primary:#08715a;--primary-dark:#065b49;--bg:#f2f6f5;--border:#cfded8;--radius:14px;--shadow:0 4px 18px #193f3010}
+body{background:#f2f6f5;color:#193b31;font-family:'Microsoft YaHei',sans-serif}
+.header{background:linear-gradient(120deg,#07523f,#0d7c61);padding:22px max(24px,calc((100vw - 1320px)/2))}
+.container{max-width:1400px;padding:24px;margin:0 auto}.card,.section{border:1px solid #d7e4de;box-shadow:0 4px 18px #193f300c;border-radius:14px;padding:24px;margin-bottom:20px}
+.card-title,h2{font-size:18px;color:#08624c;border-color:#d8e8e1;padding-bottom:12px}.form-group label{font-size:14px;line-height:1.6;color:#405e53}.form-group input,.form-group select{font-size:15px;padding:10px 11px;border:1px solid #cbdcd3;border-radius:7px;min-height:42px}
+.form-row{gap:16px 18px;margin-bottom:16px}.btn-primary,.btn-success{background:#08715a}.nav-bar{display:flex;flex-wrap:wrap;align-items:center;gap:12px;text-align:left;padding:16px 20px;border:1px solid #d7e4de;border-radius:14px}.nav-bar a{font-size:18px;margin:0 10px}.nav-bar span{margin-left:auto!important}.material-row{padding:14px;border-style:solid;background:#f8fbfa;border-radius:10px}.material-row .inline-flex{gap:10px;line-height:1.8}.material-row input,.material-row select{min-height:36px;font-size:14px;border:1px solid #cbdcd3;border-radius:5px;padding:6px}
+.design-main-actions{display:grid!important;grid-template-columns:repeat(3,1fr);gap:12px}.design-main-actions button{padding:12px!important;font-size:15px!important;font-weight:700;background:#e4f3ec;color:#075e48;border:1px solid #b9d9ca;border-radius:8px}
+#design-history{width:min(780px,94vw);max-height:85vh;overflow:auto;border:0;border-radius:16px;padding:24px;margin:auto}#design-history::backdrop{background:#123a3180}.design-history-head,.design-history-row{display:flex;gap:12px;align-items:center;padding:14px 0}.design-history-head h2,.design-history-row>div{flex:1}.design-history-row{border-bottom:1px solid #d8e5df}.design-history-row button,.design-history-head button{padding:9px 15px;border:1px solid #bad7c9;border-radius:8px;background:#f0f8f4;color:#09694e;cursor:pointer}
+@media(min-width:1050px){.main-grid{grid-template-columns:minmax(0,1.35fr) minmax(340px,1fr);gap:24px}.main-grid>*{min-width:0}.form-row{grid-template-columns:repeat(3,minmax(0,1fr))}.form-group{min-width:0}.form-group input[type=number]{width:100%}.section>.form-row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}.result-table th,.result-table td{padding:12px;font-size:14px}}
+@media(max-width:760px){.container{padding:10px}.main-grid{display:block}.card,.section{padding:15px;margin-bottom:12px}.form-row,.section>.form-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.form-group{min-width:0}.form-group input,.form-group select,.form-group input[type=number]{width:100%;min-width:0;font-size:16px}.nav-bar{padding:12px;gap:8px}.nav-bar a{font-size:16px}.nav-bar span{display:flex;gap:6px;margin:0!important;width:100%}.nav-bar span button{flex:1;margin:0!important}.section{max-width:100%;overflow-x:auto}.design-history-row{flex-wrap:wrap}.design-history-row>div{flex-basis:100%}}
+</style>
+<script>const TRIAL_DRAFT_V3='concreteMixTrialDraftV3',TRIAL_HISTORY_V3='concreteMixTrialHistoryV3';
+const trialContainers=['admixturesContainer','sandsContainer','stonesContainer','chemicalAdmixturesContainer','otherMaterialsContainer','adjustMaterialsContainer','adjAdmixturesContainer','adjSandsContainer','adjStonesContainer','adjChemicalContainer','adjOtherContainer'];
+function trialSnapshot(){return{values:Object.fromEntries([...document.querySelectorAll('#page-main input[id],#page-main select[id]')].map(e=>[e.id,e.type==='checkbox'?e.checked:e.value])),containers:Object.fromEntries(trialContainers.map(id=>[id,document.getElementById(id)?.innerHTML||''])),counts:[admixtureCount,sandCount,stoneCount,chemicalCount,otherCount],baseMixData};}
+function trialPersist(){localStorage.setItem(TRIAL_DRAFT_V3,JSON.stringify(trialSnapshot()));}
+function trialRestore(d){if(!d?.values)return;[admixtureCount,sandCount,stoneCount,chemicalCount,otherCount]=d.counts||[1,1,2,1,0];for(const[id,html]of Object.entries(d.containers||{})){const el=document.getElementById(id);if(el)el.innerHTML=html;}for(const[id,v]of Object.entries(d.values)){const el=document.getElementById(id);if(el)el.type==='checkbox'?el.checked=v:el.value=v;}baseMixData=d.baseMixData||null;}
+savePageData=async function(){trialPersist();const name=await suitePrompt('保存名称：',getGrade()+getConcreteType()+' 试配');if(!name?.trim())return;const h=JSON.parse(localStorage.getItem(TRIAL_HISTORY_V3)||'[]');h.unshift({id:Date.now().toString(36),name:name.trim(),time:new Date().toLocaleString('zh-CN'),data:trialSnapshot()});localStorage.setItem(TRIAL_HISTORY_V3,JSON.stringify(h));alert('已保存到历史记录。');};
+function trialHistory(){let d=document.getElementById('design-history');if(!d){d=document.createElement('dialog');d.id='design-history';document.body.append(d);}d.innerHTML='<div class="design-history-head"><h2>试配历史</h2><button onclick="document.getElementById(\'design-history\').close()">关闭</button></div>';const h=JSON.parse(localStorage.getItem(TRIAL_HISTORY_V3)||'[]');for(const r of h){const row=document.createElement('div');row.className='design-history-row';const label=document.createElement('div');label.textContent=r.name+' · '+r.time;const load=document.createElement('button');load.textContent='载入';load.onclick=()=>{if(confirm('替换当前试配页面？')){trialRestore(r.data);trialPersist();d.close();}};const del=document.createElement('button');del.textContent='删除';del.onclick=()=>{if(confirm('删除这条试配历史？')){localStorage.setItem(TRIAL_HISTORY_V3,JSON.stringify(h.filter(x=>x.id!==r.id)));trialHistory();}};row.append(label,load,del);d.append(row);}if(!h.length)d.append(document.createTextNode('暂无历史记录'));if(!d.open)d.showModal();}
+resetPageData=function(){if(document.querySelector('.page.active')?.id!=='page-main')return alert('台账不通过清空按钮删除，请使用每条记录的删除按钮。');if(!confirm('清空当前试配录入值？历史和配合比台账保留，材料类型和方法选择保留。'))return;document.querySelectorAll('#page-main input').forEach(e=>{if(!e.readOnly&&!['checkbox','radio'].includes(e.type))e.value='';});baseMixData=null;window._lastParamAdjust=null;window._lastMaterialAdjust=null;for(const id of ['baseMixResult','adjustParamResult','adjustMaterialResult']){const el=document.getElementById(id);if(el)el.innerHTML='';}trialPersist();};
+document.addEventListener('DOMContentLoaded',()=>{try{trialRestore(JSON.parse(localStorage.getItem(TRIAL_DRAFT_V3)||'null'));}catch{}const bar=document.querySelector('.nav-bar span');bar.innerHTML='<button class="btn btn-primary" onclick="savePageData()">保存</button><button class="btn btn-primary" onclick="trialHistory()">历史</button><button class="btn btn-warning" onclick="resetPageData()">清空本页</button>';});
+let trialTimer;for(const type of ['input','change','click'])document.addEventListener(type,()=>{clearTimeout(trialTimer);trialTimer=setTimeout(trialPersist,200);});window.addEventListener('pagehide',trialPersist);window.addEventListener('beforeunload',trialPersist);document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')trialPersist();});
+</script>
+</body>
+</html>

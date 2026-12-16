@@ -1,0 +1,64 @@
+{
+  "name": "jc-sitelab",
+  "version": "1.2.4",
+  "description": "工地试验助手 Windows 桌面版",
+  "main": "main.cjs",
+  "author": "JC",
+  "private": true,
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win nsis --x64"
+  },
+  "build": {
+    "appId": "cn.jc.sitelab.desktop",
+    "productName": "工地试验助手",
+    "directories": {
+      "output": "../电脑版安装包"
+    },
+    "files": [
+      "main.cjs",
+      "preload.cjs",
+      "package.json"
+    ],
+    "extraResources": [
+      {
+        "from": "../app",
+        "to": "app",
+        "filter": [
+          "**/*",
+          "!preview.html"
+        ]
+      },
+      {
+        "from": "../service",
+        "to": "service",
+        "filter": [
+          "**/*"
+        ]
+      }
+    ],
+    "win": {
+      "target": "nsis",
+      "icon": "../app/assets/app-icon.png",
+      "signExecutable": false
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "工地试验助手",
+      "artifactName": "工地试验助手-电脑版安装-${version}.exe"
+    },
+    "electronDist": "node_modules/electron/dist"
+  },
+  "devDependencies": {
+    "electron": "^44.4.5",
+    "electron-builder": "^26.15.3"
+  },
+  "dependencies": {
+    "html2canvas": "^1.4.1",
+    "jspdf": "^4.2.1"
+  }
+}

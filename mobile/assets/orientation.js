@@ -1,0 +1,5 @@
+(()=>{'use strict';const KEY='site-lab-orientation';let choice='auto';try{choice=localStorage.getItem(KEY)||'auto';}catch{}if(!['auto','portrait-primary','landscape'].includes(choice))choice='auto';
+ function update(){const select=document.getElementById('screenDirection');if(select)select.value=choice;const section=document.getElementById('screenDirectionPanel');if(section)section.hidden=!window.plus;}
+ function apply(value=choice){if(!window.plus?.screen)return;try{if(value==='auto')plus.screen.unlockOrientation();else plus.screen.lockOrientation(value);choice=value;localStorage.setItem(KEY,choice);update();}catch(e){window.SiteLab?.toast('屏幕方向未能切换：'+e.message);}}
+ document.addEventListener('plusready',()=>{apply();update();});document.addEventListener('change',e=>{if(e.target.id==='screenDirection')apply(e.target.value);});window.addEventListener('resize',update);window.addEventListener('hashchange',()=>setTimeout(update,50));document.addEventListener('DOMContentLoaded',()=>{if(window.plus)apply();update();});window.SiteOrientation={apply,update};
+})();

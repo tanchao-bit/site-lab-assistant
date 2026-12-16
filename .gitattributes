@@ -1,0 +1,12 @@
+# Keep the packaged web resources byte-for-byte identical across checkouts.
+app/** -text
+mobile/** -text
+desktop/** -text
+service/** -text
+*.png binary
+*.jpg binary
+*.md text eol=lf
+LICENSE text eol=lf
+SHA256SUMS.txt text eol=lf
+/app/**/LICENSE -text
+/mobile/**/LICENSE -text

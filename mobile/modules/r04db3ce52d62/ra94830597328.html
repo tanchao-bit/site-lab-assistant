@@ -1,0 +1,1178 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><script data-license-tool="tool-13" src="../../assets/license-gate.js"></script><link rel="stylesheet" href="../../assets/license.css"><script src="../../assets/file-bridge.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>基层、底基层材料配合比设计软件</title>
+<style>
+:root{--ink:#18352e;--muted:#687b76;--line:#dce6e2;--paper:#fff;--bg:#f1f6f3;--green:#116b50;--green2:#1a8a67;--gold:#bc8525;--red:#bb433c;--blue:#3977a8;--shadow:0 10px 30px rgba(23,66,53,.08)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:linear-gradient(180deg,#eaf3ef 0,#f6f8f7 320px);color:var(--ink);font:14px/1.55 "Microsoft YaHei","PingFang SC",Arial,sans-serif}
+button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}.appbar{position:sticky;top:0;z-index:20;background:rgba(20,83,65,.96);color:white;box-shadow:0 5px 18px rgba(10,45,35,.2)}
+.appbar-inner{max-width:1540px;margin:auto;min-height:68px;padding:9px 24px;display:flex;align-items:center;gap:18px}.brand{display:flex;align-items:center;gap:12px;min-width:320px}.mark{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:#e6b651;color:#143e31;font-weight:900;font-size:22px}.brand h1{font-size:18px;margin:0}.brand p{margin:2px 0 0;font-size:11px;opacity:.78}.top-actions{margin-left:auto;display:flex;gap:7px;flex-wrap:wrap}
+.btn{border:1px solid transparent;border-radius:8px;padding:8px 13px;background:#fff;color:var(--ink);font-weight:700}.btn:hover{filter:brightness(.97)}.btn.ghost{background:transparent;border-color:rgba(255,255,255,.32);color:#fff}.btn.primary{background:var(--green);color:#fff}.btn.soft{background:#e6f2ed;color:#145a46;border-color:#cce3da}.btn.gold{background:#f6ead1;color:#7c5410;border-color:#ead3a4}.btn.red{background:#fbefee;color:#9b342f;border-color:#efd0cd}.btn.sm{padding:5px 9px;font-size:12px}
+.layout{max-width:1540px;margin:0 auto;padding:20px 24px 60px;display:grid;grid-template-columns:245px minmax(0,1fr);gap:18px}.side{position:sticky;top:88px;height:fit-content;background:var(--paper);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);overflow:hidden}.side-head{padding:15px 16px;background:#f7faf8;border-bottom:1px solid var(--line)}.side-head b{display:block}.side-head span{font-size:11px;color:var(--muted)}.steps{padding:8px}.step-link{display:grid;grid-template-columns:28px 1fr 16px;align-items:center;gap:9px;border-radius:9px;padding:9px 8px;color:#3c554f;text-decoration:none}.step-link:hover,.step-link.active{background:#e8f2ee;color:var(--green)}.step-link .n{width:26px;height:26px;border:1px solid #b7cec5;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:12px}.step-link.active .n{background:var(--green);border-color:var(--green);color:white}.step-link .ok{color:var(--green);font-weight:900}
+.main{min-width:0}.hero{background:linear-gradient(130deg,#154f3e,#24765b);color:#fff;border-radius:16px;padding:20px 24px;margin-bottom:16px;box-shadow:var(--shadow);display:grid;grid-template-columns:1fr auto;gap:22px}.hero h2{margin:0 0 5px;font-size:22px}.hero p{margin:0;opacity:.82;max-width:900px}.hero-stat{display:flex;gap:10px}.hero-stat div{background:rgba(255,255,255,.11);border:1px solid rgba(255,255,255,.18);border-radius:11px;padding:10px 14px;min-width:95px;text-align:center}.hero-stat b{display:block;font-size:19px}.hero-stat span{font-size:11px;opacity:.76}
+.card{scroll-margin-top:86px;background:var(--paper);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);margin-bottom:16px;overflow:hidden}.card-head{padding:15px 18px;border-bottom:1px solid var(--line);display:flex;align-items:flex-start;justify-content:space-between;gap:12px;background:#fbfcfb}.card-head h2{font-size:17px;margin:0}.card-head p{margin:3px 0 0;color:var(--muted);font-size:12px}.section-no{display:inline-grid;place-items:center;width:27px;height:27px;border-radius:8px;background:var(--green);color:white;margin-right:8px}.card-body{padding:18px}.badge{display:inline-flex;align-items:center;gap:5px;border-radius:99px;padding:4px 9px;font-size:11px;background:#e8f2ee;color:#145b46;border:1px solid #d0e4dc;white-space:nowrap}.badge.gold{background:#f8eedb;color:#7c5613;border-color:#ead6ad}.badge.red{background:#fbeeed;color:#9c332e;border-color:#f0d0cd}.badge.blue{background:#eaf2f8;color:#2d6289;border-color:#cfdfeb}
+.grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:12px}.span-1{grid-column:span 1}.span-2{grid-column:span 2}.span-3{grid-column:span 3}.span-4{grid-column:span 4}.span-5{grid-column:span 5}.span-6{grid-column:span 6}.span-8{grid-column:span 8}.span-12{grid-column:span 12}.field label{display:block;font-size:12px;font-weight:700;margin:0 0 5px}.field small{display:block;color:var(--muted);font-size:10px;margin-top:4px}.field input,.field select,.field textarea{width:100%;min-height:37px;border:1px solid #cbd9d4;border-radius:8px;background:#fff;padding:7px 9px;outline:none}.field textarea{min-height:72px;resize:vertical}.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--green2);box-shadow:0 0 0 3px rgba(26,138,103,.1)}.unit{position:relative}.unit input{padding-right:47px}.unit span{position:absolute;right:9px;bottom:8px;color:var(--muted);font-size:11px}
+.subhead{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:18px 0 9px;padding-top:15px;border-top:1px solid var(--line)}.subhead:first-child{margin-top:0;padding-top:0;border:0}.subhead h3{font-size:14px;margin:0}.subhead p{margin:0;color:var(--muted);font-size:11px}.toolbar{display:flex;align-items:center;gap:8px;justify-content:space-between;flex-wrap:wrap;margin:10px 0}.toolbar-left,.toolbar-right{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.table-wrap{overflow:auto;border:1px solid var(--line);border-radius:10px}.data{width:100%;border-collapse:collapse;min-width:780px;background:#fff}.data th,.data td{border-right:1px solid #e4ebe8;border-bottom:1px solid #e4ebe8;padding:7px 8px;text-align:center;vertical-align:middle}.data th:last-child,.data td:last-child{border-right:0}.data tr:last-child td{border-bottom:0}.data th{background:#f3f7f5;font-size:11px;color:#435d56;white-space:nowrap}.data td:first-child,.data th:first-child{text-align:left}.data input,.data select{width:100%;min-width:66px;border:1px solid #cbd9d4;border-radius:6px;padding:5px 6px;background:#fff}.data textarea{width:100%;min-width:130px;min-height:48px;border:1px solid #cbd9d4;border-radius:6px;padding:5px}.good{color:var(--green);font-weight:800}.bad{color:var(--red);font-weight:800}.muted{color:var(--muted)}.nowrap{white-space:nowrap}
+.callout{margin:11px 0;padding:10px 12px;border-radius:9px;background:#eef6f2;border-left:4px solid var(--green);font-size:12px}.callout.warn{background:#fff7e9;border-color:var(--gold)}.callout.error{background:#fff0ef;border-color:var(--red)}.callout.info{background:#eef5fa;border-color:var(--blue)}.callout b{margin-right:4px}
+.param-grid,.candidate-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(205px,1fr));gap:10px}.param-card,.candidate-card{border:1px solid var(--line);border-radius:10px;padding:11px;background:#fbfcfb}.param-card h4,.candidate-card h4{margin:0 0 8px;font-size:13px}.param-card .row{display:grid;grid-template-columns:1fr 70px;gap:7px}.param-card input{width:100%;border:1px solid #cbd9d4;border-radius:7px;padding:6px}.candidate-card.selected{border:2px solid var(--green);background:#f0f8f4}.candidate-card.recommended{box-shadow:inset 0 0 0 2px #e2b354}.candidate-card.curve-hidden{opacity:.62}.candidate-title{display:flex;align-items:center;justify-content:space-between;gap:7px}.candidate-title>span:first-child{min-width:0}.candidate-card .ratios{font-size:12px;color:#50645f;min-height:39px}.candidate-card .metrics{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:8px}.candidate-card input{width:100%;border:1px solid #cbd9d4;border-radius:7px;padding:6px}.candidate-card small{display:block;color:var(--muted);margin-top:5px}.candidate-confirm{display:grid;grid-template-columns:minmax(220px,1fr) auto;gap:9px;align-items:end}.candidate-confirm select{width:100%;min-height:37px;border:1px solid #cbd9d4;border-radius:8px;background:#fff;padding:7px 9px}
+.chart{height:400px;border:1px solid var(--line);border-radius:11px;background:#fff;overflow:hidden}.chart.sm{height:320px}.chart svg{width:100%;height:100%;display:block}.legend{display:flex;gap:14px;flex-wrap:wrap;margin:8px 0;color:var(--muted);font-size:11px}.legend span{display:flex;align-items:center;gap:5px}.legend i{display:inline-block;width:20px;height:3px;border-radius:3px}
+.check{display:flex;align-items:center;gap:8px}.check input{width:17px;height:17px}.skip{padding:28px;text-align:center;border:1px dashed #c8d7d1;border-radius:11px;background:#fafcfb;color:var(--muted)}.summary{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:9px}.summary-item{border:1px solid var(--line);border-radius:10px;padding:11px;background:#fbfcfb}.summary-item b{display:block;font-size:18px;color:var(--green)}.summary-item span{font-size:11px;color:var(--muted)}
+.custom-panel{display:none;margin:12px 0;padding:12px;border:1px dashed #bcd1c8;border-radius:10px;background:#f8fbf9}.custom-panel.show{display:block}.custom-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:8px}.limit-box{border:1px solid var(--line);border-radius:8px;padding:8px;background:#fff}.limit-box strong{display:block;font-size:11px;margin-bottom:5px}.limit-inputs{display:grid;grid-template-columns:1fr 1fr;gap:5px}.limit-inputs input{width:100%;min-width:0;border:1px solid #cad8d3;border-radius:6px;padding:5px}
+.test-card{border:1px solid var(--line);border-radius:11px;margin:10px 0;background:#fbfcfb;overflow:hidden}.test-card.selected{border:2px solid var(--green)}.test-card>summary{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 14px;cursor:pointer;font-weight:800;background:#f3f7f5}.test-body{padding:12px}.mode-row{display:grid;grid-template-columns:repeat(5,minmax(120px,1fr));gap:9px;margin-bottom:10px}.result-strip{display:grid;grid-template-columns:repeat(4,minmax(120px,1fr));gap:8px;margin:10px 0}.result-strip div{padding:9px;border:1px solid var(--line);border-radius:8px;background:#fff}.result-strip b{display:block;color:var(--green);font-size:16px}.mini-chart{height:290px;border:1px solid var(--line);border-radius:9px;background:#fff;margin-top:10px}.mini-chart svg{width:100%;height:100%;display:block}.strength-inputs{display:flex;gap:5px;min-width:420px}.strength-inputs input{width:58px!important;min-width:58px!important;text-align:center}.data .rowspan-label{background:#f6f9f7;font-weight:800}.method-note{padding:8px 10px;background:#eef5fa;border-radius:8px;color:#365f78;font-size:11px;margin-bottom:9px}[hidden]{display:none!important}
+.result-box{border:2px solid #cde2d9;border-radius:13px;padding:16px;background:linear-gradient(135deg,#f4faf7,#fff)}.result-box h3{margin:0 0 10px}.result-line{font-size:18px;font-weight:900;color:#0f5d45;padding:10px 12px;background:#e8f3ee;border-radius:9px;word-break:break-word}.checklist{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:8px;margin-top:12px}.check-item{padding:9px 10px;border-radius:8px;background:#eef6f2;border:1px solid #d8e9e2;font-size:12px}.check-item.fail{background:#fff2f0;border-color:#efd4d0}.foot{max-width:1540px;margin:0 auto;padding:0 25px 45px;color:#73837f;font-size:11px}.modal{position:fixed;inset:0;z-index:50;background:rgba(10,32,26,.45);display:none;align-items:center;justify-content:center;padding:20px}.modal.show{display:flex}.modal-box{width:min(760px,100%);max-height:85vh;overflow:auto;background:#fff;border-radius:14px;box-shadow:0 24px 70px rgba(0,0,0,.25)}.modal-head{position:sticky;top:0;background:#fff;display:flex;align-items:center;justify-content:space-between;padding:14px 17px;border-bottom:1px solid var(--line)}.modal-body{padding:16px}.history-item{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:10px;border-bottom:1px solid var(--line)}.history-item span{display:block;color:var(--muted);font-size:11px}
+@media(max-width:1040px){.layout{grid-template-columns:1fr}.side{position:static}.steps{display:flex;overflow:auto}.step-link{min-width:150px}.hero{grid-template-columns:1fr}.span-2,.span-3,.span-4,.span-5,.span-6,.span-8{grid-column:span 6}}
+@media(max-width:680px){.appbar-inner{padding:8px 12px}.brand{min-width:0}.brand p{display:none}.top-actions .btn{padding:6px 8px;font-size:11px}.layout{padding:12px}.grid{grid-template-columns:1fr}.span-1,.span-2,.span-3,.span-4,.span-5,.span-6,.span-8,.span-12{grid-column:1}.hero-stat{display:none}.card-body{padding:12px}.chart{height:310px}}
+.back-top{position:fixed;right:18px;bottom:calc(18px + env(safe-area-inset-bottom));z-index:45;min-height:42px;border:0;border-radius:999px;padding:0 15px;background:#154f3e;color:#fff;font-weight:800;box-shadow:0 8px 24px rgba(0,0,0,.24);opacity:0;transform:translateY(12px);pointer-events:none;transition:.2s ease}.back-top.show{opacity:1;transform:none;pointer-events:auto}
+@media(max-width:760px){
+ html{scroll-padding-top:155px}
+ body{font-size:13px;padding-bottom:calc(14px + env(safe-area-inset-bottom))}
+ button,input,select,textarea{touch-action:manipulation}
+ .appbar-inner{min-height:0;padding:8px 10px 6px;display:grid;grid-template-columns:minmax(0,1fr);gap:6px}
+ .brand{min-width:0;gap:9px}.mark{width:36px;height:36px;border-radius:10px;font-size:18px;flex:0 0 auto}.brand>div:last-child{min-width:0}.brand h1{font-size:16px;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.brand p{display:none}
+ .top-actions{width:100%;margin:0;display:flex;flex-wrap:nowrap;gap:6px;overflow-x:auto;padding:0 0 2px;scrollbar-width:none;scroll-snap-type:x proximity}.top-actions::-webkit-scrollbar{display:none}
+ .top-actions .btn{flex:0 0 auto;min-height:38px;padding:7px 11px;font-size:12px;scroll-snap-align:start}
+ .layout{display:block;padding:8px 8px 54px}
+ .side{position:sticky;top:93px;z-index:19;margin-bottom:8px;border-radius:11px;background:rgba(255,255,255,.96);box-shadow:0 5px 18px rgba(23,66,53,.13);backdrop-filter:blur(10px)}
+ .side-head{display:none}.steps{display:flex;gap:5px;padding:6px;overflow-x:auto;scrollbar-width:none;scroll-snap-type:x mandatory}.steps::-webkit-scrollbar{display:none}
+ .step-link{min-width:max-content;grid-template-columns:23px auto 12px;gap:6px;padding:6px 9px;border:1px solid transparent;scroll-snap-align:center}.step-link.active{border-color:#cce3da}
+ .step-link .n{width:23px;height:23px;font-size:11px}.step-link .ok{font-size:12px}
+ .hero{display:block;padding:14px;margin-bottom:9px;border-radius:12px}.hero h2{font-size:17px;margin-bottom:4px}.hero p{font-size:11px;line-height:1.5;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+ .hero-stat{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:11px}.hero-stat div{min-width:0;padding:6px 4px;border-radius:8px}.hero-stat b{font-size:15px}.hero-stat span{font-size:9px}
+ .card{scroll-margin-top:155px;margin-bottom:10px;border-radius:12px;box-shadow:0 5px 16px rgba(23,66,53,.06)}
+ .card-head{padding:11px 12px;gap:7px;align-items:flex-start}.card-head h2{font-size:15px;line-height:1.35}.card-head p{font-size:10px;line-height:1.45;margin-top:4px}.card-head .badge{margin-top:1px;padding:3px 7px;font-size:9px}
+ .section-no{width:24px;height:24px;border-radius:7px;margin-right:6px}.card-body{padding:12px}
+ .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.span-1,.span-2{grid-column:span 1}.span-3,.span-4,.span-5,.span-6,.span-8,.span-12{grid-column:span 2}
+ .field label{font-size:11px;line-height:1.35}.field small{font-size:9px}.field input,.field select,.field textarea{min-height:46px;padding:9px 10px;border-radius:9px;font-size:16px}.field textarea{min-height:92px}
+ .unit span{bottom:11px}.btn{min-height:44px;padding:9px 12px}.btn.sm{min-height:38px}
+ .subhead{display:block;margin:15px 0 8px;padding-top:12px}.subhead h3{font-size:13px}.subhead p{font-size:10px;margin-top:3px}.subhead>.btn{margin-top:8px;width:100%}
+ .toolbar{align-items:stretch}.toolbar-left,.toolbar-right,.toolbar>div{width:100%;display:flex;align-items:stretch}.toolbar .btn{flex:1 1 125px}
+ .callout{padding:10px 11px;font-size:11px;line-height:1.55}
+ .table-wrap{max-width:100%;overflow:auto;-webkit-overflow-scrolling:touch;overscroll-behavior-inline:contain;border-radius:9px}
+ .data{min-width:0;width:max-content;max-width:none}.data th,.data td{min-width:0;padding:5px 3px;font-size:10px;line-height:1.25}.data th{white-space:normal;overflow-wrap:anywhere}.data input,.data select{width:58px;min-width:0;max-width:58px;min-height:38px;padding:4px 3px;font-size:12px}.data textarea{width:86px;min-width:0;max-width:86px;min-height:58px;padding:4px;font-size:12px}
+ .data th:first-child,.data td:first-child{position:static;left:auto;z-index:auto;min-width:54px;max-width:92px;width:auto;white-space:normal;word-break:break-word;box-shadow:none}.data th:first-child{background:#f3f7f5}.data td:first-child{background:#fff}.data .rowspan-label{min-width:68px;max-width:92px}
+ .data .btn.sm{min-height:34px;padding:5px 7px;font-size:10px;white-space:nowrap}
+ /* 多列击实、CBR及强度试验：短数值格不再被 width:100% 撑宽。 */
+ .test-body .data input{width:54px;max-width:54px;text-align:center}
+ .test-body .data th,.test-body .data td{width:58px;max-width:68px}
+ .test-body .data th:first-child,.test-body .data td:first-child{width:38px;min-width:38px;max-width:48px}
+ .test-body .data th:nth-child(2),.test-body .data td:nth-child(2){width:64px;max-width:72px}
+ /* 筛余质量、通过率：档料名称紧凑显示，长名称可在控件内分行。 */
+ #massTable,#passingTable{table-layout:fixed}
+ #massTable th:first-child,#massTable td:first-child{width:70px;min-width:70px;max-width:70px}
+ #passingTable th:first-child,#passingTable td:first-child{width:48px;min-width:48px;max-width:48px}
+ #passingTable th:nth-child(2),#passingTable td:nth-child(2){width:62px;min-width:62px;max-width:62px}
+ #massTable th:not(:first-child):not(:last-child),#massTable td:not(:first-child):not(:last-child),
+ #passingTable th:not(:first-child):not(:last-child),#passingTable td:not(:first-child):not(:last-child){width:72px;min-width:72px;max-width:72px}
+ #massTable th:last-child,#massTable td:last-child{width:62px;min-width:62px;max-width:62px}
+ #passingTable th:last-child,#passingTable td:last-child{width:78px;min-width:78px;max-width:78px}
+ #massTable select[data-v2-stock],#passingTable select[data-v2-pass-stock-spec]{display:block;width:68px;max-width:68px;min-height:42px;height:auto;margin:3px auto 0;padding:3px 15px 3px 2px;font-size:9px;line-height:1.1;white-space:normal;text-overflow:clip}
+ #passingTable #passingCandidateSelect{width:74px;max-width:74px;min-height:42px;height:auto;margin-top:3px;padding:3px 14px 3px 2px;font-size:9px;line-height:1.1;white-space:normal}
+ #massTable input,#passingTable input{width:54px;max-width:54px;text-align:center}
+ /* EDTA标准点：九列压缩后一次可看到约六列，而不是只有两三列。 */
+ #standardTable{width:508px;min-width:508px;table-layout:fixed}
+ #standardTable th,#standardTable td{width:54px;min-width:54px;max-width:54px}
+ #standardTable th:first-child,#standardTable td:first-child{width:58px;min-width:58px;max-width:58px}
+ #standardTable th:nth-child(8),#standardTable td:nth-child(8){width:68px;min-width:68px;max-width:68px}
+ #standardTable th:last-child,#standardTable td:last-child{width:50px;min-width:50px;max-width:50px}
+ #standardTable input{width:48px;max-width:48px;text-align:center}
+ /* EDTA现场测定和延迟时间只有少量短字段，手机上直接完整显示。 */
+ #measureTable,#delayTable{width:100%;min-width:0;table-layout:fixed}
+ #measureTable th:first-child,#measureTable td:first-child{width:32px;min-width:32px;max-width:32px}
+ #measureTable th:nth-child(2),#measureTable td:nth-child(2),
+ #measureTable th:nth-child(3),#measureTable td:nth-child(3){width:52px}
+ #measureTable th:nth-child(4),#measureTable td:nth-child(4),
+ #measureTable th:nth-child(5),#measureTable td:nth-child(5){width:62px}
+ #measureTable th:last-child,#measureTable td:last-child{width:48px}
+ #measureTable input{width:44px;max-width:44px;text-align:center}
+ #delayTable th:first-child,#delayTable td:first-child{width:32px;min-width:32px;max-width:32px}
+ #delayTable th:nth-child(2),#delayTable td:nth-child(2){width:58px}
+ #delayTable th:nth-child(3),#delayTable td:nth-child(3){width:70px}
+ #delayTable th:nth-child(4),#delayTable td:nth-child(4){width:70px}
+ #delayTable th:last-child,#delayTable td:last-child{width:48px}
+ #delayTable input{width:50px;max-width:50px;text-align:center}
+ /* 其余固定结果表也按短数字宽度处理。 */
+ #binderTable input,#binderTable select,#strengthTable input{width:54px;max-width:54px}
+ #strengthTable th,#strengthTable td{max-width:92px}
+ .strength-inputs{min-width:0;flex-wrap:wrap;gap:3px}.strength-inputs input{width:48px!important;min-width:48px!important}
+ .param-grid,.candidate-grid{grid-template-columns:1fr}.param-card,.candidate-card{padding:10px}.param-card .row{grid-template-columns:minmax(0,1fr) 82px}.param-card input,.candidate-card input{min-height:42px;font-size:16px}.candidate-card .ratios{min-height:0}.candidate-card .metrics{gap:6px}.candidate-title{align-items:flex-start}.candidate-title .btn{flex:0 0 auto;white-space:nowrap}.candidate-confirm{grid-template-columns:1fr}.candidate-confirm select{min-height:46px;font-size:16px}
+ .custom-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.limit-box{padding:7px}.limit-inputs input{min-height:40px;font-size:16px}
+ .test-card>summary{min-height:48px;padding:12px}.test-body{padding:10px}.mode-row{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.result-strip{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.result-strip div{padding:8px}
+ .summary{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.summary-item{padding:9px}.summary-item b{font-size:15px}
+ .chart{height:210px;overflow:hidden}.mini-chart{height:190px;overflow:hidden}.chart svg,.mini-chart svg{width:100%;min-width:0;max-width:100%;height:100%}.chart svg text,.mini-chart svg text{font-size:18px!important}.chart svg line,.chart svg polyline,.chart svg path,.mini-chart svg line,.mini-chart svg polyline,.mini-chart svg path{vector-effect:non-scaling-stroke}.chart.sm{height:200px}
+ .legend{gap:8px;font-size:10px}.result-box{padding:11px}.result-line{font-size:14px;line-height:1.65;padding:10px}.checklist{grid-template-columns:1fr 1fr;gap:6px}.check-item{padding:8px;font-size:11px}
+ .modal{padding:8px;align-items:flex-end}.modal-box{width:100%;max-height:92vh;border-radius:16px 16px 0 0}.modal-head{padding:12px 14px}.modal-body{padding:10px}.history-item{display:block}.history-item>div:last-child{display:flex;gap:7px;margin-top:8px}.history-item .btn{flex:1}
+ .foot{padding:0 12px 70px;font-size:10px}.back-top{right:10px;bottom:calc(10px + env(safe-area-inset-bottom));min-height:40px;padding:0 13px;font-size:12px}
+}
+@media(max-width:420px){.brand h1{font-size:14px}.grid{gap:8px}.field input,.field select{padding-left:8px;padding-right:8px}.checklist{grid-template-columns:1fr}.card-head .badge{max-width:94px;white-space:normal;text-align:center;line-height:1.25}.custom-grid{grid-template-columns:1fr}}
+@media print{body{background:#fff}.appbar,.side,.top-actions,.no-print{display:none!important}.layout{display:block;max-width:none;padding:0}.hero{box-shadow:none;border-radius:0;background:#fff;color:#111;border-bottom:2px solid #111}.card{box-shadow:none;break-inside:avoid;border-color:#aaa}.card-head{background:#fff}.chart{height:330px}.foot{padding:10px 0}.btn{display:none}}
+</style>
+<link rel="stylesheet" href="../../assets/module.css"><script defer src="../../assets/module-bridge.js"></script><script defer src="../../assets/module-ux.js"></script><link rel="stylesheet" href="../../assets/module-ux.css"></head>
+<body>
+<header class="appbar"><div class="appbar-inner">
+  <div class="brand"><div class="mark">配</div><div><h1>基层、底基层材料配合比设计软件</h1><p>JTG/T F20—2015 · JTG 3441—2024 · 《道路工程》2023</p></div></div>
+  <div class="top-actions"><button class="btn ghost" id="demoBtn">示例</button><button class="btn ghost" id="saveBtn">保存</button><button class="btn ghost" id="historyBtn">历史</button><button class="btn ghost" id="printBtn">打印报告</button><button class="btn ghost" id="resetBtn">清空</button></div>
+</div></header>
+<div class="layout">
+<aside class="side"><div class="side-head"><b>目标配合比设计</b><span>原材料默认已检验合格</span></div><nav class="steps" id="stepNav"></nav></aside>
+<main class="main">
+<section class="hero"><div><h2>基层、底基层目标配合比设计</h2><p>按“设计条件—候选级配—击实曲线—5个结合料剂量—无侧限抗压—推荐配比—剂量标定—延迟时间”的顺序完成设计。</p></div><div class="hero-stat"><div><b id="heroStep">1/8</b><span>当前步骤</span></div><div><b id="heroCandidate">0</b><span>候选曲线</span></div><div><b id="heroStatus">待设计</b><span>结论状态</span></div></div></section>
+<section class="card" id="step1"><div class="card-head"><div><h2><span class="section-no">1</span>设计相关信息</h2><p>填写图纸与结构层要求；结合料可为一种或多种。备料信息放在筛分表上端。</p></div><span class="badge">原材料默认合格</span></div><div class="card-body">
+  <div class="grid">
+    <div class="field span-3"><label>配比名称</label><input id="mixName" placeholder="例如：水泥稳定碎石基层目标配合比"></div>
+    <div class="field span-2"><label>公路等级</label><select id="roadClass"><option>高速公路</option><option selected>一级公路</option><option>二级公路</option><option>三级公路</option><option>四级公路</option></select></div>
+    <div class="field span-2"><label>交通荷载等级</label><select id="traffic"><option>极重</option><option>特重</option><option selected>重</option><option>中等</option><option>轻</option></select></div>
+    <div class="field span-2"><label>结构层位</label><select id="layer"><option selected>基层</option><option>底基层</option></select></div>
+    <div class="field span-3"><label>材料类型</label><select id="materialType"></select></div>
+    <div class="field span-2"><label>试验方法</label><select id="compactionMethod"><option>重型击实法</option><option>振动压实法</option></select></div>
+    <div class="field span-2"><label>公称最大粒径</label><select id="nominalMax"><option value="19">19.0 mm</option><option value="26.5" selected>26.5 mm</option><option value="31.5">31.5 mm</option><option value="37.5">37.5 mm</option></select></div>
+    <div class="field span-2"><label>设计压实度方式</label><select id="compactionMode"><option value="auto">规范自动</option><option value="custom">自定义</option></select></div>
+    <div class="field span-2"><label>设计压实度</label><div class="unit"><input id="compaction" type="number" value="98" min="80" max="100" step=".1"><span>%</span></div><small id="compactionHint"></small></div>
+    <div class="field span-2"><label>保证率方式</label><select id="reliabilityMode"><option value="auto">规范自动</option><option value="custom">自定义</option></select></div>
+    <div class="field span-2"><label>保证率</label><div class="unit"><input id="reliabilityRate" type="number" value="95" min="50.1" max="99.99" step=".1"><span>%</span></div><small id="reliabilityHint">Za=1.645</small></div>
+    <div class="field span-4" id="ucsDesignField"><label>无侧限抗压强度设计值</label><div class="unit"><input id="designStrength" type="number" value="5" min="0" step=".1"><span>MPa</span></div></div>
+    <div class="field span-4" id="cbrDesignField" hidden><label>CBR设计值</label><select id="cbrDesignMode"><option value="auto">规范自动</option><option value="custom">自定义</option></select><div class="unit"><input id="cbrDesign" type="number" value="180" min="0" step="1"><span>%</span></div><small id="cbrDesignHint"></small></div>
+    <div class="field span-4" id="resilientDesignField" hidden><label>回弹模量设计值</label><select id="resilientDesignMode"><option value="auto">规范自动</option><option value="custom">自定义</option></select><div class="unit"><input id="resilientDesign" type="number" value="200" min="0" step="1"><span>MPa</span></div><small id="resilientDesignHint"></small></div>
+    <div class="field span-4" id="flexuralDesignField" hidden><label>弯拉强度设计值</label><div class="unit"><input id="flexuralDesign" type="number" value="4.5" min="0" step=".1"><span>MPa</span></div></div>
+    <div class="field span-4" id="elasticDesignField" hidden><label>弹性模量设计值</label><div class="unit"><input id="elasticDesign" type="number" value="28000" min="0" step="100"><span>MPa</span></div></div>
+  </div>
+  <div id="designRule" class="callout info"></div>
+  <div class="subhead"><div><h3>图纸推荐结合料用量</h3><p>各结合料剂量均按“结合料质量÷被稳定材料干质量×100%”填写；多种结合料在试验剂量变化时保持相互比例同步增减。</p></div><button class="btn soft sm" id="addBinderBtn">添加结合料</button></div>
+  <div class="table-wrap"><table class="data" id="binderTable"></table></div>
+</div></section>
+
+<section class="card" id="step2"><div class="card-head"><div><h2><span class="section-no">2</span>材料分档、筛分与候选级配</h2><p>按材料类型构造规定数量的候选曲线，再反算各档料整数掺配比例。</p></div><span class="badge gold">JTG/T F20 4.6.8、附录A</span></div><div class="card-body">
+  <div id="blendArea">
+    <div class="grid">
+      <div class="field span-2"><label>备料档数</label><select id="gradeCount"></select><small id="gradeRule"></small></div>
+      <div class="field span-4"><label>备料组合</label><select id="scheme"></select></div>
+      <div class="field span-4"><label>规范推荐级配</label><select id="profile"></select><small id="profileRule"></small></div>
+      <div class="span-2" style="align-self:end"><button class="btn soft sm" id="addStockBtn">增加一档</button> <button class="btn red sm" id="removeStockBtn">删除一档</button></div>
+    </div>
+    <div id="customPanel" class="custom-panel" hidden><div class="toolbar"><b>自定义级配上下限（通过率%）</b><button class="btn soft sm" id="copyLimitsBtn">复制当前规范范围</button></div><div id="customGrid" class="custom-grid"></div></div>
+    <div class="grid"><div class="field span-4"><label>筛分录入方式</label><select id="sieveEntryMode"><option value="mass">输入筛余质量自动计算</option><option value="passing">直接输入通过百分率</option></select></div></div>
+    <div id="screeningModeNotice" class="callout info"></div>
+    <div class="table-wrap" id="massEntryArea"><table class="data" id="massTable"></table></div>
+    <div class="toolbar"><span id="massNotice" class="muted">填写完成后计算。</span><div><button class="btn soft" id="fillTypicalBtn">填充完整示例</button> <button class="btn primary" id="buildCandidatesBtn">计算并构造4条候选曲线</button></div></div>
+    <div class="table-wrap"><table class="data" id="passingTable"></table></div>
+    <div id="candidateNotice" class="callout info"></div>
+    <div class="candidate-grid" id="candidateCards"></div>
+    <div class="legend"><span><i style="background:#c44"></i>上限</span><span><i style="background:#3977a8"></i>下限</span><span><i style="background:#d39b3c"></i>中值</span><span><i style="background:#168053"></i>候选曲线</span></div>
+    <div class="chart" id="gradationChart"></div>
+  </div>
+</div></section>
+
+<section class="card" id="step3"><div class="card-head"><div><h2 id="step3Title"><span class="section-no">3</span>多条候选级配的击实比较</h2><p id="step3Desc">在图纸推荐总结合料用量下分别试验，综合最大干密度与级配位置推荐目标级配。</p></div><span class="badge" id="step3Badge">推荐剂量固定</span></div><div class="card-body"><div id="candidateCompaction"></div><div id="densestNotice" class="callout warn"></div><div id="candidateConfirmArea" hidden></div></div></section>
+
+<section class="card" id="step4"><div class="card-head"><div><h2 id="step4Title"><span class="section-no">4</span>最密实级配的5个结合料剂量击实</h2><p id="step4Desc">按相邻增量Δ依次形成“推荐-2Δ、推荐-Δ、推荐、推荐+Δ、推荐+2Δ”5个剂量。</p></div><span class="badge gold">不少于5个剂量</span></div><div class="card-body">
+  <div class="grid">
+    <div class="field span-3"><label>图纸推荐总剂量（占被稳定材料）</label><input id="centerDose" disabled></div>
+    <div class="field span-3"><label>相邻剂量增量 Δ</label><select id="doseStep"><option value=".5">0.5个百分点</option><option value="1">1.0个百分点</option><option value="1.5">1.5个百分点</option><option value="2" selected>2.0个百分点</option></select></div>
+    <div class="span-3" style="align-self:end"><button class="btn soft" id="rebuildDoseBtn">重建5个剂量</button></div>
+  </div>
+  <div id="doseTable" style="margin-top:12px"></div><div id="doseNotice" class="callout info"></div>
+</div></section>
+
+<section class="card" id="step5"><div class="card-head"><div><h2 id="step5Title"><span class="section-no">5</span>标准试件、无侧限抗压强度与剂量确定</h2><p id="step5Desc">选择每组试件数量后逐个录入强度，保留1位小数；录满一个输入框后自动跳至下一个。</p></div><span class="badge" id="step5Badge">JTG 3441 T0805</span></div><div class="card-body">
+ <div id="boundStrengthArea">
+  <div class="grid"><div class="field span-3"><label>每组试件数量</label><input id="specimenCount" type="number" min="1" max="20" step="1" value="9"><small id="specimenHint"></small></div></div>
+  <div id="strengthNotice" class="callout info"></div>
+  <div class="table-wrap"><table class="data" id="strengthTable"></table></div>
+  <div id="doseDecision" class="callout warn"></div>
+  <div id="leanExtraArea" hidden>
+   <div class="subhead"><div><h3>碾压贫混凝土弯拉与弹性模量验证</h3><p>在无侧限抗压确定的推荐剂量下，分别录入弯拉强度和弹性模量试件结果。</p></div></div>
+   <div class="grid"><div class="field span-3"><label>弯拉试件数量</label><input id="flexuralSpecimenCount" type="number" min="1" max="12" value="3"></div><div class="field span-3"><label>模量试件数量</label><input id="elasticSpecimenCount" type="number" min="1" max="12" value="3"></div></div>
+   <div id="flexuralTestArea"></div><div id="elasticTestArea"></div><div id="leanDecision" class="callout warn"></div>
+  </div>
+ </div>
+ <div id="unboundPerformanceArea" hidden>
+  <div class="grid"><div class="field span-3" id="cbrCountField"><label>CBR试件数量</label><input id="cbrSpecimenCount" type="number" min="1" max="12" step="1" value="3"></div><div class="field span-3"><label>回弹模量试件数量</label><input id="resilientSpecimenCount" type="number" min="1" max="12" step="1" value="3"></div></div>
+  <div class="subhead"><div><h3>CBR试验</h3><p id="cbrTestHelp">逐个录入试件CBR结果，自动计算平均值并与设计值比较。</p></div></div><div id="cbrTestArea"></div>
+  <div class="subhead"><div><h3>回弹模量试验</h3><p>逐个录入回弹模量结果，自动计算平均值并与设计值比较。</p></div></div><div id="resilientTestArea"></div>
+  <div id="unboundDecision" class="callout warn"></div>
+ </div>
+</div></section>
+
+<section class="card" id="step6"><div class="card-head"><div><h2><span class="section-no">6</span>推荐配合比与设计结论</h2><p id="step6Desc">综合级配、击实和无侧限抗压强度，形成推荐配合比。</p></div><span class="badge" id="finalBadge">待完成</span></div><div class="card-body">
+  <div class="summary" id="finalSummary"></div>
+  <div class="result-box" style="margin-top:12px"><h3>推荐配合比</h3><div class="result-line" id="finalRatio">待完成前述试验</div><div id="finalDetails"></div></div>
+  <div class="checklist" id="finalChecklist"></div>
+  <div id="finalNotice" class="callout warn"></div>
+</div></section>
+
+<section class="card" id="step7"><div class="card-head"><div><h2><span class="section-no">7</span>结合料剂量标准曲线与剂量测定</h2><p>根据EDTA滴定结果建立“结合料剂量-EDTA消耗量”标准曲线，并反算未知样品的结合料剂量。</p></div><span class="badge blue">EDTA标准曲线</span></div><div class="card-body">
+  <div class="grid"><div class="field span-4"><label>EDTA测定对象</label><select id="edtaBinder"></select><small>多结合料时应选择实际采用EDTA滴定控制的活性结合料，而不是默认把全部掺料作为同一种结合料。</small></div></div>
+  <div class="toolbar"><span class="muted">每个标准剂量可录入2次滴定；消耗量=终读数-初读数。</span><button class="btn soft" id="addStandardBtn">增加标准点</button></div>
+  <div class="table-wrap"><table class="data" id="standardTable"></table></div>
+  <div class="chart sm" id="standardChart" style="margin-top:12px"></div>
+  <div class="subhead"><div><h3>现场样品结合料剂量测定</h3><p>用标准曲线反算结合料剂量。</p></div><button class="btn soft sm" id="addMeasureBtn">增加测定</button></div>
+  <div class="table-wrap"><table class="data" id="measureTable"></table></div><div id="standardNotice" class="callout info"></div>
+</div></section>
+
+<section class="card" id="step8"><div class="card-head"><div><h2><span class="section-no">8</span>延迟时间试验</h2><p>直接录入不同延迟时间的强度代表值，绘制延迟时间-强度曲线并确定最大允许延迟时间。</p></div><span class="badge gold">施工时限</span></div><div class="card-body">
+  <div class="toolbar"><span class="muted">延迟时间从加水拌和开始计；判定线采用第一步的无侧限抗压设计值。</span><button class="btn soft" id="addDelayBtn">增加时间点</button></div>
+  <div class="table-wrap"><table class="data" id="delayTable"></table></div>
+  <div class="chart sm" id="delayChart" style="margin-top:12px"></div><div id="delayNotice" class="callout warn"></div>
+</div></section>
+</main></div>
+<footer class="foot">设计依据：JTG/T F20—2015《公路路面基层施工技术细则》第4章及附录A，JTG 3441—2024《公路工程无机结合料稳定材料试验规程》，《道路工程》（2023年版）第四章。软件默认原材料检验合格；输出为目标配合比设计辅助结果，最终采用值应由试验负责人结合图纸、试验报告和施工验证确认。</footer>
+
+<button class="back-top no-print" id="backTop" type="button" aria-label="返回页面顶部">↑ 返回顶部</button>
+<div class="modal" id="historyModal"><div class="modal-box"><div class="modal-head"><b>历史设计</b><button class="btn soft sm" id="closeHistoryBtn">关闭</button></div><div class="modal-body" id="historyList"></div></div></div>
+
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const round=(v,n=2)=>Number.isFinite(Number(v))?Math.round(Number(v)*10**n)/10**n:null;
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const mean=a=>a.length?a.reduce((s,v)=>s+v,0)/a.length:NaN;
+const sampleSd=a=>a.length>1?Math.sqrt(a.reduce((s,v)=>s+(v-mean(a))**2,0)/(a.length-1)):NaN;
+const nums=s=>String(s??"").split(/[,，;；\s]+/).map(Number).filter(Number.isFinite);
+const fmtS=s=>Number(s)===19?"19.0":String(s);
+const STEPS=["设计信息","分档与候选级配","候选级配击实","5个剂量击实","强度与剂量","推荐配合比","剂量标准曲线","延迟时间"];
+const SIEVES=[53,37.5,31.5,26.5,19,16,13.2,9.5,4.75,2.36,1.18,.6,.3,.15,.075];
+const COLORS=["#168053","#845ec2","#d06b32","#277da1","#c74b50","#6b8e23"];
+const R=o=>Object.fromEntries(Object.entries(o).map(([k,v])=>[Number(k),v]));
+const MATERIALS={
+ cementGraded:{label:"水泥稳定级配碎石（砾石）",family:"cement",blend:true,binders:[["水泥",5]],age:"7d抗压；90d弯拉/模量",params:["ucs","flex","elastic","shrink","scour","frost"]},
+ cementSoil:{label:"水泥稳定土、砂或石屑",family:"cement",blend:false,binders:[["水泥",6]],age:"7d抗压；90d弯拉/模量",params:["ucs","flex","elastic","shrink","scour","frost"]},
+ limeSoil:{label:"石灰稳定土",family:"lime",blend:false,binders:[["石灰",8]],age:"7d抗压；180d弯拉/模量",params:["ucs","resilient","shrink","scour","frost"]},
+ limeFlyashAgg:{label:"石灰粉煤灰稳定级配碎石（砾石）",family:"limeFlyash",blend:true,binders:[["石灰",5],["粉煤灰",15]],age:"7d抗压；180d弯拉/模量",params:["ucs","flex","elastic","shrink","scour","frost"]},
+ limeFlyashSoil:{label:"石灰粉煤灰稳定土",family:"limeFlyash",blend:false,binders:[["石灰",5],["粉煤灰",15]],age:"7d抗压；180d弯拉/模量",params:["ucs","resilient","shrink","scour","frost"]},
+ limeCinderAgg:{label:"石灰煤渣稳定材料",family:"limeCinder",blend:true,binders:[["石灰",8],["煤渣",27]],age:"7d抗压；180d弯拉/模量",params:["ucs","flex","elastic","shrink","scour","frost"]},
+ limeCinderSoil:{label:"石灰煤渣稳定土",family:"limeCinder",blend:false,binders:[["石灰",6],["煤渣",18]],age:"7d抗压；180d弯拉/模量",params:["ucs","resilient","shrink","scour","frost"]},
+ cementFlyashAgg:{label:"水泥粉煤灰稳定级配碎石（砾石）",family:"cementFlyash",blend:true,binders:[["水泥",4],["粉煤灰",12]],age:"7d抗压；90d弯拉/模量",params:["ucs","flex","elastic","shrink","scour","frost"]},
+ cementFlyashSoil:{label:"水泥粉煤灰稳定土",family:"cementFlyash",blend:false,binders:[["水泥",4],["粉煤灰",12]],age:"7d抗压；90d弯拉/模量",params:["ucs","resilient","shrink","scour","frost"]},
+ cementCinderAgg:{label:"水泥煤渣稳定材料",family:"cementCinder",blend:true,binders:[["水泥",4],["煤渣",28]],age:"7d抗压；90d弯拉/模量",params:["ucs","flex","elastic","shrink","scour","frost"]},
+ cementCinderSoil:{label:"水泥煤渣稳定土",family:"cementCinder",blend:false,binders:[["水泥",5],["煤渣",20]],age:"7d抗压；90d弯拉/模量",params:["ucs","resilient","shrink","scour","frost"]},
+ cementLime:{label:"水泥石灰综合稳定材料",family:"cementLime",blend:true,binders:[["水泥",3],["石灰",2]],age:"按主导结合料确定龄期",params:["ucs","flex","elastic","shrink","scour","frost"]},
+ graded:{label:"级配碎石（砾石）",family:"unbound",blend:true,binders:[],age:"CBR与回弹模量",params:["cbr","resilient","scour"]},
+ unscreened:{label:"未筛分碎石（砾石）",family:"unbound",blend:false,binders:[],age:"CBR与回弹模量",params:["cbr","resilient"]},
+ natural:{label:"天然砾石（砾石土）",family:"unbound",blend:false,binders:[],age:"CBR与回弹模量",params:["cbr","resilient"]},
+ leanConcrete:{label:"碾压贫混凝土",family:"lean",blend:true,binders:[["水泥",10]],age:"7d抗压、弯拉与弹性模量",params:["ucs","flex","elastic","shrink","frost"]}
+};
+const PARAMS={
+ ucs:{label:"无侧限抗压强度设计值",unit:"MPa",value:5},
+ flex:{label:"弯拉强度设计值",unit:"MPa",value:""},
+ elastic:{label:"弹性/弯拉回弹模量",unit:"MPa",value:""},
+ resilient:{label:"回弹模量设计值",unit:"MPa",value:""},
+ cbr:{label:"CBR设计值",unit:"%",value:160},
+ shrink:{label:"收缩特性",unit:"专项要求",value:""},
+ scour:{label:"抗冲刷限值",unit:"g 或项目指标",value:""},
+ frost:{label:"抗冻性限值",unit:"%",value:""}
+};
+const PROFILES={
+ CB1:{label:"C-B-1（26.5mm，基层推荐）",table:"F20表4.5.4",nom:26.5,r:R({26.5:[100,100],19:[82,86],16:[73,79],13.2:[65,72],9.5:[53,62],4.75:[35,45],2.36:[22,31],1.18:[13,22],.6:[8,15],.3:[5,10],.15:[3,7],.075:[2,5]})},
+ CB2:{label:"C-B-2（19mm，基层推荐）",table:"F20表4.5.4",nom:19,r:R({19:[100,100],16:[88,93],13.2:[76,86],9.5:[59,72],4.75:[35,45],2.36:[22,31],1.18:[13,22],.6:[8,15],.3:[5,10],.15:[3,7],.075:[2,5]})},
+ CB3:{label:"C-B-3（31.5mm密实型）",table:"F20表4.5.4",nom:31.5,r:R({31.5:[100,100],19:[68,86],9.5:[38,58],4.75:[22,32],2.36:[16,28],.6:[8,15],.075:[0,3]})},
+ CC1:{label:"C-C-1（31.5mm）",table:"F20表4.5.4",nom:31.5,r:R({37.5:[100,100],31.5:[90,100],26.5:[81,94],19:[67,83],16:[61,78],13.2:[54,73],9.5:[45,64],4.75:[30,50],2.36:[19,36],1.18:[12,26],.6:[8,19],.3:[5,14],.15:[3,10],.075:[2,7]})},
+ CC2:{label:"C-C-2（26.5mm）",table:"F20表4.5.4",nom:26.5,r:R({31.5:[100,100],26.5:[90,100],19:[73,87],16:[65,82],13.2:[58,75],9.5:[47,66],4.75:[30,50],2.36:[19,36],1.18:[12,26],.6:[8,19],.3:[5,14],.15:[3,10],.075:[2,7]})},
+ CC3:{label:"C-C-3（19mm）",table:"F20表4.5.4",nom:19,r:R({26.5:[100,100],19:[90,100],16:[79,92],13.2:[67,83],9.5:[52,71],4.75:[30,50],2.36:[19,36],1.18:[12,26],.6:[8,19],.3:[5,14],.15:[3,10],.075:[2,7]})},
+ LFA2:{label:"LF-A-2（石灰粉煤灰，26.5mm）",table:"F20表4.5.6",nom:26.5,r:R({26.5:[100,100],19:[82,89],16:[73,84],13.2:[65,78],9.5:[53,67],4.75:[35,45],2.36:[22,31],1.18:[13,22],.6:[8,15],.3:[5,10],.15:[3,7],.075:[2,5]})},
+ LFB2:{label:"LF-B-2（石灰粉煤灰，26.5mm）",table:"F20表4.5.6",nom:26.5,r:R({31.5:[100,100],26.5:[90,100],19:[73,87],16:[65,82],13.2:[58,75],9.5:[47,66],4.75:[30,50],2.36:[19,36],1.18:[12,26],.6:[8,19],.075:[2,7]})},
+ CFA2:{label:"CF-A-2（水泥粉煤灰，26.5mm）",table:"F20表4.5.7",nom:26.5,r:R({26.5:[100,100],19:[79,88],16:[70,82],13.2:[61,76],9.5:[49,64],4.75:[30,40],2.36:[19,28],1.18:[12,20],.6:[8,14],.3:[5,10],.15:[3,7],.075:[2,5]})},
+ CFB2:{label:"CF-B-2（水泥粉煤灰，26.5mm）",table:"F20表4.5.7",nom:26.5,r:R({31.5:[100,100],26.5:[90,100],19:[70,86],16:[62,79],13.2:[54,72],9.5:[42,62],4.75:[25,45],2.36:[16,31],1.18:[11,22],.6:[7,15],.075:[2,5]})},
+ GA1:{label:"G-A-1（31.5mm级配碎石）",table:"F20表4.5.8",nom:31.5,r:R({37.5:[100,100],31.5:[90,100],26.5:[80,93],19:[64,81],16:[57,75],13.2:[50,69],9.5:[40,60],4.75:[25,45],2.36:[16,31],1.18:[11,22],.6:[7,15],.075:[2,5]})},
+ GA2:{label:"G-A-2（26.5mm级配碎石）",table:"F20表4.5.8",nom:26.5,r:R({31.5:[100,100],26.5:[90,100],19:[70,86],16:[62,79],13.2:[54,72],9.5:[42,62],4.75:[25,45],2.36:[16,31],1.18:[11,22],.6:[7,15],.075:[2,5]})},
+ GA3:{label:"G-A-3（31.5mm级配碎石）",table:"F20表4.5.8",nom:31.5,r:R({31.5:[100,100],26.5:[90,95],19:[72,84],16:[65,79],13.2:[57,72],9.5:[47,62],4.75:[30,40],2.36:[19,28],1.18:[12,20],.6:[8,14],.3:[5,10],.15:[3,7],.075:[2,5]})},
+ GA4:{label:"G-A-4（26.5mm级配碎石）",table:"F20表4.5.8",nom:26.5,r:R({26.5:[100,100],19:[79,88],16:[70,82],13.2:[61,76],9.5:[49,64],4.75:[30,40],2.36:[19,28],1.18:[12,20],.6:[8,14],.3:[5,10],.15:[3,7],.075:[2,5]})},
+ GA5:{label:"G-A-5（19mm级配碎石）",table:"F20表4.5.8",nom:19,r:R({26.5:[100,100],19:[95,100],16:[82,89],13.2:[70,79],9.5:[53,63],4.75:[30,40],2.36:[19,28],1.18:[12,20],.6:[8,14],.3:[5,10],.15:[3,7],.075:[2,5]})},
+ GB2:{label:"G-B-2（未筛分碎石）",table:"F20表4.5.9",nom:31.5,r:R({37.5:[100,100],31.5:[83,100],19:[54,84],9.5:[29,59],4.75:[17,45],2.36:[11,35],.6:[6,21],.075:[0,10]})},
+ NAT:{label:"天然砾石、砾石土",table:"F20表4.5.10",nom:37.5,r:R({53:[100,100],37.5:[80,100],9.5:[40,100],4.75:[25,85],.6:[8,45],.075:[0,15]})}
+};
+const defaultState=()=>({
+ binders:[],params:{},stocks:[
+  {name:"0～4.75mm",source:"料场",sample:"",passes:{},total:"",washed:"",bottom:"",masses:{}},
+  {name:"4.75～9.5mm",source:"料场",sample:"",passes:{},total:"",washed:"",bottom:"",masses:{}},
+  {name:"9.5～19mm",source:"料场",sample:"",passes:{},total:"",washed:"",bottom:"",masses:{}},
+  {name:"19～26.5mm",source:"料场",sample:"",passes:{},total:"",washed:"",bottom:"",masses:{}}
+ ],candidates:[],selectedCandidate:null,doses:[],strength:{},fluct:{},durability:{},completed:{}
+});
+let state=defaultState();
+const type=()=>MATERIALS[$("materialType").value];
+const limits=()=>PROFILES[$("profile").value]?.r||{};
+const recommendedTotal=()=>state.binders.reduce((s,b)=>s+(Number(b.dose)||0),0);
+const binderBreakdown=total=>{const base=recommendedTotal();return state.binders.map(b=>{const dose=base>0?total*(Number(b.dose)||0)/base:0;return{name:b.name,dose,value:dose}})};
+
+function buildNav(){
+ $("stepNav").innerHTML=STEPS.map((s,i)=>`<a class="step-link" href="#step${i+1}" data-step="${i+1}"><span class="n">${i+1}</span><span>${s}</span><span class="ok">${state.completed[i+1]?"✓":""}</span></a>`).join("");
+ const observer=new IntersectionObserver(entries=>{const visible=entries.filter(x=>x.isIntersecting).sort((a,b)=>b.intersectionRatio-a.intersectionRatio)[0];if(!visible)return;const n=visible.target.id.replace("step","");document.querySelectorAll(".step-link").forEach(a=>a.classList.toggle("active",a.dataset.step===n));$("heroStep").textContent=`${n}/8`;},{rootMargin:"-90px 0px -55% 0px",threshold:[.05,.3]});
+ for(let i=1;i<=8;i++)observer.observe($(`step${i}`));
+}
+function materialOptions(){
+ $("materialType").innerHTML=Object.entries(MATERIALS).map(([id,m])=>`<option value="${id}">${m.label}</option>`).join("");
+ $("materialType").value="cementGraded";
+}
+function applyMaterial(resetBinders=true){
+ const m=type();if(resetBinders)state.binders=m.binders.map(([name,dose])=>({name,dose}));
+ $("needBlend").checked=m.blend;$("blendArea").hidden=!m.blend;$("blendSkip").hidden=m.blend;
+ $("ageHint").textContent=m.age;
+ renderBinders();renderParams();updateProfiles();renderDesignRule();rebuildDoses();renderDurability();refreshAll();
+}
+function renderDesignRule(){
+ const m=type(),layer=$("layer").value,road=$("roadClass").value;
+ let text=`当前为${m.label}·${layer}。`;
+ if(m.family==="unbound")text+=` 强度控制以CBR和回弹模量为主；JTG/T F20 4.8要求级配碎石构造3～4条试验曲线。`;
+ else text+=` 目标配合比应设置不少于5个结合料剂量，并以7d无侧限抗压强度为主要控制指标。`;
+ if(["高速公路","一级公路"].includes(road)&&layer==="基层"&&!["unbound"].includes(m.family))text+=` 当前属于高等级公路基层，应验证7d抗压与90d或180d弯拉强度/模量的关系。`;
+ $("designRule").innerHTML=`<b>自动提示：</b>${text} 原材料试验在本软件中按“已合格”处理。`;
+}
+function renderBinders(){
+ if(!state.binders.length){$("binderTable").innerHTML=`<tbody><tr><td class="muted">无结合料；后续按级配碎石/天然粒料流程控制。</td></tr></tbody>`;return}
+ $("binderTable").innerHTML=`<thead><tr><th>结合料</th><th>图纸推荐用量（占全部干混合料）</th><th>内部比例</th><th>操作</th></tr></thead><tbody>${state.binders.map((b,i)=>`<tr><td><input data-binder-name="${i}" value="${b.name}"></td><td><input type="number" min="0" step=".1" data-binder-dose="${i}" value="${b.dose}"> %</td><td>${recommendedTotal()>0?round((Number(b.dose)||0)/recommendedTotal()*100,1):0}%</td><td><button class="btn red sm" data-binder-del="${i}">删除</button></td></tr>`).join("")}<tr><td><b>合计</b></td><td><b>${round(recommendedTotal(),2)}%</b></td><td>100%</td><td></td></tr></tbody>`;
+ document.querySelectorAll("[data-binder-name]").forEach(el=>el.oninput=()=>{state.binders[+el.dataset.binderName].name=el.value;refreshFinal()});
+ document.querySelectorAll("[data-binder-dose]").forEach(el=>el.onchange=()=>{state.binders[+el.dataset.binderDose].dose=Number(el.value)||0;renderBinders();rebuildDoses();refreshAll()});
+ document.querySelectorAll("[data-binder-del]").forEach(el=>el.onclick=()=>{state.binders.splice(+el.dataset.binderDel,1);renderBinders();rebuildDoses();refreshAll()});
+}
+function renderParams(){
+ const wanted=type().params;
+ for(const k of wanted)if(state.params[k]===undefined)state.params[k]=PARAMS[k].value;
+ $("paramGrid").innerHTML=wanted.map(k=>{const p=PARAMS[k];return `<div class="param-card"><h4>${p.label}</h4><div class="row"><input data-param="${k}" value="${state.params[k]??""}" placeholder="留空为未规定"><input value="${p.unit}" disabled></div></div>`}).join("");
+ document.querySelectorAll("[data-param]").forEach(el=>el.oninput=()=>{state.params[el.dataset.param]=el.value;renderStrengthTable();renderDurability();refreshFinal()});
+}
+function profileIds(){
+ const f=type().family,n=Number($("nominalMax").value);
+ let ids=f==="limeFlyash"?["LFA2","LFB2"]:f==="cementFlyash"?["CFA2","CFB2"]:f==="unbound"?["GA1","GA2","GA3","GA4","GA5","GB2","NAT"]:["CB1","CB2","CB3","CC1","CC2","CC3"];
+ return ids.sort((a,b)=>Math.abs(PROFILES[a].nom-n)-Math.abs(PROFILES[b].nom-n));
+}
+function updateProfiles(){
+ const old=$("profile").value,ids=profileIds();
+ $("profile").innerHTML=ids.map(id=>`<option value="${id}">${PROFILES[id].label} · ${PROFILES[id].table}</option>`).join("");
+ $("profile").value=ids.includes(old)?old:ids[0];renderPassingTable();renderMassTable();state.candidates=[];renderCandidates();renderFluctTable();
+}
+function addStock(stock={name:"新增分档",source:"料场",sample:"",passes:{},total:"",washed:"",bottom:"",masses:{}}){state.stocks.push(stock);renderStockMeta();renderPassingTable();renderMassTable()}
+function renderStockMeta(){
+ $("stockMetaTable").innerHTML=`<thead><tr><th>档号</th><th>规格/名称</th><th>来源或料仓</th><th>样品编号</th><th>操作</th></tr></thead><tbody>${state.stocks.map((s,i)=>`<tr><td>${i+1}</td><td><input data-stock-field="name" data-stock="${i}" value="${s.name}"></td><td><input data-stock-field="source" data-stock="${i}" value="${s.source}"></td><td><input data-stock-field="sample" data-stock="${i}" value="${s.sample}"></td><td><button class="btn red sm" data-stock-del="${i}" ${state.stocks.length<=1?"disabled":""}>删除</button></td></tr>`).join("")}</tbody>`;
+ document.querySelectorAll("[data-stock-field]").forEach(el=>el.oninput=()=>{state.stocks[+el.dataset.stock][el.dataset.stockField]=el.value;renderPassingTable();renderMassTable()});
+ document.querySelectorAll("[data-stock-del]").forEach(el=>el.onclick=()=>{state.stocks.splice(+el.dataset.stockDel,1);renderStockMeta();renderPassingTable();renderMassTable();state.candidates=[];renderCandidates()});
+}
+function controlledSieves(){return Object.keys(limits()).map(Number).sort((a,b)=>b-a)}
+function renderPassingTable(){
+ const ss=controlledSieves();
+ if(!ss.length){$("passingTable").innerHTML=`<tbody><tr><td>请先选择级配范围</td></tr></tbody>`;return}
+ $("passingTable").innerHTML=`<thead><tr><th>筛孔（mm）</th><th>规范范围（%）</th>${state.stocks.map((s,i)=>`<th>${i+1}档<br>${s.name}</th>`).join("")}</tr></thead><tbody>${ss.map(s=>`<tr><td>${fmtS(s)}</td><td>${limits()[s][0]}～${limits()[s][1]}</td>${state.stocks.map((st,i)=>`<td><input type="number" min="0" max="100" step=".1" data-pass-stock="${i}" data-pass-sieve="${s}" value="${st.passes[s]??""}"></td>`).join("")}</tr>`).join("")}</tbody>`;
+ document.querySelectorAll("[data-pass-stock]").forEach(el=>{el.disabled=$("sieveEntryMode")?.value==="mass";el.oninput=()=>{const st=state.stocks[+el.dataset.passStock];st.passes[el.dataset.passSieve]=el.value===""?"":Number(el.value);state.candidates=[];renderCandidates()}});
+}
+function renderMassTable(){
+ const ss=controlledSieves();if(!$("massTable"))return;
+ state.stocks.forEach(st=>{st.masses??={};st.total??="";st.washed??="";st.bottom??=""});
+ $("massTable").innerHTML=`<thead><tr><th>项目/筛孔</th>${state.stocks.map((s,i)=>`<th>${i+1}档 ${s.name}</th>`).join("")}</tr></thead><tbody>
+ <tr><td>筛前总质量 m₀（g）</td>${state.stocks.map((s,i)=>`<td><input type="number" step=".01" data-mass-meta="total" data-mass-stock="${i}" value="${s.total}"></td>`).join("")}</tr>
+ <tr><td>水洗后总质量 m洗（g）</td>${state.stocks.map((s,i)=>`<td><input type="number" step=".01" data-mass-meta="washed" data-mass-stock="${i}" value="${s.washed}"></td>`).join("")}</tr>
+ <tr><td>筛底质量 m底（g）</td>${state.stocks.map((s,i)=>`<td><input type="number" step=".01" data-mass-meta="bottom" data-mass-stock="${i}" value="${s.bottom}"></td>`).join("")}</tr>
+ ${ss.map(s=>`<tr><td>${fmtS(s)}mm分计筛余（g）</td>${state.stocks.map((st,i)=>`<td><input type="number" min="0" step=".01" data-retained-stock="${i}" data-retained-sieve="${s}" value="${st.masses[s]??""}"></td>`).join("")}</tr>`).join("")}</tbody>`;
+ document.querySelectorAll("[data-mass-meta]").forEach(el=>el.oninput=()=>{state.stocks[+el.dataset.massStock][el.dataset.massMeta]=el.value});
+ document.querySelectorAll("[data-retained-stock]").forEach(el=>el.oninput=()=>{state.stocks[+el.dataset.retainedStock].masses[el.dataset.retainedSieve]=el.value});
+}
+function calculatePassesFromMass(){
+ const ss=controlledSieves(),errors=[];
+ state.stocks.forEach((st,i)=>{const m0=Number(st.total),washed=Number(st.washed),bottom=Number(st.bottom);if(!(m0>0&&washed>0&&bottom>=0)){errors.push(`${i+1}档的m₀、m洗或m底未完整填写`);return}let sum=0;for(const s of ss){const v=Number(st.masses?.[s]);if(!(v>=0)){errors.push(`${i+1}档${fmtS(s)}mm筛余质量未填写`);return}sum+=v}const loss=washed-bottom-sum,corrected=m0-loss;if(loss<-.01||!(corrected>0)){errors.push(`${i+1}档筛余与筛底质量之和大于m洗，或修正质量无效`);return}let cumulative=0;st.passes={};for(const s of ss){cumulative+=Number(st.masses[s])/corrected*100;st.passes[s]=round(clamp(100-cumulative,0,100),1)}});
+ $("massNotice").className=errors.length?"bad":"good";$("massNotice").textContent=errors.length?errors.join("；"):"已完成筛分损耗修正和各筛孔通过率计算。";if(!errors.length){renderPassingTable();state.candidates=[];renderCandidates()}
+}
+function toggleSieveEntry(){
+ const mass=$("sieveEntryMode").value==="mass";$("massEntryArea").hidden=!mass;document.querySelectorAll("[data-pass-stock]").forEach(el=>el.disabled=mass);if(mass)renderMassTable();
+}
+function fillTypical(){
+ const ranges=state.stocks.map((_,i)=>{const defaults=[[0,4.75],[4.75,9.5],[9.5,19],[19,Number($("nominalMax").value)]];return defaults[Math.min(i,3)]});
+ for(let i=0;i<state.stocks.length;i++){const [lo,hi]=ranges[i]||[0,4.75];for(const s of controlledSieves()){let v;if(lo===0){v=s>=hi?100:2+98*Math.pow(s/hi,.55)}else if(s>=hi)v=100;else if(s<=lo)v=0;else v=2+96*(Math.log(s/lo)/Math.log(hi/lo));state.stocks[i].passes[s]=round(clamp(v,0,100),1)}}
+ renderPassingTable();state.candidates=[];renderCandidates();
+}
+function stockPass(i,s){
+ const map=state.stocks[i].passes;if(Number.isFinite(Number(map[s]))&&map[s]!=="")return Number(map[s]);
+ const keys=Object.keys(map).filter(k=>map[k]!==""&&Number.isFinite(Number(map[k]))).map(Number).sort((a,b)=>b-a);if(!keys.length)return NaN;if(s>=keys[0])return Number(map[keys[0]]);if(s<=keys.at(-1))return Number(map[keys.at(-1)]);
+ for(let j=0;j<keys.length-1;j++){const a=keys[j],b=keys[j+1];if(s<=a&&s>=b){const t=(Math.log(s)-Math.log(b))/(Math.log(a)-Math.log(b));return Number(map[b])+(Number(map[a])-Number(map[b]))*t}}return NaN;
+}
+function targetByPower(bias,exponent=null){
+ const lim=limits(),ss=controlledSieves(),D=Number($("nominalMax").value);
+ const pick=s=>{const l=lim[s];return l?l[0]+(l[1]-l[0])*bias:null};
+ const nearest=x=>ss.reduce((a,b)=>Math.abs(b-x)<Math.abs(a-x)?b:a,ss[0]);
+ const dKey=nearest(D),split=nearest(4.75),fine=nearest(.075),pD=pick(dKey),p4=pick(split),pF=pick(fine);
+ const pow=(x,x1,y1,x2,y2)=>{if(exponent!==null&&x1===dKey)return 100*Math.pow(x/D,exponent);const yy1=Math.max(y1,.1),yy2=Math.max(y2,.1),b=Math.log(yy1/yy2)/Math.log(x1/x2),a=yy1/Math.pow(x1,b);return a*Math.pow(x,b)};
+ const out={};for(const s of ss){const raw=s>=split?pow(s,dKey,pD,split,p4):pow(s,split,p4,fine,pF),[lo,hi]=lim[s];out[s]=round(clamp(raw,lo,hi),1)}
+ let prev=100;for(const s of ss){out[s]=Math.min(out[s],prev);prev=out[s]}return out;
+}
+function seeded(seed){let x=seed>>>0;return()=>((x=(x*1664525+1013904223)>>>0)/4294967296)}
+function optimizeToTarget(target,seed){
+ const n=state.stocks.length,ss=controlledSieves(),rand=seeded(seed);
+ const objective=r=>{let e=0;for(const s of ss){const v=r.reduce((a,w,i)=>a+w*stockPass(i,s),0),t=target[s],[lo,hi]=limits()[s];if(!Number.isFinite(v))return 1e30;e+=(v-t)**2+(v<lo?(lo-v)**2*100:0)+(v>hi?(v-hi)**2*100:0)}return e/ss.length};
+ let best=new Array(n).fill(1/n),score=objective(best);
+ for(let k=0;k<9000;k++){const a=Array.from({length:n},()=>-Math.log(Math.max(rand(),1e-9))),sum=a.reduce((x,y)=>x+y),r=a.map(x=>x/sum),sc=objective(r);if(sc<score){best=r;score=sc}}
+ for(const step of [.02,.01,.005,.002]){let changed=true,guard=0;while(changed&&guard++<160){changed=false;for(let a=0;a<n;a++)for(let b=0;b<n;b++){if(a===b||best[a]<step)continue;const r=best.slice();r[a]-=step;r[b]+=step;const sc=objective(r);if(sc<score-1e-8){best=r;score=sc;changed=true}}}}
+ const curve=Object.fromEntries(ss.map(s=>[s,round(best.reduce((a,w,i)=>a+w*stockPass(i,s),0),1)]));
+ const ok=ss.every(s=>curve[s]>=limits()[s][0]-.05&&curve[s]<=limits()[s][1]+.05);
+ return{ratios:best,curve,rmse:Math.sqrt(score),ok};
+}
+function buildCandidates(){
+ const missing=[];state.stocks.forEach((st,i)=>controlledSieves().forEach(s=>{if(!Number.isFinite(stockPass(i,s)))missing.push(`${i+1}档${fmtS(s)}mm`)}));
+ if(missing.length){$("candidateNotice").className="callout error";$("candidateNotice").textContent=`筛分通过率不完整：${missing.slice(0,8).join("、")}${missing.length>8?"等":""}`;return}
+ const defs=[["下偏曲线",.22,null,"附录A幂函数，控制点取级配范围下部22%"],["中值曲线",.5,null,"附录A幂函数，控制点取上下限中值"],["上偏曲线",.78,null,"附录A幂函数，控制点取级配范围上部78%"],["中上密实曲线",.62,null,"附录A两段幂函数，控制点取范围中上部62%"]];
+ state.candidates=defs.map((d,i)=>({id:i+1,name:d[0],method:d[3],target:targetByPower(d[1],d[2]),...optimizeToTarget(targetByPower(d[1],d[2]),2026+i),mdd:"",omc:""}));
+ $("candidateNotice").className=`callout ${state.candidates.every(c=>c.ok)?"":"warn"}`;$("candidateNotice").innerHTML=`<b>构造方法：</b>按附录A以公称最大粒径、4.75mm、0.075mm为控制点，将粗、细集料分成两段，默认用幂函数 y=axᵇ 构造；再以各档实测筛分曲线反算掺配比例。已生成${state.candidates.length}条候选曲线。`;
+ state.selectedCandidate=null;renderCandidates();renderCandidateCompaction();renderFluctTable();refreshAll();
+}
+function renderCandidates(){
+ $("heroCandidate").textContent=state.candidates.length;
+ if(!$("needBlend").checked){$("candidateCards").innerHTML="";$("gradationChart").innerHTML="";return}
+ if(!state.candidates.length){$("candidateCards").innerHTML=`<div class="skip">尚未构造候选曲线。录入筛分数据后，点击“构造并计算候选曲线”。</div>`;$("gradationChart").innerHTML=`<div class="skip" style="margin:25px">等待候选曲线</div>`;return}
+ $("candidateCards").innerHTML=state.candidates.map((c,i)=>`<div class="candidate-card ${state.selectedCandidate===i?"selected":""}"><h4>${i+1}号 · ${c.name} ${c.ok?'<span class="good">合格</span>':'<span class="bad">需调整</span>'}</h4><div class="ratios">${state.stocks.map((s,j)=>`${s.name} ${round(c.ratios[j]*100,1)}%`).join("；")}</div><small>${c.method}；拟合RMSE ${round(c.rmse,2)}</small></div>`).join("");
+ drawGradation();
+}
+function drawGradation(){
+ const lim=limits(),ss=controlledSieves().slice().sort((a,b)=>a-b);if(!ss.length)return;
+ const W=1000,H=410,m={l:52,r:20,t:20,b:55},pw=W-m.l-m.r,ph=H-m.t-m.b,xv=s=>Math.pow(s,.45),xmin=xv(ss[0]),xmax=xv(ss.at(-1)),x=s=>m.l+(xv(s)-xmin)/(xmax-xmin)*pw,y=v=>m.t+(100-v)/100*ph;
+ let grid="";for(let v=0;v<=100;v+=10)grid+=`<line x1="${m.l}" y1="${y(v)}" x2="${W-m.r}" y2="${y(v)}" stroke="#e6ece9"/><text x="${m.l-8}" y="${y(v)+4}" text-anchor="end" font-size="10" fill="#6a7d78">${v}</text>`;
+ const pts=fn=>ss.map(s=>`${x(s)},${y(fn(s))}`).join(" ");
+ const band=[...ss.map(s=>`${x(s)},${y(lim[s][1])}`),...ss.slice().reverse().map(s=>`${x(s)},${y(lim[s][0])}`)].join(" ");
+ let curves="";state.candidates.forEach((c,i)=>{curves+=`<polyline points="${pts(s=>c.curve[s])}" fill="none" stroke="${COLORS[i]}" stroke-width="${state.selectedCandidate===i?4:2.4}" opacity="${state.selectedCandidate===null||state.selectedCandidate===i?1:.45}"/>`;ss.forEach(s=>curves+=`<circle cx="${x(s)}" cy="${y(c.curve[s])}" r="2.6" fill="${COLORS[i]}"><title>${i+1}号 ${fmtS(s)}mm：${c.curve[s]}%</title></circle>`)});
+ const ticks=ss.map(s=>`<line x1="${x(s)}" y1="${H-m.b}" x2="${x(s)}" y2="${H-m.b+5}" stroke="#667"/><text x="${x(s)}" y="${H-m.b+18}" text-anchor="middle" font-size="9" fill="#596b66">${fmtS(s)}</text>`).join("");
+ $("gradationChart").innerHTML=`<svg viewBox="0 0 ${W} ${H}">${grid}<polygon points="${band}" fill="rgba(26,138,103,.08)"/><polyline points="${pts(s=>lim[s][1])}" fill="none" stroke="#c44" stroke-dasharray="6 4" stroke-width="1.7"/><polyline points="${pts(s=>lim[s][0])}" fill="none" stroke="#3977a8" stroke-dasharray="6 4" stroke-width="1.7"/><polyline points="${pts(s=>(lim[s][0]+lim[s][1])/2)}" fill="none" stroke="#d39b3c" stroke-dasharray="3 4"/>${curves}${ticks}<line x1="${m.l}" y1="${m.t}" x2="${m.l}" y2="${H-m.b}" stroke="#61726d"/><line x1="${m.l}" y1="${H-m.b}" x2="${W-m.r}" y2="${H-m.b}" stroke="#61726d"/><text x="16" y="${m.t+ph/2}" transform="rotate(-90 16 ${m.t+ph/2})" text-anchor="middle" font-size="11">通过率（%）</text><text x="${m.l+pw/2}" y="${H-8}" text-anchor="middle" font-size="11">筛孔尺寸（mm，d^0.45坐标）</text></svg>`;
+}
+function ensureCandidate(){
+ if(!$("needBlend").checked&&state.candidates.length!==1)state.candidates=[{id:1,name:"单一材料",method:"无需分档掺配",ratios:[1],curve:{},target:{},rmse:0,ok:true,mdd:"",omc:""}];
+}
+function renderCandidateCompaction(){
+ ensureCandidate();
+ if(!state.candidates.length){$("candidateCompaction").innerHTML=`<div class="skip">请先在第二步构造候选级配。</div>`;$("densestNotice").textContent="等待候选级配。";return}
+ $("candidateCompaction").innerHTML=`<div class="table-wrap"><table class="data"><thead><tr><th>候选级配</th><th>集料掺配比例</th><th>推荐总结合料剂量</th><th>最佳含水率（%）</th><th>最大干密度（g/cm³）</th><th>比较结论</th></tr></thead><tbody>${state.candidates.map((c,i)=>`<tr><td>${i+1}号 ${c.name}</td><td>${$("needBlend").checked?state.stocks.map((s,j)=>`${round(c.ratios[j]*100,1)}%`).join(" : "):"单一材料"}</td><td>${round(recommendedTotal(),2)}%</td><td><input type="number" step=".1" data-cand-omc="${i}" value="${c.omc??""}"></td><td><input type="number" step=".001" data-cand-mdd="${i}" value="${c.mdd??""}"></td><td>${state.selectedCandidate===i?'<span class="good">最密实</span>':"—"}</td></tr>`).join("")}</tbody></table></div>`;
+ document.querySelectorAll("[data-cand-omc]").forEach(el=>el.oninput=()=>{state.candidates[+el.dataset.candOmc].omc=el.value;selectDensest()});
+ document.querySelectorAll("[data-cand-mdd]").forEach(el=>el.oninput=()=>{state.candidates[+el.dataset.candMdd].mdd=el.value;selectDensest()});
+ selectDensest(false);
+}
+function selectDensest(rerender=true){
+ const valid=state.candidates.map((c,i)=>({i,v:Number(c.mdd)})).filter(x=>x.v>0);
+ state.selectedCandidate=valid.length?valid.sort((a,b)=>b.v-a.v)[0].i:null;
+ if(rerender)renderCandidateCompaction();
+ renderCandidates();renderFluctTable();
+ const c=state.candidates[state.selectedCandidate];
+ $("densestNotice").className=`callout ${c?"":"warn"}`;$("densestNotice").innerHTML=c?`<b>判定：</b>${c.id}号“${c.name}”最大干密度为 ${c.mdd} g/cm³，在已录入候选中最高，确定为最密实掺配比例。`:`请录入各候选级配的最大干密度与最佳含水率；软件只按实测最大干密度比较，不把“靠近中值线”直接当作最佳。`;
+ refreshFinal();
+}
+function rebuildDoses(){
+ const center=recommendedTotal();$("centerDose").value=`${round(center,2)}%`;
+ const old=new Map(state.doses.map(d=>[round(d.dose,3),d]));
+ if(type().family==="unbound"){state.doses=[old.get(0)||{dose:0,omc:"",mdd:""}]}
+ else{
+  const vals=[center-Number($("minus2")?.value||1),center-Number($("minus1")?.value||.5),center,center+Number($("plus1")?.value||.5),center+Number($("plus2")?.value||1)].map(v=>round(Math.max(0,v),2));
+  state.doses=[...new Set(vals)].sort((a,b)=>a-b).map(d=>old.get(round(d,3))||{dose:d,omc:"",mdd:""});
+ }
+ renderDoseTable();renderStrengthTable();refreshFinal();
+}
+function renderDoseTable(){
+ const unbound=type().family==="unbound";
+ $("doseTable").innerHTML=`<thead><tr><th>${unbound?"材料":"总结合料剂量（%）"}</th><th>各结合料分量（占干混合料）</th><th>最佳含水率（%）</th><th>最大干密度（g/cm³）</th><th>成型干密度（g/cm³）</th></tr></thead><tbody>${state.doses.map((d,i)=>`<tr><td>${unbound?"无结合料":round(d.dose,2)}</td><td>${unbound?"—":binderBreakdown(d.dose).map(b=>`${b.name} ${round(b.dose,2)}%`).join("；")}</td><td><input type="number" step=".1" data-dose-omc="${i}" value="${d.omc}"></td><td><input type="number" step=".001" data-dose-mdd="${i}" value="${d.mdd}"></td><td>${Number(d.mdd)>0?round(Number(d.mdd)*Number($("compaction").value)/100,3):"—"}</td></tr>`).join("")}</tbody>`;
+ document.querySelectorAll("[data-dose-omc]").forEach(el=>el.oninput=()=>{state.doses[+el.dataset.doseOmc].omc=el.value;renderStrengthTable();refreshFinal()});
+ document.querySelectorAll("[data-dose-mdd]").forEach(el=>el.oninput=()=>{state.doses[+el.dataset.doseMdd].mdd=el.value;renderDoseTable();renderStrengthTable();refreshFinal()});
+ $("doseNotice").className=`callout ${state.doses.length===(unbound?1:5)?"info":"warn"}`;
+ $("doseNotice").textContent=unbound?"无结合料粒料不进行5个结合料剂量试验；按选定级配确定最佳含水率、最大干密度、CBR和回弹模量。":state.doses.length===5?`已形成5个不同总剂量；多结合料均按图纸推荐的内部质量比例同步换算。`:`当前偏移量出现重复，仅形成${state.doses.length}个不同剂量，请调整偏移量以满足不少于5个剂量。`;
+}
+function strengthStats(dose){
+ const rec=state.strength[dose]||{},arr=nums(rec.samples),avg=mean(arr),sd=sampleSd(arr),cv=arr.length>1&&avg?sd/avg:0,za=Number($("reliability").value),rep=arr.length?avg*(1-za*cv):NaN;
+ const target=Number(state.params[type().family==="unbound"?"cbr":"ucs"]),flexTarget=Number(state.params.flex),flex=Number(rec.flex);
+ const primary=arr.length>0&&Number.isFinite(target)?(type().family==="unbound"?avg:rep)>=target:false;
+ const D=Number($("nominalMax").value),countMin=type().family==="unbound"?3:D>26.5?(cv>.15?13:9):(cv>.15?13:cv>.1?9:6),countOk=arr.length>=countMin;
+ const flexOk=!flexTarget||(flex>=flexTarget);return{arr,avg,sd,cv,rep,primary,flex,flexOk,countMin,countOk,ok:primary&&flexOk&&countOk&&Number((state.doses.find(d=>String(d.dose)===String(dose))||{}).mdd)>0};
+}
+function renderStrengthTable(){
+ if(!state.doses.length)return;
+ const unbound=type().family==="unbound",label=unbound?"CBR平行结果（%，逗号分隔）":"无侧限抗压强度平行结果（MPa，逗号分隔）";
+ $("strengthTable").innerHTML=`<thead><tr><th>${unbound?"材料":"总剂量（%）"}</th><th>成型参数（OMC / 压实度）</th><th>${label}</th><th>n / 要求n</th><th>平均值</th>${unbound?"":'<th>CV（%）</th><th>代表值Rᵈ₀</th>'}<th>${unbound?"回弹模量":"弯拉强度"}实测值</th><th>判定</th></tr></thead><tbody>${state.doses.map((d,i)=>{const r=state.strength[d.dose]||{},s=strengthStats(d.dose);return `<tr><td>${unbound?"无结合料":d.dose}</td><td>${d.omc||"—"}% / ${$("compaction").value}%</td><td><textarea data-strength-samples="${i}" placeholder="例如：5.8，6.0，6.2…">${r.samples||""}</textarea></td><td class="${s.countOk?"good":"bad"}">${s.arr.length} / ${s.countMin}</td><td>${Number.isFinite(s.avg)?round(s.avg,2):"—"}</td>${unbound?"":`<td>${s.arr.length>1?round(s.cv*100,1):"—"}</td><td>${Number.isFinite(s.rep)?round(s.rep,2):"—"}</td>`}<td><input type="number" step=".01" data-strength-flex="${i}" value="${r.flex??""}" placeholder="${unbound?"MPa":"MPa"}"></td><td class="${s.ok?"good":"bad"}">${s.ok?"符合":"待验证"}</td></tr>`}).join("")}</tbody>`;
+ document.querySelectorAll("[data-strength-samples]").forEach(el=>el.onchange=()=>{const d=state.doses[+el.dataset.strengthSamples].dose;state.strength[d]??={};state.strength[d].samples=el.value;renderStrengthTable();drawStrengthChart();renderDoseDecision();refreshFinal()});
+ document.querySelectorAll("[data-strength-flex]").forEach(el=>el.onchange=()=>{const d=state.doses[+el.dataset.strengthFlex].dose;state.strength[d]??={};state.strength[d].flex=el.value;drawStrengthChart();renderDoseDecision();refreshFinal()});
+ $("strengthNotice").innerHTML=unbound?`<b>控制方法：</b>级配碎石以CBR和回弹模量为主；本表将CBR平均值与设计值比较。`:`<b>代表值：</b>Rᵈ₀ = R̄ × (1 − ZₐCᵥ)。当前保证率Zₐ=${$("reliability").value}；平行试件最少数量根据粒料类别和变异系数提示。高等级公路基层还应验证7d抗压与90d/180d弯拉强度的关系。`;
+ drawStrengthChart();renderDoseDecision();
+}
+function drawStrengthChart(){
+ const points=state.doses.map(d=>{const s=strengthStats(d.dose);return{x:s.avg,y:s.flex,dose:d.dose}}).filter(p=>Number.isFinite(p.x)&&Number.isFinite(p.y)&&p.y>0);
+ if(type().family==="unbound"||points.length<2){$("strengthChart").innerHTML=`<div class="skip" style="margin:30px">${type().family==="unbound"?"无结合料材料不绘制抗压—弯拉关系。":"至少录入2组抗压平均值和弯拉强度后绘图。"}</div>`;return}
+ const W=900,H=320,m={l:60,r:25,t:22,b:48},xs=points.map(p=>p.x),ys=points.map(p=>p.y),xmin=Math.min(...xs)*.9,xmax=Math.max(...xs)*1.1,ymin=Math.max(0,Math.min(...ys)*.85),ymax=Math.max(...ys)*1.15,x=v=>m.l+(v-xmin)/(xmax-xmin||1)*(W-m.l-m.r),y=v=>H-m.b-(v-ymin)/(ymax-ymin||1)*(H-m.t-m.b);
+ const mx=mean(xs),my=mean(ys),den=xs.reduce((s,v)=>s+(v-mx)**2,0),slope=den?points.reduce((s,p)=>s+(p.x-mx)*(p.y-my),0)/den:0,intercept=my-slope*mx;
+ let grid="";for(let i=0;i<=5;i++){const xv=xmin+(xmax-xmin)*i/5,yv=ymin+(ymax-ymin)*i/5;grid+=`<line x1="${x(xv)}" y1="${m.t}" x2="${x(xv)}" y2="${H-m.b}" stroke="#edf1ef"/><text x="${x(xv)}" y="${H-m.b+18}" text-anchor="middle" font-size="10">${round(xv,2)}</text><line x1="${m.l}" y1="${y(yv)}" x2="${W-m.r}" y2="${y(yv)}" stroke="#edf1ef"/><text x="${m.l-8}" y="${y(yv)+4}" text-anchor="end" font-size="10">${round(yv,2)}</text>`}
+ const dots=points.map(p=>`<circle cx="${x(p.x)}" cy="${y(p.y)}" r="6" fill="#116b50"><title>剂量${p.dose}%：抗压${round(p.x,2)}，弯拉${round(p.y,2)}</title></circle><text x="${x(p.x)+8}" y="${y(p.y)-8}" font-size="10">${p.dose}%</text>`).join("");
+ $("strengthChart").innerHTML=`<svg viewBox="0 0 ${W} ${H}">${grid}<line x1="${x(xmin)}" y1="${y(slope*xmin+intercept)}" x2="${x(xmax)}" y2="${y(slope*xmax+intercept)}" stroke="#d39b3c" stroke-width="2.5" stroke-dasharray="6 4"/>${dots}<line x1="${m.l}" y1="${m.t}" x2="${m.l}" y2="${H-m.b}" stroke="#566"/><line x1="${m.l}" y1="${H-m.b}" x2="${W-m.r}" y2="${H-m.b}" stroke="#566"/><text x="${m.l+(W-m.l-m.r)/2}" y="${H-8}" text-anchor="middle" font-size="11">抗压强度（MPa）</text><text x="17" y="${m.t+(H-m.t-m.b)/2}" transform="rotate(-90 17 ${m.t+(H-m.t-m.b)/2})" text-anchor="middle" font-size="11">弯拉强度（MPa）</text><text x="${W-205}" y="18" font-size="11">趋势：y=${round(slope,3)}x+${round(intercept,3)}</text></svg>`;
+}
+function doseDecisionData(){
+ const qualified=state.doses.filter(d=>strengthStats(d.dose).ok).sort((a,b)=>a.dose-b.dose),center=recommendedTotal(),drawing=qualified.find(d=>Math.abs(d.dose-center)<.01),chosen=drawing||qualified[0]||null;
+ return{qualified,drawing,chosen,min:qualified[0]||null};
+}
+function renderDoseDecision(){
+ const d=doseDecisionData(),unbound=type().family==="unbound";
+ $("doseDecision").className=`callout ${d.chosen?"":"warn"}`;
+ if(!d.chosen){$("doseDecision").innerHTML=`<b>剂量判定：</b>尚无同时满足试件数量、压实参数和设计性能的试验组。`;return}
+ $("doseDecision").innerHTML=unbound?`<b>材料判定：</b>选定级配的CBR/回弹模量验证通过。`:`<b>剂量判定：</b>最低合格总结合料剂量为 ${d.min.dose}%；${d.drawing?`图纸推荐 ${round(recommendedTotal(),2)}% 已符合要求，因此最佳剂量按图纸推荐值采用。`:`图纸推荐剂量未验证合格，暂以最低合格试验剂量 ${d.chosen.dose}% 作为室内最佳剂量，并应由设计/试验负责人复核。`}`;
+}
+function selectedCurve(){
+ const c=state.candidates[state.selectedCandidate]||state.candidates[0];return c?.curve||{};
+}
+function renderFluctTable(){
+ const ss=controlledSieves(),curve=selectedCurve(),lim=limits();
+ if(!ss.length){$("fluctTable").innerHTML="";return}
+ $("fluctTable").innerHTML=`<thead><tr><th>筛孔（mm）</th><th>目标通过率</th><th>生产实测通过率（多次）</th><th>平均值</th><th>样本标准差s</th><th>平均值±2s</th><th>规范范围</th><th>判定</th></tr></thead><tbody>${ss.map(s=>{const arr=nums(state.fluct[s]),avg=mean(arr),sd=sampleSd(arr),lo=arr.length>1?avg-2*sd:(curve[s]??mean(lim[s]))-Math.min(2,(lim[s][1]-lim[s][0])/4),hi=arr.length>1?avg+2*sd:(curve[s]??mean(lim[s]))+Math.min(2,(lim[s][1]-lim[s][0])/4),ok=lo>=lim[s][0]-.05&&hi<=lim[s][1]+.05;return `<tr><td>${fmtS(s)}</td><td>${curve[s]??"—"}%</td><td><input data-fluct="${s}" value="${state.fluct[s]||""}" placeholder="例：84.2,83.8,84.5"></td><td>${Number.isFinite(avg)?round(avg,1):"—"}</td><td>${Number.isFinite(sd)?round(sd,2):"—"}</td><td>${round(lo,1)}～${round(hi,1)}</td><td>${lim[s][0]}～${lim[s][1]}</td><td class="${ok?"good":"bad"}">${ok?"在包络内":"超出包络"}</td></tr>`}).join("")}</tbody>`;
+ document.querySelectorAll("[data-fluct]").forEach(el=>el.onchange=()=>{state.fluct[el.dataset.fluct]=el.value;renderFluctTable();refreshFinal()});
+ const measured=ss.filter(s=>nums(state.fluct[s]).length>1).length,ok=fluctOk();
+ $("fluctNotice").className=`callout ${ok&&measured===ss.length?"":"warn"}`;$("fluctNotice").innerHTML=measured===ss.length?(ok?`<b>统计结论：</b>所有控制筛孔的平均值±2s均在规范包络内。`:`<b>统计结论：</b>存在波动上下限超出规范包络的筛孔，应调整料仓比例或收紧生产控制。`):`<b>临时范围：</b>已有 ${measured}/${ss.length} 个筛孔录入了不少于2次实测数据；其余显示的是围绕目标曲线的临时控制范围，最终必须用实测平均值和2s替换。`;
+}
+function fluctOk(){
+ const lim=limits(),curve=selectedCurve();return controlledSieves().every(s=>{const a=nums(state.fluct[s]),avg=mean(a),sd=sampleSd(a),lo=a.length>1?avg-2*sd:(curve[s]??0)-Math.min(2,(lim[s][1]-lim[s][0])/4),hi=a.length>1?avg+2*sd:(curve[s]??0)+Math.min(2,(lim[s][1]-lim[s][0])/4);return lo>=lim[s][0]-.05&&hi<=lim[s][1]+.05});
+}
+function fillFluct(){
+ const curve=selectedCurve(),lim=limits();for(const s of controlledSieves()){const v=Number(curve[s]);if(!Number.isFinite(v))continue;const width=lim[s][1]-lim[s][0],margin=Math.min(1,width/4),base=width===0?lim[s][0]:clamp(v,lim[s][0]+margin,lim[s][1]-margin),delta=Math.min(.1,width/20);state.fluct[s]=[base-delta,base+delta,base-delta/2,base+delta/2].map(x=>round(x,2)).join(", ")}renderFluctTable();refreshFinal();
+}
+const DURABILITY={
+ scour:{label:"抗冲刷试验（T0860）",unit:"g / 项目指标",tip:"录入冲刷质量损失或设计采用的冲刷指标",direction:"max"},
+ dryShrink:{label:"干缩试验（T0854）",unit:"×10⁻⁶",tip:"干缩系数或设计规定的评价指标",direction:"max"},
+ tempShrink:{label:"温缩试验（T0855）",unit:"×10⁻⁶/℃",tip:"温缩系数或设计规定的评价指标",direction:"max"},
+ frost:{label:"冻融试验（T0858）",unit:"%",tip:"冻融后强度比等指标，通常按下限控制",direction:"min"}
+};
+function requiredDurability(k){
+ if(k==="frost")return String(state.params.frost??"").trim()!=="";
+ if(k==="scour")return $("layer").value==="基层";
+ return !["unbound"].includes(type().family);
+}
+function durabilityItem(k){
+ const r=state.durability[k]||{},def=k==="scour"?state.params.scour:k==="frost"?state.params.frost:"",limit=r.limit??def,value=Number(r.value),lim=Number(limit),has=Number.isFinite(value)&&String(r.value??"")!=="",hasLim=Number.isFinite(lim)&&String(limit??"")!=="",ok=has&&(!hasLim||(DURABILITY[k].direction==="max"?value<=lim:value>=lim));
+ return{...r,limit,value,lim,has,hasLim,ok,required:requiredDurability(k)};
+}
+function renderDurability(){
+ $("durabilityGrid").innerHTML=Object.entries(DURABILITY).map(([k,d])=>{const r=durabilityItem(k);return `<div class="param-card"><h4>${d.label} ${r.required?'<span class="badge red">需验证</span>':'<span class="badge">按需</span>'}</h4><div class="grid" style="grid-template-columns:1fr 1fr"><div class="field" style="grid-column:auto"><label>实测值</label><input type="number" step=".01" data-dura-value="${k}" value="${r.has?r.value:""}"></div><div class="field" style="grid-column:auto"><label>${d.direction==="max"?"上限":"下限"}</label><input type="number" step=".01" data-dura-limit="${k}" value="${r.hasLim?r.limit:""}"></div></div><small>${d.unit}；${d.tip}</small><div style="margin-top:7px" class="${r.ok?"good":r.required?"bad":"muted"}">${r.ok?"符合要求":r.required?"待试验/待判定":"未规定"}</div></div>`}).join("");
+ document.querySelectorAll("[data-dura-value]").forEach(el=>el.onchange=()=>{const k=el.dataset.duraValue;state.durability[k]??={};state.durability[k].value=el.value;renderDurability();refreshFinal()});
+ document.querySelectorAll("[data-dura-limit]").forEach(el=>el.onchange=()=>{const k=el.dataset.duraLimit;state.durability[k]??={};state.durability[k].limit=el.value;renderDurability();refreshFinal()});
+ const req=Object.keys(DURABILITY).filter(requiredDurability),ok=req.filter(k=>durabilityItem(k).ok);
+ $("durabilityNotice").className=`callout ${ok.length===req.length?"":"warn"}`;$("durabilityNotice").innerHTML=ok.length===req.length?`<b>性能结论：</b>当前要求的${req.length}项抗冲刷、抗裂/耐久性指标均符合。`:`<b>性能结论：</b>已完成 ${ok.length}/${req.length} 项必需检验。限值应优先采用图纸或专项技术要求，软件不自行替代项目限值。`;
+}
+function finalData(){
+ const decision=doseDecisionData(),dose=decision.chosen,doseValue=dose?.dose??0,breakdown=binderBreakdown(doseValue),aggregate=Math.max(0,100-doseValue),c=state.candidates[state.selectedCandidate]||state.candidates[0],ratios=c?.ratios||[1],stocks=$("needBlend").checked?state.stocks:[{name:"稳定材料"}],parts=stocks.map((s,i)=>({name:s.name,value:aggregate*(ratios[i]??0)})),omc=Number(dose?.omc),mdd=Number(dose?.mdd);
+ return{decision,dose,doseValue,breakdown,aggregate,c,ratios,stocks,parts,omc,mdd};
+}
+function ratioText(){
+ const f=finalData();if(!f.dose||!f.c)return"待完成级配选择、击实和强度验证";
+ const items=[...f.parts,...f.breakdown].filter(x=>x.value>0),whole=items.map(x=>`${x.name} ${round(x.value,2)}`).join(" : ");
+ return `${whole}（以全部干混合料=100计）`;
+}
+function completion(){
+ const f=finalData(),allFluct=controlledSieves().length>0&&controlledSieves().every(s=>nums(state.fluct[s]).length>1),dKeys=Object.keys(DURABILITY).filter(requiredDurability),dura=dKeys.every(k=>durabilityItem(k).ok);
+ const design=!!$("projectName").value.trim()&&(type().family==="unbound"||recommendedTotal()>0);
+ const candidate=!$("needBlend").checked||state.candidates.length>=4&&state.candidates.every(x=>x.ok);
+ return{1:!!design,2:candidate,3:state.selectedCandidate!==null||!$("needBlend").checked,4:type().family==="unbound"||state.doses.length===5&&state.doses.every(d=>Number(d.mdd)>0&&Number(d.omc)>0),5:!!f.dose,6:allFluct&&fluctOk(),7:dura,8:!!f.dose&&candidate&&dura};
+}
+function refreshCompletion(){
+ state.completed=completion();document.querySelectorAll(".step-link").forEach(a=>{const ok=a.querySelector(".ok");if(ok)ok.textContent=state.completed[a.dataset.step]?"✓":""});
+}
+function refreshFinal(){
+ const f=finalData(),c=completion(),passed=!!f.dose&&c[2]&&c[6]&&c[7],typeLabel=type().label;
+ $("finalBadge").className=`badge ${passed?"":"red"}`;$("finalBadge").textContent=passed?"形成推荐值":"尚未完成";
+ $("heroStatus").textContent=passed?"可推荐":"待试验";
+ $("finalSummary").innerHTML=[
+  ["材料类型",typeLabel],["最密实级配",f.c?`${f.c.id||1}号 ${f.c.name}`:"待确定"],["最佳总剂量",type().family==="unbound"?"无结合料":f.dose?`${f.doseValue}%`:"待确定"],["最大干密度",f.mdd?`${f.mdd} g/cm³`:"待录入"],["最佳含水率",f.omc?`${f.omc}%`:"待录入"],["设计压实度",`${$("compaction").value}%`]
+ ].map(x=>`<div class="summary-item"><b>${x[1]}</b><span>${x[0]}</span></div>`).join("");
+ $("finalRatio").textContent=ratioText();
+ if(f.dose&&f.c){
+  const per1000=[...f.parts,...f.breakdown].filter(x=>x.value>0).map(x=>`${x.name} ${round(x.value*10,1)}kg`).join("；"),water=Number.isFinite(f.omc)?round(f.omc/100*1000,1):null,internal=f.breakdown.length>1?`结合料内部质量比：${f.breakdown.map(x=>`${x.name} ${round(x.value/f.doseValue*100,1)}`).join(" : ")}。`:"";
+  $("finalDetails").innerHTML=`<div class="callout"><b>每1000kg干混合料：</b>${per1000}${water!==null?`；拌和用水约 ${water}kg（室内最佳含水率）`:""}。${internal}</div><div class="callout info"><b>级配分档比例：</b>${$("needBlend").checked?state.stocks.map((s,i)=>`${s.name} ${round(f.ratios[i]*100,1)}%`).join(" : "):"单一材料"}。${f.decision.drawing?"图纸推荐剂量经验证符合，按图纸推荐采用。":"当前采用最低合格室内剂量，需复核图纸与施工调整。"}${["cement","cementFlyash","cementCinder","cementLime","lean"].includes(type().family)?" 水泥稳定材料施工剂量通常在室内剂量基础上增加0.5%～1.0%，应在生产配合比阶段确认。":""}</div>`;
+ }else $("finalDetails").innerHTML="";
+ const items=[["候选曲线不少于4条",c[2]],["最密实级配已由最大干密度确定",c[3]],["5个剂量击实完成",c[4]],["强度/CBR验证并确定剂量",c[5]],["生产波动±2s在包络内",c[6]],["抗冲刷、抗裂/耐久性通过",c[7]]];
+ $("finalChecklist").innerHTML=items.map(x=>`<div class="check-item ${x[1]?"":"fail"}">${x[1]?"✓":"○"} ${x[0]}</div>`).join("");
+ $("finalNotice").className=`callout ${passed?"":"warn"}`;$("finalNotice").innerHTML=passed?`<b>设计结论：</b>${typeLabel}目标配合比已通过当前录入的级配、击实、强度和耐久性验证，可形成推荐报告；生产波动数据仍应在试拌和试铺阶段持续复核。`:`<b>当前为阶段性结果：</b>带“○”的项目尚未完成，不应直接作为最终施工配合比。`;
+ refreshCompletion();
+}
+function refreshAll(){renderCandidateCompaction();renderDoseTable();renderStrengthTable();renderFluctTable();renderDurability();refreshFinal()}
+const DESIGN_IDS=["projectName","roadClass","traffic","layer","materialType","compactionMethod","nominalMax","compaction","reliability","designBasis","needBlend","sieveEntryMode","profile","minus2","minus1","plus1","plus2"];
+const STORAGE_KEY="baseSubbaseMixDesignerV1",HISTORY_KEY="baseSubbaseMixDesignerHistoryV1";
+function snapshot(){
+ const design={};for(const id of DESIGN_IDS){const el=$(id);if(el)design[id]=el.type==="checkbox"?el.checked:el.value}
+ return{version:1,savedAt:new Date().toISOString(),design,state:JSON.parse(JSON.stringify(state))};
+}
+function saveLocal(notify=true){
+ const data=snapshot();localStorage.setItem(STORAGE_KEY,JSON.stringify(data));
+ if(notify){const history=getHistory();history.unshift({...data,id:String(Date.now())});localStorage.setItem(HISTORY_KEY,JSON.stringify(history.slice(0,25)));alert("当前配合比设计已保存，并加入历史记录。")}
+}
+function getHistory(){try{const a=JSON.parse(localStorage.getItem(HISTORY_KEY)||"[]");return Array.isArray(a)?a:[]}catch{return[]}}
+function restore(data){
+ if(!data?.state||!data?.design)return false;state=data.state;
+ for(const id of DESIGN_IDS){const el=$(id),v=data.design[id];if(!el||v===undefined)continue;if(el.type==="checkbox")el.checked=!!v;else if([...el.options||[]].some(o=>o.value==v)||el.tagName!=="SELECT")el.value=v}
+ applyMaterial(false);$("needBlend").checked=!!data.design.needBlend;$("blendArea").hidden=!$("needBlend").checked;$("blendSkip").hidden=$("needBlend").checked;
+ if([...$("profile").options].some(o=>o.value===data.design.profile))$("profile").value=data.design.profile;
+ renderStockMeta();renderPassingTable();renderMassTable();toggleSieveEntry();renderCandidates();renderCandidateCompaction();renderDoseTable();renderStrengthTable();renderFluctTable();renderDurability();refreshFinal();return true;
+}
+function loadSaved(){try{const raw=localStorage.getItem(STORAGE_KEY);return raw?restore(JSON.parse(raw)):false}catch{return false}}
+function renderHistory(){
+ const list=$("historyList"),items=getHistory();if(!items.length){list.innerHTML=`<div class="skip">暂无历史记录。</div>`;return}
+ list.innerHTML=items.map(x=>`<div class="history-item"><div><b>${x.design?.projectName||"未命名项目"}</b><span>${new Date(x.savedAt).toLocaleString("zh-CN",{hour12:false})} · ${MATERIALS[x.design?.materialType]?.label||""}</span></div><div><button class="btn soft sm" data-history-restore="${x.id}">恢复</button> <button class="btn red sm" data-history-del="${x.id}">删除</button></div></div>`).join("");
+ document.querySelectorAll("[data-history-restore]").forEach(el=>el.onclick=()=>{const item=getHistory().find(x=>x.id===el.dataset.historyRestore);if(item&&confirm("恢复这条设计记录吗？")){restore(item);localStorage.setItem(STORAGE_KEY,JSON.stringify(item));$("historyModal").classList.remove("show")}});
+ document.querySelectorAll("[data-history-del]").forEach(el=>el.onclick=()=>{if(!confirm("删除这条历史记录吗？"))return;localStorage.setItem(HISTORY_KEY,JSON.stringify(getHistory().filter(x=>x.id!==el.dataset.historyDel)));renderHistory()});
+}
+function resetAll(ask=true){
+ if(ask&&!confirm("确定清空当前输入吗？历史记录将保留。"))return;
+ localStorage.removeItem(STORAGE_KEY);state=defaultState();
+ $("projectName").value="";$("roadClass").value="一级公路";$("traffic").value="重";$("layer").value="基层";$("materialType").value="cementGraded";$("nominalMax").value="26.5";$("compaction").value="98";$("reliability").value="1.645";$("designBasis").value="";
+ applyMaterial(true);renderStockMeta();renderPassingTable();renderMassTable();toggleSieveEntry();renderCandidates();refreshAll();
+}
+function loadDemo(){
+ resetAll(false);$("sieveEntryMode").value="passing";toggleSieveEntry();$("projectName").value="示例：一级公路水泥稳定碎石基层";$("designBasis").value="施工图推荐水泥剂量5.0%";$("profile").value="CB1";state.params.ucs=5;state.params.flex=1;renderParams();
+ fillTypical();buildCandidates();
+ const mdds=[2.332,2.348,2.341,2.345],omcs=[5.6,5.4,5.5,5.4];state.candidates.forEach((c,i)=>{c.mdd=mdds[i];c.omc=omcs[i]});selectDensest(false);
+ rebuildDoses();const md=[2.326,2.338,2.348,2.352,2.351],om=[5.2,5.3,5.4,5.6,5.8];state.doses.forEach((d,i)=>{d.mdd=md[i];d.omc=om[i]});
+ const base=[[4.2,4.3,4.4,4.5,4.4,4.3],[4.8,4.9,5,5.1,5,4.9],[5.8,6,6.1,6.2,6.3,6.1],[6.5,6.6,6.8,6.7,6.9,6.8],[7,7.2,7.3,7.4,7.2,7.3]],flex=[.82,.93,1.08,1.18,1.25];
+ state.doses.forEach((d,i)=>state.strength[d.dose]={samples:base[i].join(", "),flex:flex[i]});
+ fillFluct();state.durability={scour:{value:4.2,limit:5},dryShrink:{value:58,limit:70},tempShrink:{value:7.2,limit:8},frost:{}};renderCandidateCompaction();renderDoseTable();renderStrengthTable();renderFluctTable();renderDurability();refreshFinal();saveLocal(false);window.scrollTo({top:0,behavior:"smooth"});
+}
+function bind(){
+ $("materialType").onchange=()=>applyMaterial(true);
+ ["roadClass","traffic"].forEach(id=>$(id).onchange=()=>{renderDesignRule();refreshFinal()});
+ $("layer").onchange=()=>{renderDesignRule();renderDurability();refreshFinal()};
+ $("nominalMax").onchange=()=>{updateProfiles();renderStrengthTable();refreshAll()};
+ $("compaction").oninput=()=>{renderDoseTable();renderStrengthTable();refreshFinal()};
+ $("reliability").onchange=()=>{renderStrengthTable();refreshFinal()};
+ ["projectName","designBasis"].forEach(id=>$(id).oninput=refreshFinal);
+ $("needBlend").onchange=()=>{$("blendArea").hidden=!$("needBlend").checked;$("blendSkip").hidden=$("needBlend").checked;if(!$("needBlend").checked){state.candidates=[];ensureCandidate();state.selectedCandidate=0}else state.candidates=[];renderCandidates();renderCandidateCompaction();refreshAll()};
+ $("profile").onchange=()=>{state.candidates=[];state.selectedCandidate=null;renderPassingTable();renderCandidates();renderCandidateCompaction();renderFluctTable();refreshFinal()};
+ $("sieveEntryMode").onchange=toggleSieveEntry;$("calcPassBtn").onclick=calculatePassesFromMass;
+ $("addBinderBtn").onclick=()=>{state.binders.push({name:"新增结合料",dose:0});renderBinders();rebuildDoses()};
+ $("addStockBtn").onclick=()=>addStock();
+ $("fillTypicalBtn").onclick=fillTypical;$("buildCandidatesBtn").onclick=buildCandidates;
+ ["minus2","minus1","plus1","plus2"].forEach(id=>$(id).onchange=rebuildDoses);$("rebuildDoseBtn").onclick=rebuildDoses;
+ $("fillFluctBtn").onclick=fillFluct;
+ $("demoBtn").onclick=loadDemo;$("saveBtn").onclick=()=>saveLocal(true);$("printBtn").onclick=()=>window.print();$("resetBtn").onclick=()=>resetAll(true);
+ $("historyBtn").onclick=()=>{renderHistory();$("historyModal").classList.add("show")};$("closeHistoryBtn").onclick=()=>$("historyModal").classList.remove("show");$("historyModal").onclick=e=>{if(e.target===$("historyModal"))$("historyModal").classList.remove("show")};
+ document.addEventListener("keydown",e=>{if(e.key==="Escape")$("historyModal").classList.remove("show")});
+ window.addEventListener("beforeunload",()=>saveLocal(false));
+}
+function init(){
+ materialOptions();buildNav();bind();
+ if(!loadSaved()){state=defaultState();applyMaterial(true);renderStockMeta();renderPassingTable();renderMassTable();toggleSieveEntry();renderCandidates();refreshAll()}
+}
+
+/* ===== 2026-07流程修订版：规范联动、分档筛分、击实曲线、EDTA与延迟时间 ===== */
+const SIEVES_BY_MAX_V2={
+ "19":[26.5,19,16,13.2,9.5,4.75,2.36,1.18,.6,.3,.15,.075],
+ "26.5":[31.5,26.5,19,16,13.2,9.5,4.75,2.36,1.18,.6,.3,.15,.075],
+ "31.5":[37.5,31.5,26.5,19,16,13.2,9.5,4.75,2.36,1.18,.6,.3,.15,.075],
+ "37.5":[53,37.5,31.5,26.5,19,16,13.2,9.5,4.75,2.36,1.18,.6,.3,.15,.075]
+};
+const STOCK_V2={
+ G1:{name:"G1",eng:"20～40",nom:"19～37.5",kind:"coarse",limits:{53:[100,100],37.5:[90,100],19:[0,10],13.2:[0,5]}},
+ G2:{name:"G2",eng:"20～30",nom:"19～31.5",kind:"coarse",limits:{37.5:[100,100],31.5:[90,100],19:[0,10],13.2:[0,5]}},
+ G3:{name:"G3",eng:"20～25",nom:"19～26.5",kind:"coarse",limits:{31.5:[100,100],26.5:[90,100],19:[0,10],13.2:[0,5]}},
+ G4:{name:"G4",eng:"15～25",nom:"13.2～26.5",kind:"coarse",limits:{31.5:[100,100],26.5:[90,100],13.2:[0,10],9.5:[0,5]}},
+ G5:{name:"G5",eng:"15～20",nom:"13.2～19",kind:"coarse",limits:{26.5:[100,100],19:[90,100],13.2:[0,10],9.5:[0,5]}},
+ G6:{name:"G6",eng:"10～30",nom:"9.5～31.5",kind:"coarse",limits:{37.5:[100,100],31.5:[90,100],9.5:[0,10],4.75:[0,5]}},
+ G7:{name:"G7",eng:"10～25",nom:"9.5～26.5",kind:"coarse",limits:{31.5:[100,100],26.5:[90,100],9.5:[0,10],4.75:[0,5]}},
+ G8:{name:"G8",eng:"10～20",nom:"9.5～19",kind:"coarse",limits:{26.5:[100,100],19:[90,100],9.5:[0,10],4.75:[0,5]}},
+ G9:{name:"G9",eng:"10～15",nom:"9.5～13.2",kind:"coarse",limits:{19:[100,100],13.2:[90,100],9.5:[0,10],4.75:[0,5]}},
+ G10:{name:"G10",eng:"5～15",nom:"4.75～13.2",kind:"coarse",limits:{19:[100,100],13.2:[90,100],9.5:[40,70],4.75:[0,10],2.36:[0,5]}},
+ G11:{name:"G11",eng:"5～10",nom:"4.75～9.5",kind:"coarse",limits:{13.2:[100,100],9.5:[90,100],4.75:[0,10],2.36:[0,5]}},
+ XG1:{name:"XG1",eng:"3～5",nom:"2.36～4.75",kind:"fine",limits:{9.5:[100,100],4.75:[90,100],2.36:[0,15],1.18:[0,5]}},
+ XG2:{name:"XG2",eng:"0～3",nom:"0～2.36",kind:"fine",limits:{4.75:[100,100],2.36:[90,100],.075:[0,15]}},
+ XG3:{name:"XG3",eng:"0～5",nom:"0～4.75",kind:"fine",limits:{9.5:[100,100],4.75:[90,100],.075:[0,20]}},
+ XG3A:{name:"XG3(1)",eng:"0～5",nom:"0～4.75",kind:"fine",limits:{9.5:[100,100],4.75:[90,100],.075:[0,20]}},
+ XG3B:{name:"XG3(2)",eng:"0～5",nom:"0～4.75",kind:"fine",limits:{9.5:[100,100],4.75:[90,100],.075:[0,20]}}
+};
+const SCHEMES_V2={
+ "19":{3:[["三档备料",["XG3","G11","G8"]]],4:[["四档备料Ⅰ",["XG2","XG1","G11","G8"]],["四档备料Ⅱ",["XG3","G11","G9","G5"]],["四档备料Ⅲ",["XG3A","XG3B","G11","G8"]]],5:[["五档备料Ⅰ",["XG2","XG1","G11","G9","G5"]],["五档备料Ⅱ",["XG3A","XG3B","G11","G9","G5"]]]},
+ "26.5":{4:[["四档备料",["XG3","G11","G8","G3"]]],5:[["五档备料Ⅰ",["XG3","G11","G9","G5","G3"]],["五档备料Ⅱ",["XG2","XG1","G11","G8","G3"]],["五档备料Ⅲ",["XG3A","XG3B","G11","G8","G3"]]],6:[["六档备料Ⅰ",["XG2","XG1","G11","G9","G5","G3"]],["六档备料Ⅱ",["XG3A","XG3B","G11","G9","G5","G3"]]]},
+ "31.5":{4:[["四档备料",["XG3","G11","G8","G2"]]],5:[["五档备料Ⅰ",["XG3","G11","G9","G5","G2"]],["五档备料Ⅱ",["XG3","G11","G9","G4","G2"]],["五档备料Ⅲ",["XG3A","XG3B","G11","G8","G2"]]],6:[["六档备料Ⅰ",["XG2","XG1","G11","G9","G5","G2"]],["六档备料Ⅱ",["XG3A","XG3B","G11","G9","G5","G2"]]]},
+ "37.5":{4:[["四档备料",["XG3","G11","G8","G1"]]],5:[["五档备料",["XG3","G11","G9","G5","G1"]]],6:[["六档备料",["XG2","XG1","G11","G9","G5","G1"]]]}
+};
+Object.assign(PROFILES,{
+ CA1:{table:"表4.5.2",label:"C-A-1",nom:31.5,r:R({37.5:[100,100],31.5:[90,100],19:[67,90],9.5:[45,68],4.75:[29,50],2.36:[18,38],.6:[8,22],.075:[0,7]})},
+ CA3:{table:"表4.5.2",label:"C-A-3",nom:37.5,r:R({53:[100,100],37.5:[90,100],26.5:[66,100],19:[54,100],9.5:[39,100],4.75:[28,84],2.36:[20,70],1.18:[14,57],.6:[8,47],.075:[0,30]})},
+ LFA1S:{table:"表4.5.6",label:"LF-A-1S（稳定碎石）",nom:31.5,r:R({31.5:[100,100],26.5:[91,95],19:[76,85],16:[69,80],13.2:[62,75],9.5:[51,65],4.75:[35,45],2.36:[22,31],1.18:[13,22],.6:[8,15],.3:[5,10],.15:[3,7],.075:[2,5]})},
+ LFA2S:{table:"表4.5.6",label:"LF-A-2S（稳定碎石）",nom:26.5,r:R({26.5:[100,100],19:[82,89],16:[73,84],13.2:[65,78],9.5:[53,67],4.75:[35,45],2.36:[22,31],1.18:[13,22],.6:[8,15],.3:[5,10],.15:[3,7],.075:[2,5]})},
+ LFA1L:{table:"表4.5.6",label:"LF-A-1L（稳定砾石）",nom:31.5,r:R({31.5:[100,100],26.5:[93,96],19:[81,88],16:[75,84],13.2:[69,79],9.5:[60,71],4.75:[45,55],2.36:[27,39],1.18:[16,28],.6:[10,20],.3:[6,14],.15:[3,10],.075:[2,7]})},
+ LFA2L:{table:"表4.5.6",label:"LF-A-2L（稳定砾石）",nom:26.5,r:R({26.5:[100,100],19:[86,91],16:[79,87],13.2:[72,82],9.5:[62,73],4.75:[45,55],2.36:[27,39],1.18:[16,28],.6:[10,20],.3:[6,14],.15:[3,10],.075:[2,7]})},
+ LFB1S:{table:"表4.5.6",label:"LF-B-1S（稳定碎石）",nom:31.5,r:R({37.5:[100,100],31.5:[90,100],26.5:[81,94],19:[67,83],16:[61,78],13.2:[54,73],9.5:[45,64],4.75:[30,50],2.36:[19,36],1.18:[12,26],.6:[8,19],.075:[2,7]})},
+ LFB2S:{table:"表4.5.6",label:"LF-B-2S（稳定碎石）",nom:26.5,r:R({31.5:[100,100],26.5:[90,100],19:[73,87],16:[65,82],13.2:[58,75],9.5:[47,66],4.75:[30,50],2.36:[19,36],1.18:[12,26],.6:[8,19],.075:[2,7]})},
+ CFA1S:{table:"表4.5.7",label:"CF-A-1S（稳定碎石）",nom:31.5,r:R({31.5:[100,100],26.5:[90,95],19:[72,84],16:[65,79],13.2:[57,72],9.5:[47,62],4.75:[30,40],2.36:[19,28],1.18:[12,20],.6:[8,14],.3:[5,10],.15:[3,7],.075:[2,5]})},
+ CFA2S:{table:"表4.5.7",label:"CF-A-2S（稳定碎石）",nom:26.5,r:R({26.5:[100,100],19:[79,88],16:[70,82],13.2:[61,76],9.5:[49,64],4.75:[30,40],2.36:[19,28],1.18:[12,20],.6:[8,14],.3:[5,10],.15:[3,7],.075:[2,5]})},
+ CFB1S:{table:"表4.5.7",label:"CF-B-1S（稳定碎石）",nom:31.5,r:R({37.5:[100,100],31.5:[90,100],26.5:[80,93],19:[64,81],16:[57,75],13.2:[50,69],9.5:[40,60],4.75:[25,45],2.36:[16,31],1.18:[11,22],.6:[7,15],.075:[2,5]})},
+ CFB2S:{table:"表4.5.7",label:"CF-B-2S（稳定碎石）",nom:26.5,r:R({31.5:[100,100],26.5:[90,100],19:[70,86],16:[62,79],13.2:[54,72],9.5:[42,62],4.75:[25,45],2.36:[16,31],1.18:[11,22],.6:[7,15],.075:[2,5]})}
+});
+const TEST_METHODS_V2={
+ "甲":{volume:997,note:"甲法：100mm×127mm小筒，5层×27击，容许公称最大粒径19mm。"},
+ "乙":{volume:2177,note:"乙法：152mm×170mm大筒，5层×59击，容许公称最大粒径19mm。"},
+ "丙":{volume:2177,note:"丙法：152mm×170mm大筒，3层×98击，容许公称最大粒径37.5mm。"},
+ "振动":{volume:3085,note:"振动压实：152mm×170mm钢模；默认几何容积3085cm³，宜输入实测试模容积；振实120s。"}
+};
+const STORAGE_KEY_V2="baseSubbaseMixDesignerV2_202607";
+const HISTORY_KEY_V2="baseSubbaseMixDesignerHistoryV2_202607";
+function newStockV2(id){return{id,total:"",washed:"",bottom:"",masses:{}}}
+function newTestV2(){
+ const method=$("compactionMethod")?.value==="振动压实法"?"振动":Number($("nominalMax")?.value||26.5)>19?"丙":"甲";
+ return{mode:"direct",method,moldMass:"",volume:TEST_METHODS_V2[method].volume,points:Array.from({length:5},()=>({w:"",gross:"",b1tare:"",b1wet:"",b1dry:"",b2tare:"",b2wet:"",b2dry:""})),omc:"",mdd:"",fit:null}
+}
+function defaultStateV2(){
+ return{binders:[],custom:{},stocks:[],passes:[],candidates:[],selectedCandidate:null,recommendedCandidate:null,passingCandidate:0,doses:[],strength:{},unbound:{cbr:[],resilient:[]},lean:{flexural:[],elastic:[]},edtaBinder:0,standards:[0,2,4,6,8].map(dose=>({dose,runs:[{v1:"",v2:""},{v1:"",v2:""}]})),measures:[{v1:"",v2:""}],delays:[0,1,2,3,4,5,6,7].map(time=>({time,strength:""})),completed:{}}
+}
+function needsBlendV2(){return !!type().blend}
+function isUnboundV2(){return type().family==="unbound"}
+function isGradedAggregateV2(){return $("materialType").value==="graded"}
+function isLeanV2(){return $("materialType").value==="leanConcrete"}
+function isHighRoadV2(){return["高速公路","一级公路"].includes($("roadClass").value)}
+function isFineMaterialV2(){return/(Soil|limeSoil|cementSoil)/.test($("materialType").value)}
+function minimumGradesV2(){if(!isHighRoadV2())return 3;if($("layer").value==="基层")return["极重","特重"].includes($("traffic").value)?5:4;return["极重","特重"].includes($("traffic").value)?4:3}
+function currentSievesV2(){return SIEVES_BY_MAX_V2[$("nominalMax").value]||SIEVES_BY_MAX_V2["26.5"]}
+function stockInfoV2(i){return STOCK_V2[state.stocks[i]?.id]||STOCK_V2.XG3}
+function stockOptionsV2(selected){return Object.entries(STOCK_V2).map(([id,s])=>`<option value="${id}" ${id===selected?"selected":""}>${s.eng}mm ${s.name}</option>`).join("")}
+function isDashV2(i,s){const st=stockInfoV2(i);return(st.kind==="fine"&&s>=13.2)||(st.kind==="coarse"&&s<=1.18)}
+function recommendedTotalV2(){return state.binders.reduce((s,b)=>s+(Number(b.dose)||0),0)}
+function binderBreakdownV2(total){const base=recommendedTotalV2();return state.binders.map(b=>{const value=base?total*(Number(b.dose)||0)/base:0;return{name:b.name,value}})}
+function buildNavV2(){
+ $("stepNav").innerHTML=STEPS.map((s,i)=>`<a class="step-link" href="#step${i+1}" data-step="${i+1}"><span class="n">${i+1}</span><span>${s}</span><span class="ok"></span></a>`).join("");
+ document.querySelectorAll(".step-link").forEach(a=>a.onclick=()=>setTimeout(()=>{$("heroStep").textContent=`${a.dataset.step}/8`},30));
+ updateStepVisibilityV2();
+}
+function updateStepVisibilityV2(){
+ const show=needsBlendV2(),hasBinder=state.binders.length>0,showStep4=!isGradedAggregateV2();["step2","step3"].forEach(id=>$(id).hidden=!show);$("step4").hidden=!showStep4;["step7","step8"].forEach(id=>$(id).hidden=!hasBinder);document.querySelectorAll(".step-link").forEach(a=>{if(["2","3"].includes(a.dataset.step))a.hidden=!show;if(a.dataset.step==="4")a.hidden=!showStep4;if(["7","8"].includes(a.dataset.step))a.hidden=!hasBinder});
+ if(!show){state.candidates=[{id:1,name:"无需分档",ratios:[1],curve:{},target:{},ok:true,skip:true,test:newTestV2(),omc:"",mdd:""}];state.selectedCandidate=0}
+}
+function normInvV2(p){
+ p=clamp(p,1e-9,1-1e-9);const a=[-39.6968302866538,220.946098424521,-275.928510446969,138.357751867269,-30.6647980661472,2.50662827745924],b=[-54.4760987982241,161.585836858041,-155.698979859887,66.8013118877197,-13.2806815528857],c=[-.00778489400243029,-.322396458041136,-2.40075827716184,-2.54973253934373,4.37466414146497,2.93816398269878],d=[.00778469570904146,.32246712907004,2.445134137143,3.75440866190742],pl=.02425,ph=1-pl;let q,r;if(p<pl){q=Math.sqrt(-2*Math.log(p));return(((((c[0]*q+c[1])*q+c[2])*q+c[3])*q+c[4])*q+c[5])/((((d[0]*q+d[1])*q+d[2])*q+d[3])*q+1)}if(p>ph){q=Math.sqrt(-2*Math.log(1-p));return-(((((c[0]*q+c[1])*q+c[2])*q+c[3])*q+c[4])*q+c[5])/((((d[0]*q+d[1])*q+d[2])*q+d[3])*q+1)}q=p-.5;r=q*q;return(((((a[0]*r+a[1])*r+a[2])*r+a[3])*r+a[4])*r+a[5])*q/(((((b[0]*r+b[1])*r+b[2])*r+b[3])*r+b[4])*r+1)
+}
+function autoCompactionV2(){
+ const high=isHighRoadV2(),base=$("layer").value==="基层",fine=isFineMaterialV2();
+ if(high&&base)return 98;if(high&&!base)return fine?95:97;if(!high&&base)return fine?95:97;return fine?93:95
+}
+function currentZaV2(){return normInvV2(Number($("reliabilityRate").value)/100)}
+function trafficBandV2(){return["极重","特重"].includes($("traffic").value)?"extreme":$("traffic").value==="重"?"heavy":"medium"}
+function autoCbrDesignV2(){
+ const high=isHighRoadV2(),base=$("layer").value==="基层",band=trafficBandV2();
+ const values=base?(high?{extreme:200,heavy:180,medium:160}:{extreme:160,heavy:140,medium:120}):(high?{extreme:120,heavy:100,medium:80}:{extreme:100,heavy:80,medium:60});
+ return values[band]
+}
+function autoResilientDesignV2(){
+ const id=$("materialType").value,base=$("layer").value==="基层";
+ if(id==="graded")return base?200:180;
+ if(id==="unscreened")return 180;
+ if(id==="natural")return 105;
+ return base?200:180
+}
+function updateUnboundNormLinkageV2(){
+ if(!isUnboundV2())return;
+ const graded=isGradedAggregateV2(),cbrAuto=$("cbrDesignMode").value==="auto";
+ $("cbrDesignMode").disabled=!graded;
+ if(!graded&&cbrAuto)$("cbrDesignMode").value="custom";
+ const useCbrAuto=graded&&$("cbrDesignMode").value==="auto";
+ $("cbrDesign").readOnly=useCbrAuto;
+ if(useCbrAuto)$("cbrDesign").value=autoCbrDesignV2();
+ $("cbrDesignHint").textContent=useCbrAuto?`JTG/T F20—2015表4.8.1：${$("layer").value}·${isHighRoadV2()?"高速/一级":"二级及以下"}·${$("traffic").value}交通`:(graded?"自定义输入":"表4.8.1仅规定级配碎石，当前材料请按设计要求输入");
+ const modulusAuto=$("resilientDesignMode").value==="auto";
+ $("resilientDesign").readOnly=modulusAuto;
+ if(modulusAuto)$("resilientDesign").value=autoResilientDesignV2();
+ const id=$("materialType").value,base=$("layer").value==="基层";
+ const range=id==="graded"?(base?"200～400":"180～250"):id==="unscreened"?"180～220":id==="natural"?"105～135":`${autoResilientDesignV2()}以上`;
+ $("resilientDesignHint").textContent=modulusAuto?`JTG D50—2017表5.3.8：推荐范围${range}MPa，自动采用下限`:"自定义输入";
+ renderUnboundPerformanceV2()
+}
+function updateNormLinkageV2(){
+ const autoC=$("compactionMode").value==="auto";$("compaction").readOnly=autoC;if(autoC)$("compaction").value=autoCompactionV2();$("compactionHint").textContent=autoC?`规范联动：${$("roadClass").value}·${$("layer").value}·${isFineMaterialV2()?"细粒材料":"中粗粒材料"}`:"自定义输入";
+ const autoR=$("reliabilityMode").value==="auto";$("reliabilityRate").readOnly=autoR;if(autoR)$("reliabilityRate").value=isHighRoadV2()?95:90;$("reliabilityHint").textContent=`Za=${round(currentZaV2(),3)}${autoR?"（规范联动）":"（自定义）"}`;
+ updateUnboundNormLinkageV2();renderStrengthTableV2();if(isGradedAggregateV2()&&state.candidates.length)renderCandidateCompactionV2();refreshFinalV2()
+}
+function materialOptionsV2(){
+ $("materialType").innerHTML=Object.entries(MATERIALS).map(([id,m])=>`<option value="${id}">${m.label}</option>`).join("");$("materialType").value="cementGraded"
+}
+function applyMaterialV2(resetBinders=true){
+ if(resetBinders){state.binders=type().binders.map(([name,dose])=>({name,dose}));state.candidates=[];state.selectedCandidate=null;state.recommendedCandidate=null;state.passingCandidate=0}
+ if(resetBinders&&$("cbrDesignMode"))$("cbrDesignMode").value=isGradedAggregateV2()?"auto":"custom";
+ state.unbound??={cbr:[],resilient:[]};state.lean??={flexural:[],elastic:[]};updateStepVisibilityV2();renderBindersV2();renderMaterialPerformanceV2();renderWorkflowLabelsV2();updateEdtaBinderV2();updateNormLinkageV2();
+ if(needsBlendV2()){updateGradeOptionsV2(true);renderScreeningModeV2()}else{state.stocks=[];state.passes=[]}
+ rebuildDosesV2();renderCandidateCompactionV2();renderStrengthTableV2();renderDesignRuleV2();refreshFinalV2()
+}
+function renderDesignRuleV2(){
+ const method=$("compactionMethod").value==="振动压实法"?"振动压实法T0842":`${Number($("nominalMax").value)>19?"丙法":"甲法"}T0804`;
+ $("designRule").innerHTML=`<b>规范联动：</b>设计压实度${$("compaction").value}%，保证率${$("reliabilityRate").value}%（Za=${round(currentZaV2(),3)}）；当前建议采用${method}。${isUnboundV2()?"本材料按CBR与回弹模量进行性能验证，不采用无侧限抗压—结合料剂量流程。":isLeanV2()?"碾压贫混凝土在抗压确定剂量后，还需验证弯拉强度与弹性模量。":"稳定材料按无侧限抗压强度代表值确定结合料剂量。"}用户切换为“自定义”后可手动修改压实度和保证率。`
+}
+function renderWorkflowLabelsV2(){
+ if(isGradedAggregateV2()){$("step3Title").innerHTML=`<span class="section-no">3</span>3条候选级配的压实与CBR比较`;$("step3Desc").textContent="每条级配先击实确定最大干密度和最佳含水率，再按最佳含水率对30、50、98击各制备3个平行CBR试件；由3组代表值形成压实度—CBR关系线，求施工压实度对应CBR，并以该值最高者确定目标级配。";$("step3Badge").textContent="按施工压实度对应CBR选取"}else{$("step3Title").innerHTML=`<span class="section-no">3</span>4条候选级配的击实比较与确认`;$("step3Desc").textContent="比较4条曲线的最大干密度；在相对最高值差不超过0.6%时依次优先推荐中下曲线、中值曲线，否则推荐最密实曲线，最终由用户确认。";$("step3Badge").textContent="软件推荐＋用户确认"}$("buildCandidatesBtn").textContent=`计算并构造${isGradedAggregateV2()?3:4}条候选曲线`;
+ const noBlend=!needsBlendV2();$("step4Title").innerHTML=noBlend?`<span class="section-no">4</span>5个结合料剂量击实`:`<span class="section-no">4</span>确认目标级配的5个结合料剂量击实`;$("step4Desc").textContent="按相邻增量Δ依次形成“推荐-2Δ、推荐-Δ、推荐、推荐+Δ、推荐+2Δ”5个剂量。"
+}
+function renderMaterialPerformanceV2(){
+ const u=isUnboundV2(),lean=isLeanV2();$("ucsDesignField").hidden=u;$("cbrDesignField").hidden=!u;$("resilientDesignField").hidden=!u;$("flexuralDesignField").hidden=!lean;$("elasticDesignField").hidden=!lean;$("boundStrengthArea").hidden=u;$("unboundPerformanceArea").hidden=!u;$("leanExtraArea").hidden=!lean;
+ if(u){$("step5Title").innerHTML=`<span class="section-no">5</span>CBR、回弹模量与性能确定`;$("step5Desc").textContent=isGradedAggregateV2()?"CBR采用步骤3中施工压实度对应的关系线换算值；在目标级配及其最佳含水率条件下继续验证回弹模量。":"按试件逐个录入CBR和回弹模量试验结果，自动计算平均值并与设计值比较。";$("cbrTestHelp").textContent=isGradedAggregateV2()?"本处直接引用步骤3中目标级配在施工要求压实度处的CBR换算值，不重复录入。":"逐个录入试件CBR结果，自动计算平均值并与设计值比较。";$("step5Badge").textContent="无结合料粒料性能";$("step6Desc").textContent="综合目标级配、击实、CBR及回弹模量结果，形成推荐配合比。";renderUnboundPerformanceV2()}else{$("step5Title").innerHTML=`<span class="section-no">5</span>标准试件、无侧限抗压强度与剂量确定`;$("step5Desc").textContent="选择每组试件数量后逐个录入强度，保留1位小数；录满一个输入框后自动跳至下一个。";$("step5Badge").textContent="JTG 3441 T0805";$("step6Desc").textContent="综合级配、击实和无侧限抗压强度，形成推荐配合比。"}
+ if(lean)renderLeanPerformanceV2()
+}
+function updateEdtaBinderV2(){
+ if(!$("edtaBinder"))return;const old=Number(state.edtaBinder||0),candidates=state.binders.map((b,i)=>({i,name:b.name})).filter(x=>!/\u7c89\u7164\u7070|\u7164\u6e23/.test(x.name)),list=candidates.length?candidates:state.binders.map((b,i)=>({i,name:b.name}));$("edtaBinder").innerHTML=list.map(x=>`<option value="${x.i}">${x.name}</option>`).join("");state.edtaBinder=list.some(x=>x.i===old)?old:(list[0]?.i||0);$("edtaBinder").value=state.edtaBinder
+}
+function renderBindersV2(){
+ if(!state.binders.length){$("binderTable").innerHTML=`<tbody><tr><td class="muted">本类型无结合料。</td></tr></tbody>`;return}
+ const total=recommendedTotalV2();$("binderTable").innerHTML=`<thead><tr><th>结合料</th><th>图纸推荐剂量（占被稳定材料干质量）</th><th>多结合料内部比例</th><th>操作</th></tr></thead><tbody>${state.binders.map((b,i)=>`<tr><td><input data-v2-binder-name="${i}" value="${b.name}"></td><td><input type="number" min="0" step=".1" data-v2-binder-dose="${i}" value="${b.dose}"> %</td><td>${total?round(Number(b.dose)/total*100,1):0}%</td><td><button class="btn red sm" data-v2-binder-del="${i}">删除</button></td></tr>`).join("")}<tr><td><b>合计</b></td><td><b>${round(total,2)}%</b></td><td>100%</td><td></td></tr></tbody>`;
+ document.querySelectorAll("[data-v2-binder-name]").forEach(e=>e.onchange=()=>{state.binders[+e.dataset.v2BinderName].name=e.value;updateEdtaBinderV2();renderStandardTableV2();refreshFinalV2()});
+ document.querySelectorAll("[data-v2-binder-dose]").forEach(e=>e.onchange=()=>{state.binders[+e.dataset.v2BinderDose].dose=Number(e.value)||0;renderBindersV2();rebuildDosesV2();refreshFinalV2()});
+ document.querySelectorAll("[data-v2-binder-del]").forEach(e=>e.onclick=()=>{state.binders.splice(+e.dataset.v2BinderDel,1);updateStepVisibilityV2();updateEdtaBinderV2();renderBindersV2();rebuildDosesV2();refreshFinalV2()})
+}
+function allowedGradeCountsV2(){
+ const available=Object.keys(SCHEMES_V2[$("nominalMax").value]||{}).map(Number),min=minimumGradesV2(),ok=available.filter(n=>n>=min);return ok.length?ok:[Math.max(...available)]
+}
+function updateGradeOptionsV2(reset=false){
+ const allowed=allowedGradeCountsV2(),old=Number($("gradeCount").value),pick=!reset&&allowed.includes(old)?old:allowed[0];$("gradeCount").innerHTML=allowed.map(n=>`<option value="${n}">${n}档</option>`).join("");$("gradeCount").value=pick;$("gradeRule").textContent=`表3.8.1：当前条件不少于${minimumGradesV2()}档。`;updateSchemesV2(true)
+}
+function updateSchemesV2(rebuild=false){
+ const count=Number($("gradeCount").value),sets=SCHEMES_V2[$("nominalMax").value]?.[count]||[],old=Number($("scheme").value);$("scheme").innerHTML=sets.length?sets.map((x,i)=>`<option value="${i}">${x[0]}：${x[1].map(k=>STOCK_V2[k].eng).join(" / ")}</option>`).join(""):`<option value="-1">自定义${count}档</option>`;$("scheme").value=!rebuild&&sets[old]?old:(sets.length?0:-1);if(rebuild||state.stocks.length!==count)applySchemeV2();updateProfilesV2()
+}
+function applySchemeV2(){
+ const count=Number($("gradeCount").value),sets=SCHEMES_V2[$("nominalMax").value]?.[count]||[],chosen=sets[Number($("scheme").value)]||null,ids=chosen?chosen[1]:Array.from({length:count},(_,i)=>i===0?"XG3":i===count-1?(Number($("nominalMax").value)>=37.5?"G1":Number($("nominalMax").value)>=31.5?"G2":Number($("nominalMax").value)>=26.5?"G3":"G8"):"G11");
+ state.stocks=ids.map((id,i)=>state.stocks[i]?.id===id?state.stocks[i]:newStockV2(id));state.passes=[];state.candidates=[];state.selectedCandidate=null;state.recommendedCandidate=null;state.passingCandidate=0;renderMassTableV2();renderPassingTableV2();renderCandidatesV2();renderCandidateCompactionV2()
+}
+function addStockV2(){
+ if(state.stocks.length>=8)return alert("最多支持8档备料。");state.stocks.push(newStockV2("XG3"));state.passes.push({});state.candidates=[];state.selectedCandidate=null;state.recommendedCandidate=null;state.passingCandidate=0;syncManualGradeCountV2();renderMassTableV2();renderPassingTableV2();renderCandidatesV2();renderCandidateCompactionV2();refreshFinalV2()
+}
+function removeStockV2(){
+ if(state.stocks.length<=1)return;state.stocks.pop();state.passes.pop();state.candidates=[];state.selectedCandidate=null;state.recommendedCandidate=null;state.passingCandidate=0;syncManualGradeCountV2();renderMassTableV2();renderPassingTableV2();renderCandidatesV2();renderCandidateCompactionV2();refreshFinalV2()
+}
+function syncManualGradeCountV2(){
+ const n=state.stocks.length;if(![...$("gradeCount").options].some(o=>Number(o.value)===n))$("gradeCount").insertAdjacentHTML("beforeend",`<option value="${n}">${n}档（自定义）</option>`);$("gradeCount").value=n;$("scheme").innerHTML=`<option value="-1">自定义${n}档</option>`;$("gradeRule").textContent=n<minimumGradesV2()?`当前${n}档，少于规范建议的${minimumGradesV2()}档。`:`当前${n}档，满足最低档数要求。`
+}
+function profileIdsV2(){
+ const id=$("materialType").value,high=isHighRoadV2(),base=$("layer").value==="基层",ext=["极重","特重"].includes($("traffic").value);let ids=[];
+ if(["cementGraded","cementLime"].includes(id))ids=high?(base?["CB1","CB2","CB3"]:["CB1","CB3"]):(base?(ext?["CC1","CC2","CC3","CB3"]:["CC1","CC2","CC3"]):["CC1"]);
+ else if(id==="graded")ids=high?(base?["GA4","GA5"]:["GA3","GA4"]):["GA1","GA2"];
+ else if(["limeFlyashAgg","limeCinderAgg"].includes(id))ids=high?(base?["LFA2S","LFA2L"]:(ext?["LFA1S","LFA1L","LFA2S","LFA2L"]:["LFA1S","LFA1L"])):(base?["LFB2S"]:(ext?["LFB1S","LFB2S"]:["LFB1S"]));
+ else if(["cementFlyashAgg","cementCinderAgg"].includes(id))ids=high?(base?["CFA2S"]:(ext?["CFA1S","CFA2S"]:["CFA1S"])):(base?["CFB2S"]:(ext?["CFB1S","CFB2S"]:["CFB1S"]));
+ else if(id==="leanConcrete")ids=["CB1","CB2"];else ids=["CB1","CC2"];
+ return ids.filter(x=>PROFILES[x])
+}
+function updateProfilesV2(){
+ if(!needsBlendV2())return;const ids=profileIdsV2(),old=$("profile").value;$("profile").innerHTML=ids.map(id=>`<option value="${id}">${PROFILES[id].label} · ${PROFILES[id].table}</option>`).join("")+`<option value="CUSTOM">自定义上下限</option>`;$("profile").value=[...ids,"CUSTOM"].includes(old)?old:(ids[0]||"CUSTOM");profileChangedV2(false)
+}
+function getLimitsV2(){
+ if($("profile").value==="CUSTOM")return Object.fromEntries(Object.entries(state.custom||{}).filter(([,v])=>Number.isFinite(Number(v[0]))&&Number.isFinite(Number(v[1]))).map(([s,v])=>[Number(s),Number(v[0])<=Number(v[1])?[Number(v[0]),Number(v[1])]:[Number(v[1]),Number(v[0])]]));return PROFILES[$("profile").value]?.r||{}
+}
+function toggleCustomV2(){const custom=$("profile").value==="CUSTOM";$("customPanel").hidden=!custom;$("customPanel").classList.toggle("show",custom);if(custom)buildCustomGridV2()}
+function profileChangedV2(clear=true){
+ const p=PROFILES[$("profile").value];if(p)state.lastProfile=$("profile").value;$("profileRule").textContent=p?`${p.table}，与公路等级、层位和材料类型联动。`:"请在下方录入项目自定义上下限。";toggleCustomV2();
+ if(clear){state.candidates=[];state.selectedCandidate=null;state.recommendedCandidate=null;state.passingCandidate=0}
+ renderPassingTableV2();renderCandidatesV2();renderCandidateCompactionV2();refreshFinalV2()
+}
+function customLimitChangedV2(){
+ state.candidates=[];state.selectedCandidate=null;state.recommendedCandidate=null;state.passingCandidate=0;renderPassingTableV2();renderCandidatesV2();renderCandidateCompactionV2();refreshFinalV2()
+}
+function buildCustomGridV2(){
+ const ss=[...new Set([...currentSievesV2(),...Object.keys(PROFILES[state.lastProfile]?.r||{}).map(Number)])].sort((a,b)=>b-a);$("customGrid").innerHTML=ss.map(s=>{const v=state.custom[s]||["",""];return`<div class="limit-box"><strong>${fmtS(s)} mm</strong><div class="limit-inputs"><input data-v2-custom-low="${s}" placeholder="下限" value="${v[0]??""}"><input data-v2-custom-high="${s}" placeholder="上限" value="${v[1]??""}"></div></div>`}).join("");document.querySelectorAll("[data-v2-custom-low]").forEach(e=>e.oninput=()=>{const s=e.dataset.v2CustomLow;state.custom[s]??=["",""];state.custom[s][0]=e.value;customLimitChangedV2()});document.querySelectorAll("[data-v2-custom-high]").forEach(e=>e.oninput=()=>{const s=e.dataset.v2CustomHigh;state.custom[s]??=["",""];state.custom[s][1]=e.value;customLimitChangedV2()})
+}
+function copyLimitsV2(){
+ const p=PROFILES[state.lastProfile||profileIdsV2()[0]];if(!p)return;state.custom=Object.fromEntries(Object.entries(p.r).map(([s,v])=>[s,[v[0],v[1]]]));buildCustomGridV2();customLimitChangedV2()
+}
+function renderMassTableV2(){
+ if(!needsBlendV2())return;const ss=currentSievesV2();state.stocks.forEach(s=>{s.masses??={}});
+ let h=`<thead><tr><th>筛孔/项目</th>${state.stocks.map((s,i)=>`<th>${i+1}档料<select data-v2-stock="${i}">${stockOptionsV2(s.id)}</select></th>`).join("")}<th>说明</th></tr></thead><tbody>`;
+ h+=`<tr><td>筛前总质量m₀（g）</td>${state.stocks.map((s,i)=>`<td><input data-v2-total="${i}" value="${s.total??""}"></td>`).join("")}<td>干燥试样总质量</td></tr>`;
+ h+=`<tr><td>水洗后总质量m洗（g）</td>${state.stocks.map((s,i)=>`<td><input data-v2-washed="${i}" value="${s.washed??""}"></td>`).join("")}<td>水洗、烘干后总质量</td></tr>`;
+ for(const sieve of ss)h+=`<tr><td>${fmtS(sieve)}mm</td>${state.stocks.map((s,i)=>isDashV2(i,sieve)?`<td>—</td>`:`<td><input data-v2-mass-stock="${i}" data-v2-mass-sieve="${sieve}" value="${s.masses[sieve]??""}"></td>`).join("")}<td>分计筛余质量</td></tr>`;
+ h+=`<tr><td>筛底质量m底（g）</td>${state.stocks.map((s,i)=>`<td><input data-v2-bottom="${i}" value="${s.bottom??""}"></td>`).join("")}<td>底盘质量</td></tr></tbody>`;$("massTable").innerHTML=h;
+ document.querySelectorAll("[data-v2-stock]").forEach(e=>e.onchange=()=>{state.stocks[+e.dataset.v2Stock]=newStockV2(e.value);state.passes=[];state.candidates=[];state.selectedCandidate=null;state.recommendedCandidate=null;state.passingCandidate=0;renderMassTableV2();renderPassingTableV2();renderCandidatesV2();renderCandidateCompactionV2();refreshFinalV2()});
+ document.querySelectorAll("[data-v2-total]").forEach(e=>e.oninput=()=>state.stocks[+e.dataset.v2Total].total=e.value);document.querySelectorAll("[data-v2-washed]").forEach(e=>e.oninput=()=>state.stocks[+e.dataset.v2Washed].washed=e.value);document.querySelectorAll("[data-v2-bottom]").forEach(e=>e.oninput=()=>state.stocks[+e.dataset.v2Bottom].bottom=e.value);document.querySelectorAll("[data-v2-mass-stock]").forEach(e=>e.oninput=()=>state.stocks[+e.dataset.v2MassStock].masses[e.dataset.v2MassSieve]=e.value)
+}
+function renderScreeningModeV2(){
+ const direct=$("sieveEntryMode").value==="passing";$("massEntryArea").hidden=direct;$("screeningModeNotice").innerHTML=direct?`<b>通过率直接录入：</b>在下表逐档填写各筛孔通过百分率，数值应为0～100%，并随筛孔减小不增大。`:`<b>筛余质量计算：</b>填写m₀、m洗、m底及各筛孔分计筛余质量，软件自动计算通过百分率。`;$("fillTypicalBtn").textContent=direct?"填充通过率示例":"填充筛余质量示例";renderPassingTableV2()
+}
+function calculatePassesV2(show=true){
+ const ss=currentSievesV2(),out=[],errors=[];state.stocks.forEach((st,i)=>{const m0=Number(st.total),mw=Number(st.washed),mb=Number(st.bottom);if(!(m0>0&&mw>0&&mb>=0)){errors.push(`${i+1}档m₀、m洗或m底未完整填写`);out.push(null);return}let sum=0;const vals={};for(const s of ss){const v=isDashV2(i,s)?0:Number(st.masses[s]||0);if(v<0||!Number.isFinite(v)){errors.push(`${i+1}档${fmtS(s)}mm筛余无效`);out.push(null);return}vals[s]=v;sum+=v}const loss=mw-mb-sum,corrected=m0-loss;if(loss<-.01||!(corrected>0)){errors.push(`${i+1}档质量关系无效`);out.push(null);return}let cum=0,map={};for(const s of ss){cum+=vals[s]/corrected*100;map[s]=round(clamp(100-cum,0,100),1)}out.push(map)});if(show){$("massNotice").className=errors.length?"bad":"good";$("massNotice").textContent=errors.length?errors.join("；"):`已完成通过率计算，可构造${isGradedAggregateV2()?3:4}条候选级配。`}if(errors.length)return null;state.passes=out;renderPassingTableV2();return out
+}
+function screeningPassesV2(show=true){
+ if($("sieveEntryMode").value==="mass")return calculatePassesV2(show);const ss=controlledSievesV2(),errors=[];state.stocks.forEach((st,i)=>{const map=state.passes[i]||{};let prev=100;for(const s of ss){const raw=map[s],v=Number(raw);if(raw===""||raw===undefined||!Number.isFinite(v)||v<0||v>100){errors.push(`${i+1}档${fmtS(s)}mm通过率未正确填写`);break}if(v>prev+.05){errors.push(`${i+1}档通过率随筛孔减小反而增大`);break}prev=v}});if(show){$("massNotice").className=errors.length?"bad":"good";$("massNotice").textContent=errors.length?errors.join("；"):`通过率检查完成，可构造${isGradedAggregateV2()?3:4}条候选级配。`}return errors.length?null:state.passes
+}
+function passingAtV2(map,sieve,kind){
+ if(map&&Number.isFinite(Number(map[sieve])))return Number(map[sieve]);const keys=Object.keys(map||{}).map(Number).sort((a,b)=>b-a);if(!keys.length)return NaN;if(sieve>=keys[0])return 100;if(sieve<=keys.at(-1))return kind==="coarse"?0:Number(map[keys.at(-1)]);for(let i=0;i<keys.length-1;i++){const a=keys[i],b=keys[i+1];if(sieve<=a&&sieve>=b){const t=(Math.pow(sieve,.45)-Math.pow(b,.45))/(Math.pow(a,.45)-Math.pow(b,.45));return Number(map[b])+(Number(map[a])-Number(map[b]))*t}}return NaN
+}
+function renderPassingTableV2(){
+ if(!needsBlendV2()){return}const lim=getLimitsV2(),ss=[...new Set([...currentSievesV2(),...Object.keys(lim).map(Number)])].sort((a,b)=>b-a);
+ const direct=$("sieveEntryMode")?.value==="passing",has=state.candidates.length>0,pick=has?clamp(Number(state.passingCandidate)||0,0,state.candidates.length-1):-1,candidate=pick>=0?state.candidates[pick]:null;if(has)state.passingCandidate=pick;
+ const candidateOptions=has?state.candidates.map((c,i)=>`<option value="${i}" ${i===pick?"selected":""}>${c.id}号 ${c.name}</option>`).join(""):`<option>尚未构造</option>`;
+ $("passingTable").innerHTML=`<thead><tr><th>筛孔（mm）</th><th>规范范围（%）</th>${state.stocks.map((s,i)=>`<th>${i+1}档<br><select data-v2-pass-stock-spec="${i}">${stockOptionsV2(s.id)}</select></th>`).join("")}<th>合成通过率（%）<br><select id="passingCandidateSelect" ${has?"":"disabled"}>${candidateOptions}</select></th></tr></thead><tbody>${ss.map(s=>`<tr><td>${fmtS(s)}</td><td>${lim[s]?`${lim[s][0]}～${lim[s][1]}`:"—"}</td>${state.stocks.map((st,i)=>`<td>${direct?`<input type="number" min="0" max="100" step=".1" data-v2-direct-pass="${i}|${s}" value="${state.passes[i]?.[s]??""}">`:state.passes[i]?round(passingAtV2(state.passes[i],s,stockInfoV2(i).kind),1):"—"}</td>`).join("")}<td data-v2-combined-pass>${candidate?combinedPassingV2(candidate,s):"—"}</td></tr>`).join("")}</tbody>`;
+ $("passingCandidateSelect").onchange=e=>{state.passingCandidate=Number(e.target.value)||0;renderPassingTableV2()};
+ document.querySelectorAll("[data-v2-pass-stock-spec]").forEach(e=>e.onchange=()=>{state.stocks[+e.dataset.v2PassStockSpec]=newStockV2(e.value);state.passes[+e.dataset.v2PassStockSpec]={};state.candidates=[];state.selectedCandidate=null;state.recommendedCandidate=null;renderMassTableV2();renderPassingTableV2();renderCandidatesV2();renderCandidateCompactionV2();refreshFinalV2()});document.querySelectorAll("[data-v2-direct-pass]").forEach(e=>{e.oninput=()=>{const[i,s]=e.dataset.v2DirectPass.split("|");state.passes[+i]??={};state.passes[+i][s]=e.value;state.candidates=[];state.selectedCandidate=null;state.recommendedCandidate=null;document.querySelectorAll("[data-v2-combined-pass]").forEach(x=>x.textContent="—");renderCandidatesV2()};e.onchange=()=>{renderPassingTableV2();renderCandidateCompactionV2();refreshFinalV2()}})
+}
+function combinedPassingV2(candidate,sieve){if(!candidate?.ratios?.length)return"—";const v=candidate.ratios.reduce((sum,w,i)=>sum+w*passingAtV2(state.passes[i],sieve,stockInfoV2(i).kind),0);return Number.isFinite(v)?round(v,1):"—"}
+function typicalPassingV2(i,s){
+ const parts=stockInfoV2(i).nom.split("～").map(Number),lo=parts[0],hi=parts[1];if(lo===0)return s>=hi?100:clamp(2+98*Math.pow(s/hi,.55),0,100);if(s>=hi)return 100;if(s<=lo)return 0;return clamp(2+96*Math.log(s/lo)/Math.log(hi/lo),0,100)
+}
+function fillTypicalV2(){
+ const ss=currentSievesV2();if($("sieveEntryMode").value==="passing"){state.passes=state.stocks.map((st,i)=>Object.fromEntries(ss.map(s=>[s,round(typicalPassingV2(i,s),1)])));renderPassingTableV2()}else{state.stocks.forEach((st,i)=>{st.total=1000;st.washed=1000;let prev=100;for(const s of ss){const p=round(typicalPassingV2(i,s),1);st.masses[s]=isDashV2(i,s)?0:round(Math.max(0,prev-p)*10,2);prev=p}st.bottom=round(prev*10,2)});renderMassTableV2();calculatePassesV2(false)}$("massNotice").className="good";$("massNotice").textContent=$("sieveEntryMode").value==="passing"?"已填充规范化通过率示例。":"已填充规范化筛余质量示例并完成通过率计算。"
+}
+function controlledSievesV2(){return Object.keys(getLimitsV2()).map(Number).sort((a,b)=>b-a)}
+function targetByPowerV2(bias){
+ const lim=getLimitsV2(),ss=controlledSievesV2(),out={};let prev=100;for(const s of ss){const lo=Number(lim[s][0]),hi=Number(lim[s][1]),v=lo+(hi-lo)*bias;out[s]=round(Math.min(prev,clamp(v,lo,hi)),1);prev=out[s]}return out
+}
+function sieveWeightV2(sieve){
+ const lim=getLimitsV2(),range=lim[sieve];if(!range)return{base:1,width:0,widthFactor:1,weight:1};const lo=Number(range[0]),hi=Number(range[1]),width=Math.max(0,hi-lo),s=Number(sieve),nominal=Number($("nominalMax").value),nextBelow=controlledSievesV2().find(x=>x<nominal-1e-6&&Number(lim[x]?.[1])-Number(lim[x]?.[0])>0);
+ let base=1;if(Math.abs(s-.075)<1e-6)base=2.5;else if(Math.abs(s-4.75)<1e-6)base=2;else if(Math.abs(s-2.36)<1e-6)base=1.5;else if(Math.abs(s-9.5)<1e-6)base=1.3;else if(s===nextBelow)base=1.5;
+ const widthFactor=width>0?clamp(1+.06*(width-6),.8,1.4):0,weight=width>0?base*widthFactor:0;return{base,width,widthFactor,weight}
+}
+function weightedRmseV2(curve,target){
+ const rows=controlledSievesV2().map(s=>({e:Number(curve?.[s])-Number(target?.[s]),w:sieveWeightV2(s).weight})).filter(x=>Number.isFinite(x.e)&&x.w>0),sumW=rows.reduce((a,x)=>a+x.w,0);return sumW>0?Math.sqrt(rows.reduce((a,x)=>a+x.w*x.e*x.e,0)/sumW):NaN
+}
+function candidateObjectiveV2(r,target){
+ const lim=getLimitsV2(),ss=controlledSievesV2();let e=0;for(const s of ss){const v=r.reduce((sum,w,i)=>sum+w*passingAtV2(state.passes[i],s,stockInfoV2(i).kind),0),t=target[s],sw=sieveWeightV2(s);if(!Number.isFinite(v))return 1e30;const outside=(v<lim[s][0]?(lim[s][0]-v)**2:0)+(v>lim[s][1]?(v-lim[s][1])**2:0);e+=(v-t)**2*8*sw.weight+outside*(sw.width===0?2000:1000)}return e/ss.length
+}
+function integerizeRatiosV2(r,target){
+ const sum=r.reduce((a,b)=>a+Math.max(0,b),0)||1,raw=r.map(v=>Math.max(0,v)/sum*100);let ints=raw.map(v=>Math.max(1,Math.floor(v))),diff=100-ints.reduce((a,b)=>a+b,0),frac=raw.map((v,i)=>({i,f:v-Math.floor(v)})).sort((a,b)=>b.f-a.f);for(let k=0;diff>0;k++,diff--)ints[frac[k%frac.length].i]++;while(diff<0){const choices=ints.map((v,i)=>({i,room:v-1,over:v-raw[i]})).filter(x=>x.room>0).sort((a,b)=>b.over-a.over||b.room-a.room);if(!choices.length)break;ints[choices[0].i]--;diff++}
+ let best=ints.map(v=>v/100),score=candidateObjectiveV2(best,target),changed=true,guard=0;while(changed&&guard++<400){changed=false;for(let a=0;a<ints.length;a++)for(let b=0;b<ints.length;b++){if(a===b||ints[a]<=1)continue;const test=ints.slice();test[a]--;test[b]++;const rr=test.map(v=>v/100),sc=candidateObjectiveV2(rr,target);if(sc<score-1e-9){ints=test;best=rr;score=sc;changed=true}}}return best
+}
+function optimizeCandidateV2(target,seed){
+ const n=state.stocks.length,rand=seeded(seed);let best=Array(n).fill(1/n),score=candidateObjectiveV2(best,target);for(let k=0;k<10000;k++){const a=Array.from({length:n},()=>-Math.log(Math.max(rand(),1e-9))),sum=a.reduce((x,y)=>x+y),r=a.map(x=>x/sum),sc=candidateObjectiveV2(r,target);if(sc<score){best=r;score=sc}}best=integerizeRatiosV2(best,target);const lim=getLimitsV2(),ss=controlledSievesV2(),curve=Object.fromEntries(ss.map(s=>[s,round(best.reduce((a,w,i)=>a+w*passingAtV2(state.passes[i],s,stockInfoV2(i).kind),0),1)])),ok=ss.every(s=>curve[s]>=lim[s][0]-.05&&curve[s]<=lim[s][1]+.05),rmse=Math.sqrt(mean(ss.map(s=>(Number(curve[s])-Number(target[s]))**2))),weightedRmse=weightedRmseV2(curve,target);return{ratios:best,curve,rmse,weightedRmse,ok}
+}
+function buildCandidatesV2(){
+ if(!needsBlendV2())return;const p=screeningPassesV2(true);if(!p)return;const lim=getLimitsV2();if(!Object.keys(lim).length){$("candidateNotice").className="callout error";$("candidateNotice").textContent="请先完整填写自定义上下限。";return}
+ const defs=isGradedAggregateV2()?[["下偏曲线",.25],["中值曲线",.5],["上偏曲线",.75]]:[["下偏曲线",.2],["中下曲线",.4],["中值曲线",.5],["上偏曲线",.8]];state.candidates=defs.map((d,i)=>({id:i+1,name:d[0],bandBias:d[1],method:`逐筛孔按上下限线性定位，理论目标位于级配带${Math.round(d[1]*100)}%位置`,target:targetByPowerV2(d[1]),...optimizeCandidateV2(targetByPowerV2(d[1]),202607+i),hidden:false,test:newTestV2(),omc:"",mdd:"",cbrPoints:[30,50,98].map(blows=>({blows,dryDensity:"",values:["","",""]}))}));state.selectedCandidate=null;state.recommendedCandidate=null;state.passingCandidate=0;$("candidateNotice").className=`callout ${state.candidates.every(c=>c.ok)?"":"warn"}`;$("candidateNotice").innerHTML=`<b>构造完成：</b>已形成${defs.length}条候选曲线；“中值曲线”的每个理论控制点严格取上下限算术中值，其余曲线分别按级配带位置设置目标，再按“关键筛孔基础权重×级配范围宽度修正”反算整数掺配比例。`;renderPassingTableV2();renderCandidatesV2();renderCandidateCompactionV2();refreshFinalV2()
+}
+function bandPositionV2(curve){const lim=getLimitsV2(),vals=controlledSievesV2().map(s=>{const w=lim[s][1]-lim[s][0];return w>0?(Number(curve[s])-lim[s][0])/w:NaN}).filter(Number.isFinite);return vals.length?clamp(mean(vals),0,1):NaN}
+function renderCandidatesV2(){
+ $("heroCandidate").textContent=needsBlendV2()?state.candidates.length:"—";if(!needsBlendV2())return;
+ if(!state.candidates.length){$("candidateCards").innerHTML=`<div class="skip">完成筛分录入后点击“计算并构造${isGradedAggregateV2()?3:4}条候选曲线”。</div>`;$("gradationChart").innerHTML="";return}
+ $("candidateCards").innerHTML=state.candidates.map((c,i)=>{const wr=Number.isFinite(Number(c.weightedRmse))?Number(c.weightedRmse):weightedRmseV2(c.curve,c.target);return`<div class="candidate-card ${state.selectedCandidate===i?"selected":""} ${!isGradedAggregateV2()&&state.recommendedCandidate===i?"recommended":""} ${c.hidden?"curve-hidden":""}"><h4 class="candidate-title"><span>${c.id}号·${c.name} ${c.ok?'<span class="good">合格</span>':'<span class="bad">需调整</span>'}${!isGradedAggregateV2()&&state.recommendedCandidate===i?' <span class="badge gold">软件推荐</span>':""}</span><button class="btn soft sm" data-v2-curve-toggle="${i}">${c.hidden?"显示曲线":"隐藏曲线"}</button></h4><div class="ratios">${state.stocks.map((s,j)=>`${STOCK_V2[s.id].eng}mm ${Math.round(c.ratios[j]*100)}%`).join("；")}</div><small>${c.method}；实际平均位置${Number.isFinite(bandPositionV2(c.curve))?Math.round(bandPositionV2(c.curve)*100)+"%":"—"}；普通RMSE ${round(c.rmse,2)}、加权RMSE ${Number.isFinite(wr)?round(wr,2):"—"}个百分点</small></div>`}).join("");document.querySelectorAll("[data-v2-curve-toggle]").forEach(e=>e.onclick=()=>{const c=state.candidates[Number(e.dataset.v2CurveToggle)];c.hidden=!c.hidden;renderCandidatesV2()});drawGradationV2()
+}
+function drawGradationV2(){
+ const lim=getLimitsV2(),ss=controlledSievesV2().slice().sort((a,b)=>a-b);if(!ss.length||!state.candidates.length){$("gradationChart").innerHTML="";return}const W=1000,H=410,m={l:52,r:20,t:20,b:55},pw=W-m.l-m.r,ph=H-m.t-m.b,xv=s=>Math.pow(s,.45),xmin=xv(ss[0]),xmax=xv(ss.at(-1)),x=s=>m.l+(xv(s)-xmin)/(xmax-xmin||1)*pw,y=v=>m.t+(100-v)/100*ph,pts=fn=>ss.map(s=>`${x(s)},${y(fn(s))}`).join(" ");let grid="";for(let v=0;v<=100;v+=10)grid+=`<line x1="${m.l}" y1="${y(v)}" x2="${W-m.r}" y2="${y(v)}" stroke="#e6ece9"/><text x="${m.l-8}" y="${y(v)+4}" text-anchor="end" font-size="10">${v}</text>`;const band=[...ss.map(s=>`${x(s)},${y(lim[s][1])}`),...ss.slice().reverse().map(s=>`${x(s)},${y(lim[s][0])}`)].join(" ");let curves="";state.candidates.forEach((c,i)=>{if(!c.hidden)curves+=`<polyline points="${pts(s=>c.curve[s])}" fill="none" stroke="${COLORS[i]}" stroke-width="${state.selectedCandidate===i?4:2.4}"/>`});const ticks=ss.map(s=>`<text x="${x(s)}" y="${H-m.b+18}" text-anchor="middle" font-size="9">${fmtS(s)}</text>`).join("");$("gradationChart").innerHTML=`<svg viewBox="0 0 ${W} ${H}">${grid}<polygon points="${band}" fill="rgba(26,138,103,.08)"/><polyline points="${pts(s=>lim[s][1])}" fill="none" stroke="#c44" stroke-dasharray="6 4"/><polyline points="${pts(s=>lim[s][0])}" fill="none" stroke="#3977a8" stroke-dasharray="6 4"/><polyline points="${pts(s=>(lim[s][0]+lim[s][1])/2)}" fill="none" stroke="#d99024" stroke-width="2.5" stroke-dasharray="3 3"/>${curves}${ticks}<line x1="${m.l}" y1="${H-m.b}" x2="${W-m.r}" y2="${H-m.b}" stroke="#566"/><line x1="${m.l}" y1="${m.t}" x2="${m.l}" y2="${H-m.b}" stroke="#566"/><text x="16" y="${m.t+ph/2}" transform="rotate(-90 16 ${m.t+ph/2})" text-anchor="middle" font-size="11">通过率（%）</text><text x="${m.l+pw/2}" y="${H-8}" text-anchor="middle" font-size="11">筛孔尺寸（mm，d^0.45坐标）</text></svg>`
+}
+function boxWaterV2(tare,wet,dry){tare=Number(tare);wet=Number(wet);dry=Number(dry);return dry>tare&&wet>=dry?(wet-dry)/(dry-tare)*100:NaN}
+function pointResultV2(test,p){
+ const direct=Number(p.w),w1=boxWaterV2(p.b1tare,p.b1wet,p.b1dry),w2=boxWaterV2(p.b2tare,p.b2wet,p.b2dry),ws=[w1,w2].filter(Number.isFinite),w=Number.isFinite(direct)&&p.w!==""?direct:ws.length?mean(ws):NaN,mold=Number(test.moldMass),gross=Number(p.gross),V=Number(test.volume),wet=gross>mold&&V>0?(gross-mold)/V:NaN,dry=Number.isFinite(wet)&&Number.isFinite(w)?wet/(1+w/100):NaN;return{w,w1,w2,wet,dry}
+}
+function solve3V2(A,b){
+ const M=A.map((r,i)=>[...r,b[i]]);for(let i=0;i<3;i++){let max=i;for(let j=i+1;j<3;j++)if(Math.abs(M[j][i])>Math.abs(M[max][i]))max=j;[M[i],M[max]]=[M[max],M[i]];if(Math.abs(M[i][i])<1e-12)return null;const d=M[i][i];for(let k=i;k<4;k++)M[i][k]/=d;for(let j=0;j<3;j++)if(j!==i){const f=M[j][i];for(let k=i;k<4;k++)M[j][k]-=f*M[i][k]}}return M.map(r=>r[3])
+}
+function quadraticFitV2(points){
+ if(points.length<3)return null;let sx=0,sx2=0,sx3=0,sx4=0,sy=0,sxy=0,sx2y=0;for(const p of points){const x=p.x,y=p.y,x2=x*x;sx+=x;sx2+=x2;sx3+=x2*x;sx4+=x2*x2;sy+=y;sxy+=x*y;sx2y+=x2*y}const sol=solve3V2([[sx4,sx3,sx2],[sx3,sx2,sx],[sx2,sx,points.length]],[sx2y,sxy,sy]);if(!sol)return null;const[a,b,c]=sol,x=-b/(2*a),y=a*x*x+b*x+c,min=Math.min(...points.map(p=>p.x)),max=Math.max(...points.map(p=>p.x));return{a,b,c,x,y,valid:a<0&&x>=min&&x<=max}
+}
+function calculateTestV2(test){
+ const points=test.points.map(p=>pointResultV2(test,p)).filter(p=>Number.isFinite(p.w)&&Number.isFinite(p.dry)).map(p=>({x:p.w,y:p.dry})),fit=quadraticFitV2(points);test.fit=fit&&fit.valid?fit:null;if(points.length>=5&&test.fit){test.omc=round(test.fit.x,1);test.mdd=round(test.fit.y,3)}else if(test.mode==="detail"){test.omc="";test.mdd=""}return{points,fit:test.fit,complete:points.length>=5&&!!test.fit}
+}
+function testCardHtmlV2(owner,scope,index,title,selected=false){
+ owner.test??=newTestV2();const t=owner.test,result=calculateTestV2(t),method=TEST_METHODS_V2[t.method]||TEST_METHODS_V2["丙"],direct=t.mode==="direct";
+ const rows=t.points.map((p,j)=>{const r=pointResultV2(t,p);return`<tr><td>${j+1}</td><td><input data-v2-test-point="${scope}|${index}|${j}|w" value="${p.w}" placeholder="可直接填"></td><td><input data-v2-test-point="${scope}|${index}|${j}|gross" value="${p.gross}"></td><td><input data-v2-test-point="${scope}|${index}|${j}|b1tare" value="${p.b1tare}"></td><td><input data-v2-test-point="${scope}|${index}|${j}|b1wet" value="${p.b1wet}"></td><td><input data-v2-test-point="${scope}|${index}|${j}|b1dry" value="${p.b1dry}"></td><td><input data-v2-test-point="${scope}|${index}|${j}|b2tare" value="${p.b2tare}"></td><td><input data-v2-test-point="${scope}|${index}|${j}|b2wet" value="${p.b2wet}"></td><td><input data-v2-test-point="${scope}|${index}|${j}|b2dry" value="${p.b2dry}"></td><td>${Number.isFinite(r.w)?round(r.w,1):"—"}</td><td>${Number.isFinite(r.wet)?round(r.wet,3):"—"}</td><td>${Number.isFinite(r.dry)?round(r.dry,3):"—"}</td></tr>`}).join("");
+ return`<details class="test-card ${selected?"selected":""}" ${scope==="candidate"||index===0?"open":""}><summary><span>${title}</span><span>${t.mdd?`ρdmax=${t.mdd}g/cm³，wopt=${t.omc}%`:"待试验"}</span></summary><div class="test-body">
+ <div class="mode-row"><div class="field"><label>录入方式</label><select data-v2-test-mode="${scope}|${index}"><option value="direct" ${direct?"selected":""}>直接输入结果</option><option value="detail" ${!direct?"selected":""}>具体试验数据</option></select></div>${direct?`<div class="field"><label>最大干密度</label><input data-v2-test-direct="${scope}|${index}|mdd" value="${t.mdd}"></div><div class="field"><label>最佳含水率（%）</label><input data-v2-test-direct="${scope}|${index}|omc" value="${t.omc}"></div>`:`<div class="field"><label>方法</label><select data-v2-test-method="${scope}|${index}">${Object.keys(TEST_METHODS_V2).map(k=>`<option ${k===t.method?"selected":""}>${k}</option>`).join("")}</select></div><div class="field"><label>试模质量（g）</label><input data-v2-test-meta="${scope}|${index}|moldMass" value="${t.moldMass}"></div><div class="field"><label>试模容积（cm³）</label><input data-v2-test-meta="${scope}|${index}|volume" value="${t.volume}"></div>`}</div>
+ ${direct?"":`<div class="method-note">${method.note} 规范要求5～6个不同含水率点；软件按二次曲线拟合，只有形成开口向下且峰值位于试验区间内的完整曲线时才取峰值。</div><div class="table-wrap"><table class="data"><thead><tr><th>点</th><th>含水率直接值（%）</th><th>筒+湿料（g）</th><th>盒1质量</th><th>盒1+湿</th><th>盒1+干</th><th>盒2质量</th><th>盒2+湿</th><th>盒2+干</th><th>平均含水率</th><th>湿密度</th><th>干密度</th></tr></thead><tbody>${rows}</tbody></table></div><div class="result-strip"><div><span>有效点数</span><b>${result.points.length}/5</b></div><div><span>曲线状态</span><b>${result.complete?"完整凸形":"待补充"}</b></div><div><span>最大干密度</span><b>${t.mdd||"—"}</b></div><div><span>最佳含水率</span><b>${t.omc||"—"}</b></div></div><div class="mini-chart" id="${scope}Curve${index}"></div>`}
+ </div></details>`
+}
+function testOwnerV2(scope,index){return scope==="candidate"?state.candidates[index]:state.doses[index]}
+function bindTestCardsV2(container,scope){
+ container.querySelectorAll("[data-v2-test-mode]").forEach(e=>e.onchange=()=>{const[,i]=e.dataset.v2TestMode.split("|"),o=testOwnerV2(scope,+i);o.test.mode=e.value;renderCompactionScopeV2(scope)});
+ container.querySelectorAll("[data-v2-test-direct]").forEach(e=>{e.oninput=()=>{const[,i,f]=e.dataset.v2TestDirect.split("|"),o=testOwnerV2(scope,+i);o.test[f]=e.value;o[f]=e.value;afterTestEditV2(scope)};e.onchange=()=>renderCompactionScopeV2(scope)});
+ container.querySelectorAll("[data-v2-test-method]").forEach(e=>e.onchange=()=>{const[,i]=e.dataset.v2TestMethod.split("|"),o=testOwnerV2(scope,+i);o.test.method=e.value;o.test.volume=TEST_METHODS_V2[e.value].volume;renderCompactionScopeV2(scope)});
+ container.querySelectorAll("[data-v2-test-meta]").forEach(e=>e.onchange=()=>{const[,i,f]=e.dataset.v2TestMeta.split("|"),o=testOwnerV2(scope,+i);o.test[f]=e.value;calculateTestV2(o.test);o.omc=o.test.omc;o.mdd=o.test.mdd;renderCompactionScopeV2(scope)});
+ container.querySelectorAll("[data-v2-test-point]").forEach(e=>e.onchange=()=>{const[,i,p,f]=e.dataset.v2TestPoint.split("|"),o=testOwnerV2(scope,+i);o.test.points[+p][f]=e.value;calculateTestV2(o.test);o.omc=o.test.omc;o.mdd=o.test.mdd;renderCompactionScopeV2(scope)})
+}
+function renderCompactionScopeV2(scope){if(scope==="candidate")renderCandidateCompactionV2();else renderDoseTableV2();afterTestEditV2(scope)}
+function afterTestEditV2(scope){if(scope==="candidate")selectDensestV2(false);renderStrengthTableV2();refreshFinalV2()}
+function drawTestCurveV2(id,test){
+ const el=$(id);if(!el)return;const calc=calculateTestV2(test),pts=calc.points;if(pts.length<3||!calc.fit){el.innerHTML=`<div class="skip" style="margin:25px">至少5个有效点并形成完整凸形曲线后显示。</div>`;return}const W=760,H=280,m={l:58,r:22,t:20,b:45},xmin=Math.min(...pts.map(p=>p.x))-.3,xmax=Math.max(...pts.map(p=>p.x))+.3,ymin=Math.min(...pts.map(p=>p.y))-.015,ymax=Math.max(...pts.map(p=>p.y))+.015,x=v=>m.l+(v-xmin)/(xmax-xmin)*(W-m.l-m.r),y=v=>H-m.b-(v-ymin)/(ymax-ymin)*(H-m.t-m.b),curve=[];for(let i=0;i<=100;i++){const xv=xmin+(xmax-xmin)*i/100,yv=calc.fit.a*xv*xv+calc.fit.b*xv+calc.fit.c;curve.push(`${x(xv)},${y(yv)}`)}let grid="";for(let i=0;i<=5;i++){const xv=xmin+(xmax-xmin)*i/5,yv=ymin+(ymax-ymin)*i/5;grid+=`<line x1="${x(xv)}" y1="${m.t}" x2="${x(xv)}" y2="${H-m.b}" stroke="#edf1ef"/><text x="${x(xv)}" y="${H-m.b+17}" text-anchor="middle" font-size="10">${round(xv,1)}</text><line x1="${m.l}" y1="${y(yv)}" x2="${W-m.r}" y2="${y(yv)}" stroke="#edf1ef"/><text x="${m.l-7}" y="${y(yv)+4}" text-anchor="end" font-size="10">${round(yv,3)}</text>`}el.innerHTML=`<svg viewBox="0 0 ${W} ${H}">${grid}<polyline points="${curve.join(" ")}" fill="none" stroke="#3977a8" stroke-width="3"/>${pts.map(p=>`<circle cx="${x(p.x)}" cy="${y(p.y)}" r="5" fill="#116b50"/>`).join("")}<line x1="${x(calc.fit.x)}" y1="${H-m.b}" x2="${x(calc.fit.x)}" y2="${y(calc.fit.y)}" stroke="#d39b3c" stroke-dasharray="5 4"/><line x1="${m.l}" y1="${y(calc.fit.y)}" x2="${x(calc.fit.x)}" y2="${y(calc.fit.y)}" stroke="#d39b3c" stroke-dasharray="5 4"/><circle cx="${x(calc.fit.x)}" cy="${y(calc.fit.y)}" r="6" fill="#d39b3c"/><text x="${x(calc.fit.x)+8}" y="${y(calc.fit.y)-8}" font-size="11">峰值 ${round(calc.fit.x,1)}%，${round(calc.fit.y,3)}</text><line x1="${m.l}" y1="${H-m.b}" x2="${W-m.r}" y2="${H-m.b}" stroke="#566"/><line x1="${m.l}" y1="${m.t}" x2="${m.l}" y2="${H-m.b}" stroke="#566"/><text x="${W/2}" y="${H-6}" text-anchor="middle" font-size="11">含水率（%）</text><text x="15" y="${H/2}" transform="rotate(-90 15 ${H/2})" text-anchor="middle" font-size="11">干密度（g/cm³）</text></svg>`
+}
+function renderCandidateCompactionV2(){
+ if(!needsBlendV2()){$("candidateCompaction").innerHTML="";$("candidateConfirmArea").hidden=true;return}const need=isGradedAggregateV2()?3:4;if(!state.candidates.length){$("candidateCompaction").innerHTML=`<div class="skip">请先构造${need}条候选级配。</div>`;$("densestNotice").textContent="等待候选级配。";$("candidateConfirmArea").hidden=true;return}
+ $("candidateCompaction").innerHTML=state.candidates.map((c,i)=>`${testCardHtmlV2(c,"candidate",i,`${c.id}号 ${c.name} · ${state.stocks.map((s,j)=>Math.round(c.ratios[j]*100)+"%").join(" : ")}`,state.selectedCandidate===i)}${isGradedAggregateV2()?candidateCbrHtmlV2(c,i):""}`).join("");bindTestCardsV2($("candidateCompaction"),"candidate");
+ document.querySelectorAll("[data-v2-candidate-cbr-density]").forEach(e=>{e.oninput=()=>{const[i,j]=e.dataset.v2CandidateCbrDensity.split("|").map(Number);ensureCandidateCbrV2(state.candidates[i])[j].dryDensity=e.value;selectDensestV2(false);renderUnboundPerformanceV2();refreshFinalV2()};e.onchange=renderCandidateCompactionV2});
+ document.querySelectorAll("[data-v2-candidate-cbr-value]").forEach(e=>{e.oninput=()=>{const[i,j,k]=e.dataset.v2CandidateCbrValue.split("|").map(Number);ensureCandidateCbrV2(state.candidates[i])[j].values[k]=e.value;selectDensestV2(false);renderUnboundPerformanceV2();refreshFinalV2()};e.onchange=renderCandidateCompactionV2});
+ state.candidates.forEach((c,i)=>{c.omc=c.test.omc;c.mdd=c.test.mdd;if(c.test.mode==="detail")drawTestCurveV2(`candidateCurve${i}`,c.test);if(isGradedAggregateV2())drawCandidateCbrCurveV2(`candidateCbrCurve${i}`,c)});selectDensestV2(false)
+}
+function densityDifferencePercentV2(value,maxValue){return maxValue>0?(maxValue-value)/maxValue*100:NaN}
+function candidateDensityRecommendationV2(){
+ if(isGradedAggregateV2()||state.candidates.length!==4)return null;const rows=state.candidates.map((c,i)=>({i,c,mdd:Number(c.mdd||c.test?.mdd),omc:Number(c.omc||c.test?.omc)}));if(!rows.every(x=>x.mdd>0&&x.omc>0))return null;const ranked=rows.slice().sort((a,b)=>b.mdd-a.mdd),max=ranked[0],midLower=rows.find(x=>x.c.name==="中下曲线"),middle=rows.find(x=>x.c.name==="中值曲线");if(!midLower||!middle)return null;const threshold=.6,lowerDiff=densityDifferencePercentV2(midLower.mdd,max.mdd),middleDiff=densityDifferencePercentV2(middle.mdd,max.mdd);let chosen,reason;if(lowerDiff<=threshold){chosen=midLower;reason=`中下曲线比最高最大干密度低${round(lowerDiff,2)}%，未超过0.6%，按抗裂优先原则推荐中下曲线。`}else if(middleDiff<=threshold){chosen=middle;reason=`中下曲线差${round(lowerDiff,2)}%超过0.6%；中值曲线差${round(middleDiff,2)}%未超过0.6%，推荐中值曲线。`}else{chosen=max;reason=`中下曲线和中值曲线分别低${round(lowerDiff,2)}%、${round(middleDiff,2)}%，均超过0.6%，推荐最大干密度最高的曲线。`}return{index:chosen.i,maxIndex:max.i,maxMdd:max.mdd,lowerDiff,middleDiff,reason,rows}
+}
+function renderCandidateConfirmV2(){
+ const area=$("candidateConfirmArea");if(isGradedAggregateV2()||!state.candidates.length){area.hidden=true;area.innerHTML="";return}area.hidden=false;const rec=candidateDensityRecommendationV2();if(!rec){area.innerHTML=`<div class="callout warn"><b>目标级配确认：</b>完成4条候选曲线的最大干密度和最佳含水率后，软件将按0.6%规则给出推荐，再由用户确认。</div>`;return}state.recommendedCandidate=rec.index;const choice=state.selectedCandidate!==null&&state.candidates[state.selectedCandidate]?state.selectedCandidate:rec.index,confirmed=state.selectedCandidate!==null,selected=confirmed?state.candidates[state.selectedCandidate]:null;area.innerHTML=`<div class="callout info"><b>软件推荐：</b>${state.candidates[rec.index].id}号${state.candidates[rec.index].name}。${rec.reason}<br><span class="muted">最密实曲线：${state.candidates[rec.maxIndex].id}号${state.candidates[rec.maxIndex].name}，ρdmax=${rec.maxMdd}g/cm³。${confirmed?`用户已确认：${selected.id}号${selected.name}。`:"尚未最终确认。"}</span></div><div class="candidate-confirm"><div class="field"><label>最终采用的目标级配</label><select id="candidateChoice">${state.candidates.map((c,i)=>`<option value="${i}" ${i===choice?"selected":""}>${c.id}号 ${c.name} · ρdmax=${c.mdd||c.test?.mdd}g/cm³${i===rec.index?"（软件推荐）":""}</option>`).join("")}</select></div><button class="btn primary" id="confirmCandidateBtn">${confirmed?"重新确认":"确认采用"}</button></div>`;$("confirmCandidateBtn").onclick=()=>{state.selectedCandidate=Number($("candidateChoice").value);renderCandidatesV2();renderCandidateCompactionV2();renderDoseTableV2();refreshFinalV2()}
+}
+function ensureCandidateCbrV2(c){
+ if(!Array.isArray(c.cbrPoints)){const old=Array.isArray(c.cbrValues)?c.cbrValues:[];c.cbrPoints=[30,50,98].map((blows,i)=>({blows,dryDensity:"",values:[old[i]??"","",""]}))}
+ c.cbrPoints=[30,50,98].map((blows,i)=>{const p=c.cbrPoints[i]||{},legacy=p.cbr??"";return{blows,dryDensity:p.dryDensity??"",values:Array.isArray(p.values)?[p.values[0]??"",p.values[1]??"",p.values[2]??""]:[legacy,"",""]}});return c.cbrPoints
+}
+function cbrGroupStatsV2(values){
+ const arr=values.map(Number).filter((v,i)=>values[i]!==""&&Number.isFinite(v)&&v>=0),rawAvg=mean(arr),cv=arr.length===3&&rawAvg?sampleSd(arr)/rawAvg:NaN;let used=arr.slice(),removed=null;if(arr.length===3&&cv>.12){const far=arr.map((v,i)=>({i,d:Math.abs(v-rawAvg)})).sort((a,b)=>b.d-a.d)[0];removed=far.i;used=arr.filter((_,i)=>i!==removed)}return{arr,used,avg:used.length?mean(used):NaN,cv,removed,complete:arr.length===3}
+}
+function candidateCbrResultV2(c){
+ const mdd=Number(c.mdd||c.test?.mdd),omc=Number(c.omc||c.test?.omc),target=Number($("compaction").value),raw=ensureCandidateCbrV2(c),points=raw.map(p=>{const stats=cbrGroupStatsV2(p.values);return{blows:p.blows,dryDensity:Number(p.dryDensity),cbr:stats.avg,stats,valid:p.dryDensity!==""&&Number(p.dryDensity)>0&&stats.complete}}).map(p=>({...p,compaction:Number.isFinite(mdd)&&mdd>0?p.dryDensity/mdd*100:NaN})),valid=points.filter(p=>p.valid&&Number.isFinite(p.compaction)&&Number.isFinite(p.cbr)).sort((a,b)=>a.compaction-b.compaction);
+ let targetCbr=NaN;if(valid.length===3&&target>=valid[0].compaction-.0001&&target<=valid.at(-1).compaction+.0001){for(let i=0;i<valid.length-1;i++){const a=valid[i],b=valid[i+1];if(target>=a.compaction-.0001&&target<=b.compaction+.0001){const t=Math.abs(b.compaction-a.compaction)<1e-9?0:(target-a.compaction)/(b.compaction-a.compaction);targetCbr=a.cbr+(b.cbr-a.cbr)*t;break}}}
+ return{points,valid,mdd,omc,target,targetCbr,complete:mdd>0&&omc>0&&valid.length===3&&Number.isFinite(targetCbr)}
+}
+function candidateCbrHtmlV2(c,i){const r=candidateCbrResultV2(c),groups=ensureCandidateCbrV2(c);return`<div class="test-card" style="margin-top:-4px"><div class="test-body"><b>${c.id}号级配：最佳含水率条件下的CBR试验</b><div class="method-note">先完成上方击实曲线并取得最大干密度、最佳含水率，再按最佳含水率备料。每层30、50、98击各制备3个平行试件，共9个结果；单个CBR填写2.5mm与5.0mm结果中的较大值。每组变异系数不大于12%时取3个平均值，大于12%时剔除偏离最大的1个后取其余2个平均值（JTG 3430—2020 T0134）。</div><div class="table-wrap"><table class="data"><thead><tr><th>每层击数</th><th>平均干密度（g/cm³）</th><th>压实度（干密度/最大干密度）</th><th>试件1 CBR</th><th>试件2 CBR</th><th>试件3 CBR</th><th>组代表CBR（%）</th></tr></thead><tbody>${r.points.map((p,j)=>`<tr><td>${p.blows}击</td><td><input type="number" min="0" step=".001" data-v2-candidate-cbr-density="${i}|${j}" value="${groups[j].dryDensity}"></td><td>${Number.isFinite(p.compaction)&&p.dryDensity>0?round(p.compaction,1)+"%":"—"}</td>${groups[j].values.map((v,k)=>`<td><input type="number" min="0" step=".1" data-v2-candidate-cbr-value="${i}|${j}|${k}" value="${v}"></td>`).join("")}<td>${p.stats.complete?`${round(p.cbr,1)}${p.stats.removed!==null?` <span class="bad" title="变异系数大于12%，已剔除偏离最大的试件">（剔除${p.stats.removed+1}号）</span>`:""}`:"—"}</td></tr>`).join("")}</tbody></table></div><div class="result-strip"><div><span>最大干密度</span><b>${r.mdd>0?r.mdd+"g/cm³":"待击实"}</b></div><div><span>最佳含水率</span><b>${r.omc>0?r.omc+"%":"待击实"}</b></div><div><span>施工要求压实度</span><b>${r.target}%</b></div><div><span>对应CBR</span><b>${Number.isFinite(r.targetCbr)?round(r.targetCbr,1)+"%":"待形成关系线"}</b></div></div><div class="mini-chart" id="candidateCbrCurve${i}"></div></div></div>`}
+function drawCandidateCbrCurveV2(id,c){
+ const el=$(id);if(!el)return;const r=candidateCbrResultV2(c);if(r.valid.length<2){el.innerHTML=`<div class="skip" style="margin:25px">录入30、50、98击各3个平行试件的CBR及各组平均干密度后绘制关系线。</div>`;return}const pts=r.valid,W=760,H=300,m={l:58,r:24,t:28,b:48},xmin=Math.max(0,Math.min(...pts.map(p=>p.cbr))*.9),xmax=Math.max(...pts.map(p=>p.cbr))*1.08||1,ymin=Math.min(r.target,...pts.map(p=>p.compaction))-1,ymax=Math.max(r.target,...pts.map(p=>p.compaction))+1,x=v=>m.l+(v-xmin)/(xmax-xmin||1)*(W-m.l-m.r),y=v=>H-m.b-(v-ymin)/(ymax-ymin||1)*(H-m.t-m.b);let grid="";for(let i=0;i<=5;i++){const xv=xmin+(xmax-xmin)*i/5,yv=ymin+(ymax-ymin)*i/5;grid+=`<line x1="${x(xv)}" y1="${m.t}" x2="${x(xv)}" y2="${H-m.b}" stroke="#edf1ef"/><text x="${x(xv)}" y="${H-m.b+17}" text-anchor="middle" font-size="10">${round(xv,1)}</text><line x1="${m.l}" y1="${y(yv)}" x2="${W-m.r}" y2="${y(yv)}" stroke="#edf1ef"/><text x="${m.l-7}" y="${y(yv)+4}" text-anchor="end" font-size="10">${round(yv,1)}</text>`}el.innerHTML=`<svg viewBox="0 0 ${W} ${H}"><text x="${W/2}" y="17" text-anchor="middle" font-size="13">压实度—CBR值关系图</text>${grid}<polyline points="${pts.map(p=>`${x(p.cbr)},${y(p.compaction)}`).join(" ")}" fill="none" stroke="#3977a8" stroke-width="3"/>${pts.map(p=>`<circle cx="${x(p.cbr)}" cy="${y(p.compaction)}" r="5" fill="#116b50"/><text x="${x(p.cbr)+6}" y="${y(p.compaction)-7}" font-size="10">${p.blows}击</text>`).join("")}<line x1="${m.l}" y1="${y(r.target)}" x2="${W-m.r}" y2="${y(r.target)}" stroke="#d39b3c" stroke-dasharray="6 4"/>${Number.isFinite(r.targetCbr)?`<line x1="${x(r.targetCbr)}" y1="${y(r.target)}" x2="${x(r.targetCbr)}" y2="${H-m.b}" stroke="#d39b3c" stroke-dasharray="6 4"/><circle cx="${x(r.targetCbr)}" cy="${y(r.target)}" r="6" fill="#d39b3c"/><text x="${x(r.targetCbr)+8}" y="${y(r.target)-8}" font-size="11">${r.target}%压实度对应CBR ${round(r.targetCbr,1)}%</text>`:""}<line x1="${m.l}" y1="${H-m.b}" x2="${W-m.r}" y2="${H-m.b}" stroke="#566"/><line x1="${m.l}" y1="${m.t}" x2="${m.l}" y2="${H-m.b}" stroke="#566"/><text x="${W/2}" y="${H-7}" text-anchor="middle" font-size="11">CBR值（%）</text><text x="15" y="${H/2}" transform="rotate(-90 15 ${H/2})" text-anchor="middle" font-size="11">压实度（%）</text></svg>`
+}
+function selectDensestV2(rerender=false){
+ if(!needsBlendV2())return;if(isGradedAggregateV2()){const results=state.candidates.map((c,i)=>({i,r:candidateCbrResultV2(c)})),allComplete=state.candidates.length===3&&results.every(x=>x.r.complete),ranked=results.filter(x=>x.r.complete).sort((a,b)=>b.r.targetCbr-a.r.targetCbr);state.selectedCandidate=allComplete&&ranked.length?ranked[0].i:null;const c=state.candidates[state.selectedCandidate],r=c?candidateCbrResultV2(c):null;$("densestNotice").className=`callout ${c?"":"warn"}`;$("densestNotice").innerHTML=c?`<b>目标级配曲线：</b>${c.id}号${c.name}在施工要求压实度${r.target}%时的关系线对应CBR为${round(r.targetCbr,1)}%，是3条曲线中的最高值；其最大干密度${c.mdd}g/cm³、最佳含水率${c.omc}%。`:`请先完成3条候选级配各自的击实试验，再录入每条曲线30、50、98击各3个平行试件的CBR及各组平均干密度；施工要求压实度必须落在3个实测压实度点的范围内。`;$("candidateConfirmArea").hidden=true}else{const rec=candidateDensityRecommendationV2();if(state.selectedCandidate!==null&&!state.candidates[state.selectedCandidate])state.selectedCandidate=null;state.recommendedCandidate=rec?.index??null;$("densestNotice").className=`callout ${rec?"info":"warn"}`;$("densestNotice").innerHTML=rec?`<b>密实度比较：</b>${rec.reason}`:`请用直接结果或具体试验数据完成4条候选级配击实；软件推荐不会自动替代用户最终确认。`;renderCandidateConfirmV2();renderCandidatesV2()}if(rerender)renderCandidateCompactionV2()
+}
+function rebuildDosesV2(){
+ const center=recommendedTotalV2(),step=Number($("doseStep")?.value||2),old=new Map((state.doses||[]).map(d=>[round(d.dose,3),d]));$("centerDose").value=`${round(center,2)}%`;
+ const vals=state.binders.length?[center-2*step,center-step,center,center+step,center+2*step].map(v=>round(Math.max(0,v),2)):[0];state.doses=[...new Set(vals)].sort((a,b)=>a-b).map(d=>old.get(round(d,3))||{dose:d,test:newTestV2(),omc:"",mdd:""});renderDoseTableV2();renderStrengthTableV2();refreshFinalV2()
+}
+function renderDoseTableV2(){
+ if(!state.doses.length){$("doseTable").innerHTML="";return}state.doses.forEach(d=>{d.test??=newTestV2();d.omc=d.test.omc||d.omc;d.mdd=d.test.mdd||d.mdd});
+ $("doseTable").innerHTML=state.doses.map((d,i)=>testCardHtmlV2(d,"dose",i,state.binders.length?`${d.dose}%总结合料（占被稳定材料干质量） · ${binderBreakdownV2(d.dose).map(b=>`${b.name}${round(b.value,2)}%`).join("，")}`:"无结合料材料",false)).join("");bindTestCardsV2($("doseTable"),"dose");state.doses.forEach((d,i)=>{d.omc=d.test.omc;d.mdd=d.test.mdd;if(d.test.mode==="detail")drawTestCurveV2(`doseCurve${i}`,d.test)});
+ const center=recommendedTotalV2(),step=Number($("doseStep").value||2);$("doseNotice").className=`callout ${state.doses.length===(state.binders.length?5:1)?"info":"warn"}`;$("doseNotice").innerHTML=state.binders.length?`<b>剂量序列：</b>${state.doses.map(d=>d.dose+"%").join("、")}。全部均以被稳定材料干质量为分母；以推荐${center}%为中心，相邻增量Δ=${step}个百分点，最外侧分别为推荐±${2*step}个百分点。`:`本类型无结合料，仅进行一组压实试验。`
+}
+function unboundValuesV2(kind){
+ const id=kind==="cbr"?"cbrSpecimenCount":"resilientSpecimenCount",n=clamp(Math.round(Number($(id)?.value||3)),1,12);state.unbound??={cbr:[],resilient:[]};state.unbound[kind]??=[];while(state.unbound[kind].length<n)state.unbound[kind].push("");state.unbound[kind]=state.unbound[kind].slice(0,n);return state.unbound[kind]
+}
+function unboundStatsV2(kind){
+ if(kind==="cbr"&&isGradedAggregateV2()){const c=state.candidates[state.selectedCandidate],r=c?candidateCbrResultV2(c):{targetCbr:NaN,complete:false},target=Number($("cbrDesign").value),arr=Number.isFinite(r.targetCbr)?[r.targetCbr]:[];return{vals:c?[r.targetCbr]:[],arr,avg:r.targetCbr,target,complete:r.complete,ok:r.complete&&r.targetCbr>=target}}
+ const vals=unboundValuesV2(kind),arr=vals.map(Number).filter((v,i)=>vals[i]!==""&&Number.isFinite(v)),avg=mean(arr),target=Number($(kind==="cbr"?"cbrDesign":"resilientDesign").value),complete=arr.length===vals.length&&arr.length>0,ok=complete&&avg>=target;return{vals,arr,avg,target,complete,ok}
+}
+function renderUnboundPerformanceV2(){
+ if(!isUnboundV2()||!$("cbrTestArea"))return;$("cbrCountField").hidden=isGradedAggregateV2();const configs=[["cbr","cbrTestArea","CBR","%"],["resilient","resilientTestArea","回弹模量","MPa"]];configs.forEach(([kind,id,label,unit])=>{const s=unboundStatsV2(kind),fromCandidate=kind==="cbr"&&isGradedAggregateV2();$(id).innerHTML=`<div class="result-strip"><div><span>设计值</span><b>${s.target}${unit}</b></div><div><span>${fromCandidate?"关系线换算":"已填试件"}</span><b>${fromCandidate?s.complete?"已完成":"待完成":`${s.arr.length}/${s.vals.length||3}`}</b></div><div><span>${fromCandidate?"施工压实度对应CBR":"平均实测值"}</span><b>${Number.isFinite(s.avg)?round(s.avg,1)+unit:"—"}</b></div><div><span>判定</span><b class="${s.ok?"good":"bad"}">${s.ok?"符合":"待验证"}</b></div></div>${fromCandidate?`<div class="callout info">CBR结果取自步骤3：比较3条候选级配在施工要求压实度处的关系线换算值，以其中最高者作为目标级配，无需在此重复录入。</div>`:`<div class="strength-inputs" style="margin-top:10px">${s.vals.map((v,i)=>`<input inputmode="decimal" data-v2-unbound="${kind}|${i}" value="${v}" placeholder="${label}${i+1}">`).join("")}</div>`}`});
+ const inputs=[...document.querySelectorAll("[data-v2-unbound]")];inputs.forEach((e,k)=>{e.oninput=()=>{const[kind,i]=e.dataset.v2Unbound.split("|");state.unbound[kind][+i]=e.value;if(/^\d{1,4}\.\d$/.test(e.value)&&inputs[k+1])inputs[k+1].focus()};e.onblur=()=>{const[kind,i]=e.dataset.v2Unbound.split("|"),v=Number(e.value);if(e.value!==""&&Number.isFinite(v))state.unbound[kind][+i]=v.toFixed(1);renderUnboundPerformanceV2();refreshFinalV2()}});
+ const c=unboundStatsV2("cbr"),r=unboundStatsV2("resilient");$("unboundDecision").className=`callout ${c.ok&&r.ok?"info":"warn"}`;$("unboundDecision").innerHTML=c.ok&&r.ok?`<b>性能验证合格：</b>${isGradedAggregateV2()?"目标级配在施工压实度处的CBR":"CBR平均值"}${round(c.avg,1)}% ≥ ${c.target}%；回弹模量平均值${round(r.avg,1)}MPa ≥ ${r.target}MPa。`:`<b>待完成：</b>CBR和回弹模量两项均达到各自设计值后，才形成无结合料粒料推荐配合比。`
+}
+function leanValuesV2(kind){const id=kind==="flexural"?"flexuralSpecimenCount":"elasticSpecimenCount",n=clamp(Math.round(Number($(id)?.value||3)),1,12);state.lean??={flexural:[],elastic:[]};state.lean[kind]??=[];while(state.lean[kind].length<n)state.lean[kind].push("");state.lean[kind]=state.lean[kind].slice(0,n);return state.lean[kind]}
+function leanStatsV2(kind){const vals=leanValuesV2(kind),arr=vals.map(Number).filter((v,i)=>vals[i]!==""&&Number.isFinite(v)),avg=mean(arr),target=Number($(kind==="flexural"?"flexuralDesign":"elasticDesign").value),complete=arr.length===vals.length&&arr.length>0,ok=complete&&avg>=target;return{vals,arr,avg,target,complete,ok}}
+function renderLeanPerformanceV2(){
+ if(!isLeanV2())return;[["flexural","flexuralTestArea","弯拉强度","MPa"],["elastic","elasticTestArea","弹性模量","MPa"]].forEach(([kind,id,label,unit])=>{const s=leanStatsV2(kind);$(id).innerHTML=`<div class="result-strip" style="margin-top:10px"><div><span>${label}设计值</span><b>${s.target}${unit}</b></div><div><span>已填试件</span><b>${s.arr.length}/${s.vals.length}</b></div><div><span>平均实测值</span><b>${Number.isFinite(s.avg)?round(s.avg,1)+unit:"—"}</b></div><div><span>判定</span><b class="${s.ok?"good":"bad"}">${s.ok?"符合":"待验证"}</b></div></div><div class="strength-inputs" style="margin-top:8px">${s.vals.map((v,i)=>`<input type="number" min="0" step="${kind==="flexural"?".1":"1"}" data-v2-lean="${kind}|${i}" value="${v}" placeholder="${label}${i+1}">`).join("")}</div>`});document.querySelectorAll("[data-v2-lean]").forEach(e=>e.onchange=()=>{const[kind,i]=e.dataset.v2Lean.split("|");state.lean[kind][+i]=e.value;renderLeanPerformanceV2();refreshFinalV2()});const f=leanStatsV2("flexural"),e=leanStatsV2("elastic");$("leanDecision").className=`callout ${f.ok&&e.ok?"info":"warn"}`;$("leanDecision").innerHTML=f.ok&&e.ok?`<b>贫混凝土附加性能合格：</b>平均弯拉强度${round(f.avg,1)}MPa，平均弹性模量${round(e.avg,1)}MPa。`:`无侧限抗压确定推荐剂量后，还需弯拉强度和弹性模量均达到设计值。`
+}
+function leanPerformanceOkV2(){return!isLeanV2()||(leanStatsV2("flexural").ok&&leanStatsV2("elastic").ok)}
+function strengthValuesV2(dose){
+ const n=clamp(Math.round(Number($("specimenCount")?.value||9)),1,20);state.strength[dose]??=[];while(state.strength[dose].length<n)state.strength[dose].push("");state.strength[dose]=state.strength[dose].slice(0,n);return state.strength[dose]
+}
+function strengthStatsV2(dose){
+ const vals=strengthValuesV2(dose),arr=vals.map(Number).filter((v,i)=>vals[i]!==""&&Number.isFinite(v)),avg=mean(arr),sd=sampleSd(arr),cv=arr.length>1&&avg?sd/avg:0,rep=arr.length?avg*(1-currentZaV2()*cv):NaN,D=Number($("nominalMax").value),minN=D>26.5?(cv>.15?13:9):(cv>.15?13:cv>.1?9:6),target=Number($("designStrength").value),doseObj=state.doses.find(d=>String(d.dose)===String(dose)),complete=arr.length===vals.length&&arr.length>=minN&&Number(doseObj?.mdd)>0&&Number(doseObj?.omc)>0,ok=complete&&Number.isFinite(rep)&&rep>=target;return{vals,arr,avg,sd,cv,rep,minN,complete,ok}
+}
+function renderStrengthTableV2(){
+ if(isUnboundV2()){renderUnboundPerformanceV2();return}if(!$("strengthTable")||!state.doses?.length)return;const n=clamp(Math.round(Number($("specimenCount")?.value||9)),1,20);$("specimenCount").value=n;
+ const rows=state.doses.map((d,i)=>{const s=strengthStatsV2(d.dose);return`<tr><td>${state.binders.length?d.dose+"%":"无结合料"}</td><td>${d.mdd||"—"} / ${d.omc||"—"}</td><td><div class="strength-inputs">${s.vals.map((v,j)=>`<input inputmode="decimal" data-v2-strength="${i}|${j}" value="${v}" placeholder="${j+1}">`).join("")}</div></td><td>${s.arr.length}/${s.minN}</td><td>${Number.isFinite(s.avg)?round(s.avg,1):"—"}</td><td>${s.arr.length>1?round(s.cv*100,1):"—"}</td><td>${Number.isFinite(s.rep)?round(s.rep,1):"—"}</td><td class="${s.ok?"good":"bad"}">${s.ok?"符合":"待验证"}</td></tr>`}).join("");
+ $("strengthTable").innerHTML=`<thead><tr><th>总剂量</th><th>最大干密度/最佳含水率</th><th>${n}个无侧限抗压强度（MPa）</th><th>已填/规范最少</th><th>平均值</th><th>CV（%）</th><th>代表值Rᵈ₀</th><th>判定</th></tr></thead><tbody>${rows}</tbody>`;
+ const inputs=[...document.querySelectorAll("[data-v2-strength]")];inputs.forEach((e,k)=>{e.oninput=()=>{const[i,j]=e.dataset.v2Strength.split("|").map(Number);state.strength[state.doses[i].dose][j]=e.value;if(/^\d{1,2}\.\d$/.test(e.value)&&inputs[k+1])inputs[k+1].focus()};e.onblur=()=>{const[i,j]=e.dataset.v2Strength.split("|").map(Number),v=Number(e.value);if(e.value!==""&&Number.isFinite(v)){state.strength[state.doses[i].dose][j]=v.toFixed(1);e.value=v.toFixed(1)}renderStrengthTableV2();renderDoseDecisionV2();refreshFinalV2()}})
+ const hintMin=Number($("nominalMax").value)>26.5?9:6;$("specimenHint").textContent=`当前粒料规范基础最少${hintMin}个；变异系数增大时自动提高到9或13个。`;$("strengthNotice").innerHTML=`<b>强度代表值：</b>Rᵈ₀=R̄×(1-ZaCv)，当前保证率${$("reliabilityRate").value}%、Za=${round(currentZaV2(),3)}，设计值${$("designStrength").value}MPa。`;renderDoseDecisionV2();if(isLeanV2())renderLeanPerformanceV2()
+}
+function doseDecisionDataV2(){
+ if(isUnboundV2()){const c=unboundStatsV2("cbr"),r=unboundStatsV2("resilient"),source=isGradedAggregateV2()?state.candidates[state.selectedCandidate]:state.doses[0],chosen=c.ok&&r.ok&&Number(source?.mdd||source?.test?.mdd)>0&&Number(source?.omc||source?.test?.omc)>0?{...source,dose:0,mdd:source.mdd||source.test.mdd,omc:source.omc||source.test.omc}:null;return{qualified:chosen?[chosen]:[],drawing:chosen,chosen,min:chosen}}
+ const qualified=state.doses.filter(d=>strengthStatsV2(d.dose).ok).sort((a,b)=>a.dose-b.dose),center=recommendedTotalV2(),drawing=qualified.find(d=>Math.abs(d.dose-center)<.01),chosen=drawing||qualified[0]||null;return{qualified,drawing,chosen,min:qualified[0]||null}
+}
+function renderDoseDecisionV2(){
+ if(isUnboundV2()){renderUnboundPerformanceV2();return}
+ const d=doseDecisionDataV2();$("doseDecision").className=`callout ${d.chosen?"":"warn"}`;$("doseDecision").innerHTML=d.chosen?`<b>剂量判定：</b>最低合格剂量${d.min.dose}%；${d.drawing?`图纸推荐${recommendedTotalV2()}%符合要求，最佳剂量采用图纸推荐值。`:`图纸推荐剂量未验证合格，暂采用最低合格室内剂量${d.chosen.dose}%，需复核。`}`:`<b>剂量判定：</b>尚无同时完成击实和满足强度代表值的剂量。`
+}
+function finalDataV2(){
+ const decision=doseDecisionDataV2(),dose=decision.chosen,doseValue=Number(dose?.dose||0),breakdown=binderBreakdownV2(doseValue),candidate=needsBlendV2()?(state.candidates[state.selectedCandidate]||null):null,ratios=candidate?.ratios||[1],parts=needsBlendV2()?state.stocks.map((s,i)=>({name:stockInfoV2(i).eng,value:Number(ratios[i]||0)*100})):[{name:"被稳定材料",value:100}];
+ return{decision,dose,doseValue,breakdown,candidate,ratios,parts}
+}
+function completionV2(){
+ const performanceDesign=isUnboundV2()?Number($("cbrDesign").value)>0&&Number($("resilientDesign").value)>0:Number($("designStrength").value)>0&&(!isLeanV2()||(Number($("flexuralDesign").value)>0&&Number($("elasticDesign").value)>0)),design=!!$("mixName").value.trim()&&Number($("compaction").value)>0&&Number($("reliabilityRate").value)>50&&performanceDesign;
+ const requiredCandidates=isGradedAggregateV2()?3:4,gradation=!needsBlendV2()||(state.candidates.length>=requiredCandidates&&state.candidates.every(c=>c.ok&&c.ratios.every(r=>Number.isInteger(round(r*100,6)))));
+ const candidate=!needsBlendV2()||(state.selectedCandidate!==null&&Number(state.candidates[state.selectedCandidate]?.mdd)>0);
+ const compaction=isGradedAggregateV2()?candidate:state.doses.length===(state.binders.length?5:1)&&state.doses.every(d=>Number(d.mdd)>0&&Number(d.omc)>0);
+ const strength=!!doseDecisionDataV2().chosen&&leanPerformanceOkV2();
+ const recommendation=design&&gradation&&candidate&&compaction&&strength;
+ const standard=!state.binders.length||!!standardRegressionV2()?.valid;
+ const delay=!state.binders.length||!!delayResultV2().valid;
+ return{design,gradation,candidate,compaction,strength,recommendation,standard,delay}
+}
+function refreshFinalV2(){
+ if(!$("finalSummary"))return;const f=finalDataV2(),c=completionV2(),chosen=f.dose,ok=c.recommendation;
+ $("finalBadge").textContent=ok?"设计完成":"待完成";$("finalBadge").className=`badge ${ok?"":"gold"}`;
+ $("finalSummary").innerHTML=`<div><span>配比名称</span><b>${$("mixName").value.trim()||"—"}</b></div><div><span>材料类型</span><b>${type().label}</b></div><div><span>设计压实度</span><b>${$("compaction").value}%</b></div>${isUnboundV2()?`<div><span>性能设计值</span><b>CBR ${$("cbrDesign").value}% / Eᵣ ${$("resilientDesign").value}MPa</b></div>`:isLeanV2()?`<div><span>性能设计值</span><b>抗压${$("designStrength").value} / 弯拉${$("flexuralDesign").value} / E ${$("elasticDesign").value}MPa</b></div>`:`<div><span>强度设计值</span><b>${$("designStrength").value}MPa</b></div>`}`;
+ if(ok){
+  const binderText=f.breakdown.length?f.breakdown.map(b=>`${b.name}${round(b.value,2)}%`).join("，"):"无结合料",aggregateText=needsBlendV2()?state.stocks.map((s,i)=>`${stockInfoV2(i).eng}（${Math.round(f.ratios[i]*100)}%）`).join(" ： "):"单一被稳定材料（无掺配比例）";
+  $("finalRatio").innerHTML=`最大干密度 ${Number(chosen.mdd).toFixed(3)}g/cm³；最佳含水率 ${Number(chosen.omc).toFixed(1)}%；结合料剂量：${binderText}；集料掺配比例：${aggregateText}`;
+ $("finalDetails").innerHTML=`<div class="callout"><b>剂量基准：</b>上述每种结合料剂量均为“结合料质量÷被稳定材料干质量×100%”，不按全部干混合料质量计算。${f.breakdown.length>1?`多结合料按已确定的相互比例同步调整。`:""}</div><div class="callout info"><b>压实控制：</b>按${$("compaction").value}%压实度的成型干密度为${round(Number(chosen.mdd)*Number($("compaction").value)/100,3)}g/cm³。${isGradedAggregateV2()?"目标级配按3条候选曲线在施工要求压实度处的CBR换算值中最高者确定。":f.decision.drawing?"图纸推荐剂量经验证符合，按推荐值采用。":"采用已验证的最低合格室内剂量，工程应用前应复核。"}</div>`
+ }else{$("finalRatio").textContent="待完成前述试验";$("finalDetails").innerHTML=""}
+ const labels=[["design","设计信息与规范联动"],["gradation",needsBlendV2()?`${isGradedAggregateV2()?3:4}条整数候选级配`:"无需分档，已自动跳过"],["candidate",isGradedAggregateV2()?"按CBR最高值确定目标级配":needsBlendV2()?"最密实级配判定":"无需候选级配击实"],["compaction",isGradedAggregateV2()?"压实结果取自目标级配":state.binders.length?"5个剂量击实":"无结合料压实"],["strength",isUnboundV2()?"CBR与回弹模量":isLeanV2()?"抗压、弯拉与模量":"无侧限强度与剂量"],["recommendation","推荐配合比"],["standard",state.binders.length?"EDTA标准曲线":"EDTA不适用"],["delay",state.binders.length?"延迟时间试验":"延迟时间不适用"]];
+ $("finalChecklist").innerHTML=labels.map(([k,l])=>`<div class="${c[k]?"done":""}"><span>${c[k]?"✓":"○"}</span>${l}</div>`).join("");
+ $("finalNotice").className=`callout ${ok?"":"warn"}`;$("finalNotice").innerHTML=ok?`<b>推荐配合比已形成。</b>EDTA标准曲线和延迟时间为后续施工控制项目，可继续单独完成并保存。`:`<b>尚未形成推荐配合比。</b>请完成清单中推荐配合比之前的未完成项目。`;
+ document.querySelectorAll(".step-link").forEach(a=>{const map={1:c.design,2:c.gradation,3:c.candidate,4:c.compaction,5:c.strength,6:c.recommendation,7:c.standard,8:c.delay};a.classList.toggle("done",!!map[a.dataset.step]);const dot=a.querySelector(".ok");if(dot)dot.textContent=map[a.dataset.step]?"✓":""})
+}
+function standardPointV2(s){const vals=s.runs.map(r=>Number(r.v2)-Number(r.v1)).filter((v,i)=>s.runs[i].v1!==""&&s.runs[i].v2!==""&&Number.isFinite(v));return{vals,avg:mean(vals)}}
+function linearRegressionV2(points){
+ if(points.length<3)return null;const mx=mean(points.map(p=>p.x)),my=mean(points.map(p=>p.y)),den=points.reduce((s,p)=>s+(p.x-mx)**2,0);if(!den)return null;const slope=points.reduce((s,p)=>s+(p.x-mx)*(p.y-my),0)/den,intercept=my-slope*mx,ssTot=points.reduce((s,p)=>s+(p.y-my)**2,0),ssRes=points.reduce((s,p)=>s+(p.y-(slope*p.x+intercept))**2,0),r2=ssTot?1-ssRes/ssTot:1;return{slope,intercept,r2,valid:slope>0&&points.length>=3,points}
+}
+function standardRegressionV2(){
+ const points=state.standards.map(s=>({x:Number(s.dose),y:standardPointV2(s).avg})).filter(p=>Number.isFinite(p.x)&&Number.isFinite(p.y));return linearRegressionV2(points)
+}
+function renderStandardTableV2(){
+ const binder=state.binders[Number(state.edtaBinder||0)]?.name||"结合料";$("standardTable").innerHTML=`<thead><tr><th>${binder}剂量（%）</th><th>初读数1</th><th>终读数1</th><th>消耗量1</th><th>初读数2</th><th>终读数2</th><th>消耗量2</th><th>平均消耗量（mL）</th><th>操作</th></tr></thead><tbody>${state.standards.map((s,i)=>{const p=standardPointV2(s);return`<tr><td><input data-v2-standard="${i}|dose" value="${s.dose}"></td>${s.runs.map((r,j)=>`<td><input data-v2-standard="${i}|${j}|v1" value="${r.v1}"></td><td><input data-v2-standard="${i}|${j}|v2" value="${r.v2}"></td><td>${p.vals[j]!==undefined?round(p.vals[j],2):"—"}</td>`).join("")}<td>${Number.isFinite(p.avg)?round(p.avg,2):"—"}</td><td><button class="btn red sm" data-v2-standard-del="${i}" ${state.standards.length<=3?"disabled":""}>删除</button></td></tr>`}).join("")}</tbody>`;
+ document.querySelectorAll("[data-v2-standard]").forEach(e=>e.onchange=()=>{const a=e.dataset.v2Standard.split("|"),s=state.standards[+a[0]];if(a[1]==="dose")s.dose=e.value;else s.runs[+a[1]][a[2]]=e.value;renderStandardTableV2();renderMeasureTableV2();refreshFinalV2()});
+ document.querySelectorAll("[data-v2-standard-del]").forEach(e=>e.onclick=()=>{state.standards.splice(+e.dataset.v2StandardDel,1);renderStandardTableV2();renderMeasureTableV2();refreshFinalV2()});drawStandardChartV2()
+}
+function renderMeasureTableV2(){
+ const reg=standardRegressionV2();$("measureTable").innerHTML=`<thead><tr><th>样品</th><th>V₁（mL）</th><th>V₂（mL）</th><th>EDTA消耗量（mL）</th><th>结合料剂量（%）</th><th>操作</th></tr></thead><tbody>${state.measures.map((r,i)=>{const use=r.v1!==""&&r.v2!==""?Number(r.v2)-Number(r.v1):NaN,dose=reg?.valid?(use-reg.intercept)/reg.slope:NaN;return`<tr><td>${i+1}</td><td><input data-v2-measure="${i}|v1" value="${r.v1}"></td><td><input data-v2-measure="${i}|v2" value="${r.v2}"></td><td>${Number.isFinite(use)?round(use,2):"—"}</td><td>${Number.isFinite(dose)?round(dose,2):"—"}</td><td><button class="btn red sm" data-v2-measure-del="${i}" ${state.measures.length<=1?"disabled":""}>删除</button></td></tr>`}).join("")}</tbody>`;
+ document.querySelectorAll("[data-v2-measure]").forEach(e=>e.onchange=()=>{const[i,f]=e.dataset.v2Measure.split("|");state.measures[+i][f]=e.value;renderMeasureTableV2()});document.querySelectorAll("[data-v2-measure-del]").forEach(e=>e.onclick=()=>{state.measures.splice(+e.dataset.v2MeasureDel,1);renderMeasureTableV2()});
+ const binder=state.binders[Number(state.edtaBinder||0)]?.name||"结合料";$("standardNotice").className=`callout ${reg?.valid?"info":"warn"}`;$("standardNotice").innerHTML=reg?.valid?`<b>${binder}标准方程：</b>EDTA消耗量 = ${round(reg.slope,4)} × ${binder}剂量 + ${round(reg.intercept,4)}，R²=${round(reg.r2,4)}。现场剂量按该方程反算。`:`至少填写3个不同${binder}标准剂量的有效平均消耗量，且消耗量应随剂量增加。`
+}
+function drawStandardChartV2(){
+ const el=$("standardChart"),reg=standardRegressionV2();if(!reg?.valid){el.innerHTML=`<div class="skip" style="margin:30px">填写不少于3个有效标准点后绘制。</div>`;return}const pts=reg.points,W=760,H=300,m={l:58,r:22,t:22,b:48},xmin=Math.min(0,...pts.map(p=>p.x)),xmax=Math.max(...pts.map(p=>p.x))*1.08||1,ymin=Math.min(0,...pts.map(p=>p.y)),ymax=Math.max(...pts.map(p=>p.y))*1.08||1,x=v=>m.l+(v-xmin)/(xmax-xmin)*(W-m.l-m.r),y=v=>H-m.b-(v-ymin)/(ymax-ymin)*(H-m.t-m.b);let grid="";for(let i=0;i<=5;i++){const xv=xmin+(xmax-xmin)*i/5,yv=ymin+(ymax-ymin)*i/5;grid+=`<line x1="${x(xv)}" y1="${m.t}" x2="${x(xv)}" y2="${H-m.b}" stroke="#e8eeeb"/><text x="${x(xv)}" y="${H-m.b+18}" text-anchor="middle" font-size="10">${round(xv,1)}</text><line x1="${m.l}" y1="${y(yv)}" x2="${W-m.r}" y2="${y(yv)}" stroke="#e8eeeb"/><text x="${m.l-7}" y="${y(yv)+4}" text-anchor="end" font-size="10">${round(yv,1)}</text>`}const y1=reg.slope*xmin+reg.intercept,y2=reg.slope*xmax+reg.intercept;el.innerHTML=`<svg viewBox="0 0 ${W} ${H}">${grid}<line x1="${x(xmin)}" y1="${y(y1)}" x2="${x(xmax)}" y2="${y(y2)}" stroke="#3977a8" stroke-width="3"/>${pts.map(p=>`<circle cx="${x(p.x)}" cy="${y(p.y)}" r="6" fill="#d39b3c"/>`).join("")}<line x1="${m.l}" y1="${H-m.b}" x2="${W-m.r}" y2="${H-m.b}" stroke="#566"/><line x1="${m.l}" y1="${m.t}" x2="${m.l}" y2="${H-m.b}" stroke="#566"/><text x="${W/2}" y="${H-7}" text-anchor="middle" font-size="11">结合料剂量（%）</text><text x="15" y="${H/2}" transform="rotate(-90 15 ${H/2})" text-anchor="middle" font-size="11">平均EDTA消耗量（mL）</text></svg>`
+}
+function delayResultV2(){
+ const points=state.delays.map(d=>({x:Number(d.time),y:Number(d.strength),raw:d})).filter(p=>dValidV2(p.raw)).sort((a,b)=>a.x-b.x),target=Number($("designStrength").value);if(points.length<3||!(target>0))return{valid:false,points,target,max:null,label:"—"};let max=null,label="—";if(points[0].y<target)label="0（首点已不满足）";else{let last=points[0];for(let i=1;i<points.length;i++){const p=points[i];if(p.y<target){max=last.x+(target-last.y)*(p.x-last.x)/(p.y-last.y);label=round(max,2)+"h";break}last=p}if(max===null)label=`≥${points[points.length-1].x}h`}return{valid:true,points,target,max,label}
+}
+function dValidV2(d){return d.time!==""&&d.strength!==""&&Number.isFinite(Number(d.time))&&Number.isFinite(Number(d.strength))}
+function renderDelayTableV2(){
+ $("delayTable").innerHTML=`<thead><tr><th>序号</th><th>延迟时间（h）</th><th>强度代表值（MPa）</th><th>与设计值比较</th><th>操作</th></tr></thead><tbody>${state.delays.map((d,i)=>{const ok=dValidV2(d)&&Number(d.strength)>=Number($("designStrength").value);return`<tr><td>${i+1}</td><td><input data-v2-delay="${i}|time" value="${d.time}"></td><td><input data-v2-delay="${i}|strength" value="${d.strength}"></td><td class="${dValidV2(d)?ok?"good":"bad":""}">${dValidV2(d)?ok?"符合":"低于设计值":"—"}</td><td><button class="btn red sm" data-v2-delay-del="${i}" ${state.delays.length<=3?"disabled":""}>删除</button></td></tr>`}).join("")}</tbody>`;
+ document.querySelectorAll("[data-v2-delay]").forEach(e=>e.onchange=()=>{const[i,f]=e.dataset.v2Delay.split("|");state.delays[+i][f]=e.value;renderDelayTableV2();refreshFinalV2()});document.querySelectorAll("[data-v2-delay-del]").forEach(e=>e.onclick=()=>{state.delays.splice(+e.dataset.v2DelayDel,1);renderDelayTableV2();refreshFinalV2()});drawDelayChartV2();const r=delayResultV2();$("delayNotice").className=`callout ${r.valid?"info":"warn"}`;$("delayNotice").innerHTML=r.valid?`<b>最大允许延迟时间：</b>${r.label}。以强度设计值${r.target}MPa为判定线；跨越点按相邻试验点插值，实际施工控制宜取不大于该值的保守时限。`:`至少填写3个有效时间—强度点后判定。`
+}
+function smoothPathV2(points,x,y){
+ if(points.length<2)return"";let d=`M${x(points[0].x)},${y(points[0].y)}`;for(let i=0;i<points.length-1;i++){const p0=points[Math.max(0,i-1)],p1=points[i],p2=points[i+1],p3=points[Math.min(points.length-1,i+2)],c1x=p1.x+(p2.x-p0.x)/6,c1y=p1.y+(p2.y-p0.y)/6,c2x=p2.x-(p3.x-p1.x)/6,c2y=p2.y-(p3.y-p1.y)/6;d+=` C${x(c1x)},${y(c1y)} ${x(c2x)},${y(c2y)} ${x(p2.x)},${y(p2.y)}`}return d
+}
+function drawDelayChartV2(){
+ const el=$("delayChart"),r=delayResultV2();if(!r.valid){el.innerHTML=`<div class="skip" style="margin:30px">填写不少于3个有效点后绘制平滑曲线。</div>`;return}const pts=r.points,W=760,H=300,m={l:58,r:22,t:22,b:48},xmin=Math.min(...pts.map(p=>p.x)),xmax=Math.max(...pts.map(p=>p.x))||1,ymin=Math.min(r.target,...pts.map(p=>p.y))*.92,ymax=Math.max(r.target,...pts.map(p=>p.y))*1.06,x=v=>m.l+(v-xmin)/(xmax-xmin||1)*(W-m.l-m.r),y=v=>H-m.b-(v-ymin)/(ymax-ymin||1)*(H-m.t-m.b);let grid="";for(let i=0;i<=5;i++){const xv=xmin+(xmax-xmin)*i/5,yv=ymin+(ymax-ymin)*i/5;grid+=`<line x1="${x(xv)}" y1="${m.t}" x2="${x(xv)}" y2="${H-m.b}" stroke="#e8eeeb"/><text x="${x(xv)}" y="${H-m.b+18}" text-anchor="middle" font-size="10">${round(xv,1)}</text><line x1="${m.l}" y1="${y(yv)}" x2="${W-m.r}" y2="${y(yv)}" stroke="#e8eeeb"/><text x="${m.l-7}" y="${y(yv)+4}" text-anchor="end" font-size="10">${round(yv,1)}</text>`}el.innerHTML=`<svg viewBox="0 0 ${W} ${H}">${grid}<line x1="${m.l}" y1="${y(r.target)}" x2="${W-m.r}" y2="${y(r.target)}" stroke="#c44" stroke-width="2" stroke-dasharray="7 5"/><text x="${W-m.r-3}" y="${y(r.target)-6}" text-anchor="end" font-size="11" fill="#c44">设计值 ${r.target}</text><path d="${smoothPathV2(pts,x,y)}" fill="none" stroke="#3977a8" stroke-width="3"/>${pts.map(p=>`<circle cx="${x(p.x)}" cy="${y(p.y)}" r="5" fill="#116b50"/>`).join("")}${r.max!==null?`<line x1="${x(r.max)}" y1="${H-m.b}" x2="${x(r.max)}" y2="${y(r.target)}" stroke="#d39b3c" stroke-dasharray="5 4"/><circle cx="${x(r.max)}" cy="${y(r.target)}" r="6" fill="#d39b3c"/>`:""}<line x1="${m.l}" y1="${H-m.b}" x2="${W-m.r}" y2="${H-m.b}" stroke="#566"/><line x1="${m.l}" y1="${m.t}" x2="${m.l}" y2="${H-m.b}" stroke="#566"/><text x="${W/2}" y="${H-7}" text-anchor="middle" font-size="11">延迟时间（h）</text><text x="15" y="${H/2}" transform="rotate(-90 15 ${H/2})" text-anchor="middle" font-size="11">强度代表值（MPa）</text></svg>`
+}
+const DESIGN_IDS_V2=["mixName","roadClass","traffic","layer","materialType","compactionMethod","nominalMax","compactionMode","compaction","reliabilityMode","reliabilityRate","designStrength","cbrDesignMode","cbrDesign","resilientDesignMode","resilientDesign","flexuralDesign","elasticDesign","gradeCount","scheme","profile","sieveEntryMode","doseStep","specimenCount","cbrSpecimenCount","resilientSpecimenCount","flexuralSpecimenCount","elasticSpecimenCount"];
+function snapshotV2(){const design={};DESIGN_IDS_V2.forEach(id=>{if($(id))design[id]=$(id).value});return{version:2,savedAt:new Date().toISOString(),design,state:JSON.parse(JSON.stringify(state))}}
+function restoreV2(data){
+ if(!data?.state)return false;state=JSON.parse(JSON.stringify(data.state));state.unbound??={cbr:[],resilient:[]};state.lean??={flexural:[],elastic:[]};state.edtaBinder??=0;state.recommendedCandidate??=null;state.passingCandidate??=0;(state.candidates||[]).forEach(c=>c.hidden??=false);const blendCache={stocks:state.stocks,passes:state.passes,candidates:state.candidates,selectedCandidate:state.selectedCandidate,recommendedCandidate:state.recommendedCandidate,passingCandidate:state.passingCandidate,custom:state.custom};materialOptionsV2();["mixName","roadClass","traffic","layer","materialType","compactionMethod","nominalMax","compactionMode","compaction","reliabilityMode","reliabilityRate","designStrength","cbrDesignMode","cbrDesign","resilientDesignMode","resilientDesign","flexuralDesign","elasticDesign","cbrSpecimenCount","resilientSpecimenCount","flexuralSpecimenCount","elasticSpecimenCount","sieveEntryMode"].forEach(id=>{if(data.design?.[id]!==undefined&&$(id))$(id).value=data.design[id]});
+ updateStepVisibilityV2();renderBindersV2();renderMaterialPerformanceV2();renderWorkflowLabelsV2();updateEdtaBinderV2();updateNormLinkageV2();if(needsBlendV2()){updateGradeOptionsV2(true);if(data.design?.gradeCount&&[...$("gradeCount").options].some(o=>o.value==data.design.gradeCount))$("gradeCount").value=data.design.gradeCount;updateSchemesV2(false);if(data.design?.scheme!==undefined&&[...$("scheme").options].some(o=>o.value==data.design.scheme))$("scheme").value=data.design.scheme;updateProfilesV2();if(data.design?.profile&&[...$("profile").options].some(o=>o.value==data.design.profile))$("profile").value=data.design.profile;Object.assign(state,blendCache);profileChangedV2(false);renderMassTableV2();renderScreeningModeV2();renderCandidatesV2();renderCandidateCompactionV2()}
+ if(data.design?.doseStep)$("doseStep").value=data.design.doseStep;if(data.design?.specimenCount)$("specimenCount").value=data.design.specimenCount;renderDoseTableV2();renderStrengthTableV2();renderStandardTableV2();renderMeasureTableV2();renderDelayTableV2();renderDesignRuleV2();refreshFinalV2();return true
+}
+function saveV2(){
+ const data=snapshotV2();localStorage.setItem(STORAGE_KEY_V2,JSON.stringify(data));const list=JSON.parse(localStorage.getItem(HISTORY_KEY_V2)||"[]");list.unshift(data);localStorage.setItem(HISTORY_KEY_V2,JSON.stringify(list.slice(0,20)));$("saveBtn").textContent="已保存";setTimeout(()=>$("saveBtn").textContent="保存",1200)
+}
+function loadSavedV2(){try{return restoreV2(JSON.parse(localStorage.getItem(STORAGE_KEY_V2)||"null"))}catch(e){return false}}
+function renderHistoryV2(){
+ let list=[];try{list=JSON.parse(localStorage.getItem(HISTORY_KEY_V2)||"[]")}catch(e){}$("historyList").innerHTML=list.length?list.map((x,i)=>`<div class="history-item"><div><b>${x.design?.mixName||"未命名配比"}</b><small>${new Date(x.savedAt).toLocaleString()} · ${MATERIALS[x.design?.materialType]?.label||""}</small></div><div><button class="btn soft sm" data-v2-history-load="${i}">载入</button><button class="btn red sm" data-v2-history-del="${i}">删除</button></div></div>`).join(""):`<div class="skip">暂无历史设计。</div>`;document.querySelectorAll("[data-v2-history-load]").forEach(e=>e.onclick=()=>{restoreV2(list[+e.dataset.v2HistoryLoad]);$("historyModal").classList.remove("show")});document.querySelectorAll("[data-v2-history-del]").forEach(e=>e.onclick=()=>{list.splice(+e.dataset.v2HistoryDel,1);localStorage.setItem(HISTORY_KEY_V2,JSON.stringify(list));renderHistoryV2()});$("historyModal").classList.add("show")
+}
+function resetV2(confirmFirst=true){
+ if(confirmFirst&&!confirm("确定清空当前设计吗？已保存的历史记录不会删除。"))return;state=defaultStateV2();materialOptionsV2();$("mixName").value="";$("roadClass").value="一级公路";$("traffic").value="重";$("layer").value="基层";$("nominalMax").value="26.5";$("compactionMethod").value="重型击实法";$("compactionMode").value="auto";$("reliabilityMode").value="auto";$("designStrength").value="5";$("cbrDesignMode").value="auto";$("cbrDesign").value="180";$("resilientDesignMode").value="auto";$("resilientDesign").value="200";$("flexuralDesign").value="4.5";$("elasticDesign").value="28000";$("sieveEntryMode").value="mass";$("doseStep").value="2";$("specimenCount").value="9";$("cbrSpecimenCount").value="3";$("resilientSpecimenCount").value="3";$("flexuralSpecimenCount").value="3";$("elasticSpecimenCount").value="3";applyMaterialV2(true);renderScreeningModeV2();renderStandardTableV2();renderMeasureTableV2();renderDelayTableV2();renderDesignRuleV2();refreshFinalV2()
+}
+function fillParabolaTestV2(test,opt,mdd){
+ test.mode="detail";test.method=$("compactionMethod").value==="振动压实法"?"振动":Number($("nominalMax").value)>19?"丙":"甲";test.volume=TEST_METHODS_V2[test.method].volume;test.moldMass=test.method==="甲"?3000:5000;const offsets=[-2,-1,0,1,2];test.points=offsets.map(z=>{const w=opt+z,dry=mdd-.007*z*z,wet=dry*(1+w/100),gross=Number(test.moldMass)+wet*Number(test.volume);return{w:round(w,1),gross:round(gross,1),b1tare:"",b1wet:"",b1dry:"",b2tare:"",b2wet:"",b2dry:""}});calculateTestV2(test)
+}
+function demoV2(){
+ resetV2(false);$("mixName").value="示例：一级公路水泥稳定碎石基层目标配合比";$("designStrength").value="5";$("doseStep").value="2";fillTypicalV2();buildCandidatesV2();const cOpt=[5.2,5.3,5.4,5.5],cMdd=[2.334,2.349,2.341,2.336];state.candidates.forEach((c,i)=>{fillParabolaTestV2(c.test,cOpt[i],cMdd[i]);c.omc=c.test.omc;c.mdd=c.test.mdd});selectDensestV2(false);renderCandidateCompactionV2();
+ rebuildDosesV2();const dOpt=[4.9,5.1,5.3,5.6,5.9],dMdd=[2.326,2.343,2.352,2.346,2.337];state.doses.forEach((d,i)=>{fillParabolaTestV2(d.test,dOpt[i],dMdd[i]);d.omc=d.test.omc;d.mdd=d.test.mdd});
+ const values=[[3.6,3.8,3.7,3.9,3.8,3.7,3.6,3.9,3.8],[4.6,4.8,4.7,4.9,4.8,4.7,4.6,4.9,4.8],[5.5,5.7,5.6,5.8,5.7,5.6,5.5,5.8,5.7],[6.3,6.5,6.4,6.6,6.5,6.4,6.3,6.6,6.5],[6.8,7,6.9,7.1,7,6.9,6.8,7.1,7]];state.strength={};state.doses.forEach((d,i)=>state.strength[d.dose]=values[i].map(v=>v.toFixed(1)));
+ state.standards=[0,2,4,6,8].map(dose=>({dose,runs:[{v1:1,v2:round(3+2.2*dose,1)},{v1:.5,v2:round(2.5+2.2*dose,1)}]}));state.measures=[{v1:1,v2:15.2},{v1:.6,v2:11.6}];state.delays=[0,1,2,3,4,5,6,7].map((time,i)=>({time,strength:[6.2,6,5.8,5.5,5.2,4.9,4.5,4.2][i]}));
+ renderDoseTableV2();renderStrengthTableV2();renderStandardTableV2();renderMeasureTableV2();renderDelayTableV2();refreshFinalV2();window.scrollTo({top:0,behavior:"smooth"})
+}
+function bindV2(){
+ $("materialType").onchange=()=>applyMaterialV2(true);["roadClass","traffic","layer"].forEach(id=>$(id).onchange=()=>{updateNormLinkageV2();if(needsBlendV2())updateGradeOptionsV2(false);renderDesignRuleV2();refreshFinalV2()});
+ $("nominalMax").onchange=()=>{if(needsBlendV2()){updateGradeOptionsV2(true);renderScreeningModeV2()}renderStrengthTableV2();renderDesignRuleV2();refreshFinalV2()};$("compactionMethod").onchange=()=>{renderDesignRuleV2();refreshFinalV2()};$("compactionMode").onchange=updateNormLinkageV2;$("reliabilityMode").onchange=updateNormLinkageV2;$("cbrDesignMode").onchange=updateNormLinkageV2;$("resilientDesignMode").onchange=updateNormLinkageV2;["compaction","reliabilityRate"].forEach(id=>$(id).onchange=()=>{updateNormLinkageV2();renderDesignRuleV2()});$("designStrength").onchange=()=>{renderStrengthTableV2();renderDelayTableV2();refreshFinalV2()};["cbrDesign","resilientDesign"].forEach(id=>$(id).oninput=()=>{renderUnboundPerformanceV2();refreshFinalV2()});["flexuralDesign","elasticDesign"].forEach(id=>$(id).onchange=()=>{renderLeanPerformanceV2();refreshFinalV2()});$("mixName").oninput=refreshFinalV2;
+ $("addBinderBtn").onclick=()=>{state.binders.push({name:"新增结合料",dose:0});updateStepVisibilityV2();updateEdtaBinderV2();renderBindersV2();rebuildDosesV2()};$("gradeCount").onchange=()=>{updateSchemesV2(true);renderScreeningModeV2()};$("scheme").onchange=()=>{applySchemeV2();renderScreeningModeV2()};$("profile").onchange=()=>profileChangedV2(true);$("sieveEntryMode").onchange=()=>{state.candidates=[];state.selectedCandidate=null;state.recommendedCandidate=null;state.passingCandidate=0;renderScreeningModeV2();renderCandidatesV2();renderCandidateCompactionV2();refreshFinalV2()};$("addStockBtn").onclick=addStockV2;$("removeStockBtn").onclick=removeStockV2;$("copyLimitsBtn").onclick=copyLimitsV2;$("fillTypicalBtn").onclick=fillTypicalV2;$("buildCandidatesBtn").onclick=buildCandidatesV2;
+ $("doseStep").onchange=rebuildDosesV2;$("rebuildDoseBtn").onclick=rebuildDosesV2;$("specimenCount").onchange=renderStrengthTableV2;$("cbrSpecimenCount").onchange=renderUnboundPerformanceV2;$("resilientSpecimenCount").onchange=renderUnboundPerformanceV2;$("flexuralSpecimenCount").onchange=renderLeanPerformanceV2;$("elasticSpecimenCount").onchange=renderLeanPerformanceV2;$("edtaBinder").onchange=()=>{state.edtaBinder=Number($("edtaBinder").value);renderStandardTableV2();renderMeasureTableV2()};$("addStandardBtn").onclick=()=>{state.standards.push({dose:"",runs:[{v1:"",v2:""},{v1:"",v2:""}]});renderStandardTableV2()};$("addMeasureBtn").onclick=()=>{state.measures.push({v1:"",v2:""});renderMeasureTableV2()};$("addDelayBtn").onclick=()=>{state.delays.push({time:"",strength:""});renderDelayTableV2()};
+ $("saveBtn").onclick=saveV2;$("historyBtn").onclick=renderHistoryV2;$("closeHistoryBtn").onclick=()=>$("historyModal").classList.remove("show");$("historyModal").onclick=e=>{if(e.target===$("historyModal"))$("historyModal").classList.remove("show")};$("printBtn").onclick=()=>window.print();$("resetBtn").onclick=()=>resetV2(true);$("demoBtn").onclick=demoV2
+}
+function initV2(){
+ state=defaultStateV2();materialOptionsV2();buildNavV2();bindV2();if(!loadSavedV2())resetV2(false);$("heroStep").textContent="1/8"
+}
+function setupMobileUiV2(){
+ const back=$("backTop"),links=[...document.querySelectorAll(".step-link")],activate=link=>{links.forEach(x=>x.classList.toggle("active",x===link));$("heroStep").textContent=`${link.dataset.step}/8`;if(window.innerWidth<=760)link.parentElement.scrollTo({left:Math.max(0,link.offsetLeft-link.parentElement.clientWidth/2+link.offsetWidth/2),behavior:"smooth"})},updateBack=()=>back.classList.toggle("show",window.scrollY>650);
+ back.onclick=()=>window.scrollTo({top:0,behavior:"smooth"});window.addEventListener("scroll",updateBack,{passive:true});updateBack();links.forEach(link=>link.addEventListener("click",()=>activate(link)));
+ if("IntersectionObserver"in window){const observer=new IntersectionObserver(entries=>{const visible=entries.filter(x=>x.isIntersecting&&!x.target.hidden).sort((a,b)=>b.intersectionRatio-a.intersectionRatio)[0];if(!visible)return;const link=document.querySelector(`.step-link[href="#${visible.target.id}"]`);if(link&&!link.hidden)activate(link)},{rootMargin:"-28% 0px -58% 0px",threshold:[0,.15,.4]});document.querySelectorAll(".card[id]").forEach(section=>observer.observe(section))}
+}
+initV2();setupMobileUiV2();
+</script>
+
+<!-- design-draft-v3 -->
+<style>#suite-design-print{display:none}
+@media(max-width:700px){.appbar,.header{position:relative!important}.appbar-in,.top-actions,.actions{flex-wrap:wrap}.layout,.page,.main{min-width:0;max-width:100%}input,select{font-size:16px!important;min-height:40px}.table-wrap,.table-scroll{max-width:100%;overflow-x:auto}}
+@media print{@page{size:A4;margin:12mm}body>*:not(#suite-design-print){display:none!important}#suite-design-print{display:block!important;color:#000;font:10pt 'SimSun','宋体',serif}#suite-design-print h1{font-size:16pt;text-align:center;margin:0 0 6mm}#suite-design-print h2{font-size:12pt}#suite-design-print p,#suite-design-print small{line-height:1.45}#suite-design-print .card{box-shadow:none!important;border:0!important;break-inside:auto!important;margin:0 0 5mm!important}#suite-design-print .card-head,#suite-design-print .card-body{padding:2mm 0!important;background:white!important}#suite-design-print table{width:100%!important;min-width:0!important;border-collapse:collapse!important;table-layout:fixed}#suite-design-print th,#suite-design-print td{padding:1.5mm!important;font-size:9pt!important;white-space:normal!important;overflow-wrap:anywhere;border:1px solid #777!important}#suite-design-print tr{break-inside:avoid}#suite-design-print thead{display:table-header-group}#suite-design-print .table-wrap,#suite-design-print .table-scroll{overflow:visible!important}#suite-design-print .printed-value{display:inline-block;padding:1mm 2mm;min-width:8mm;color:#000}#suite-design-print .grid{gap:2mm!important}#suite-design-print .chart{break-inside:avoid}#suite-design-print .field{break-inside:avoid}#suite-design-print .callout{border:0;background:white;color:black}}
+</style>
+<script>function installDesignDraft(cfg){
+ let timer,failed=false;
+ function persist(){try{localStorage.setItem(cfg.key,JSON.stringify(cfg.snapshot()));failed=false;return true;}catch(e){if(!failed){failed=true;console.warn('自动暂存失败',e);}return false;}}
+ try{const saved=JSON.parse(localStorage.getItem(cfg.key)||'null');if(saved)cfg.restore(saved);}catch(e){console.warn('暂存恢复失败',e);}
+ for(const type of ['input','change','click'])document.addEventListener(type,()=>{clearTimeout(timer);timer=setTimeout(persist,240);});
+ window.addEventListener('pagehide',persist);window.addEventListener('beforeunload',persist);document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')persist();});
+ document.querySelectorAll('button').forEach(b=>{if(b.textContent.trim()==='清空重置')b.textContent='清空本页';});
+ window.designDraft={persist};
+}
+function prepareDesignPrint(){
+ document.getElementById('suite-design-print')?.remove();
+ const source=document.querySelector('.layout main')||document.querySelector('main')||document.querySelector('.page')||document.querySelector('.main');if(!source)return;
+ const root=document.createElement('div');root.id='suite-design-print';const heading=document.createElement('h1');heading.textContent=document.title;root.append(heading);const content=source.cloneNode(true);
+ const live=[...source.querySelectorAll('input,select,textarea')];content.querySelectorAll('input,select,textarea').forEach((el,i)=>{const v=live[i],span=document.createElement('span');span.className='printed-value';span.textContent=v.type==='checkbox'?(v.checked?'是':'否'):v.tagName==='SELECT'?(v.selectedOptions[0]?.textContent||'—'):(v.value||'—');el.replaceWith(span);});
+ const canvases=[...source.querySelectorAll('canvas')];content.querySelectorAll('canvas').forEach((el,i)=>{try{const img=document.createElement('img');img.src=canvases[i].toDataURL();img.style.maxWidth='100%';el.replaceWith(img);}catch{el.remove();}});
+ content.querySelectorAll('button,.no-print,.hero,.back-top,.modal,dialog,script,.steps,.side').forEach(el=>el.remove());content.querySelectorAll('[id]').forEach(el=>el.removeAttribute('id'));root.append(content);document.body.append(root);
+}
+window.addEventListener('beforeprint',prepareDesignPrint);window.addEventListener('afterprint',()=>document.getElementById('suite-design-print')?.remove());
+
+installDesignDraft({key:STORAGE_KEY_V2,snapshot:snapshotV2,restore:restoreV2});
+</script>
+</body></html>

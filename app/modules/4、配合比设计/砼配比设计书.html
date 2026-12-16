@@ -1,0 +1,1051 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head><script data-license-tool="tool-16" src="../../assets/license-gate.js"></script><link rel="stylesheet" href="../../assets/license.css"><script src="../../assets/file-bridge.js"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>配合比设计书自动生成系统</title>
+<style>
+:root{--p:#1a73e8;--pd:#1557b0;--bg:#f0f2f5;--cbg:#fff;--t:#333;--tl:#666;--bd:#ddd;--dg:#d93025;--su:#0d904f;--r:8px;--sh:0 2px 8px rgba(0,0,0,0.08)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--t);line-height:1.5;min-height:100vh;padding-bottom:80px}
+.hdr{background:linear-gradient(135deg,#1a3a5c,#2c5f8a);color:#fff;padding:12px 16px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:100;box-shadow:0 2px 8px rgba(0,0,0,0.2)}
+.hdr h1{font-size:1.1em;font-weight:600}
+.hdr-btns{display:flex;gap:8px}
+.hdr-btns button{padding:6px 12px;border:1px solid rgba(255,255,255,0.4);background:rgba(255,255,255,0.12);color:#fff;border-radius:4px;font-size:0.8em;cursor:pointer;white-space:nowrap}
+.hdr-btns button:hover{background:rgba(255,255,255,0.25)}
+.tabs{display:flex;background:var(--cbg);border-bottom:2px solid var(--bd);overflow-x:auto;position:sticky;top:46px;z-index:99}
+.tab{flex:0 0 auto;padding:10px 16px;font-size:0.85em;cursor:pointer;border-bottom:3px solid transparent;color:var(--tl);white-space:nowrap;transition:.2s}
+.tab:hover{color:var(--p)}
+.tab.active{color:var(--p);border-bottom-color:var(--p);font-weight:600}
+.main{max-width:820px;margin:0 auto;padding:12px}
+.card{background:var(--cbg);border-radius:var(--r);padding:16px;margin-bottom:12px;box-shadow:var(--sh)}
+.card h3{font-size:0.95em;color:var(--pd);margin-bottom:12px;padding-bottom:8px;border-bottom:1px solid var(--bd)}
+.card h4{font-size:0.85em;color:#555;margin:12px 0 8px}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:6px;align-items:flex-end}
+.fg{display:flex;flex-direction:column;flex:1;min-width:120px}
+.fg label{font-size:0.75em;color:var(--tl);margin-bottom:2px;font-weight:500}
+.fg input,.fg select,.fg textarea{padding:8px 10px;border:1px solid var(--bd);border-radius:4px;font-size:0.85em;background:#fafafa}
+.fg input:focus,.fg select:focus{outline:none;border-color:var(--p);box-shadow:0 0 0 2px rgba(26,115,232,0.15)}
+.btn{padding:8px 16px;border:none;border-radius:4px;font-size:0.85em;cursor:pointer;font-weight:500;transition:.2s}
+.btn-p{background:var(--p);color:#fff}.btn-p:hover{background:var(--pd)}
+.btn-o{background:#fff;color:var(--p);border:1px solid var(--p)}.btn-o:hover{background:#e8f0fe}
+.btn-d{background:var(--dg);color:#fff}
+.btn-sm{padding:4px 10px;font-size:0.75em}
+.list-item{border:1px solid var(--bd);border-radius:var(--r);padding:12px;margin-bottom:8px;position:relative;background:#fafafa}
+.list-item .rm-btn{position:absolute;top:4px;right:8px;background:var(--dg);color:#fff;border:none;border-radius:50%;width:22px;height:22px;font-size:0.7em;cursor:pointer;line-height:20px;text-align:center}
+.bar{position:fixed;bottom:0;left:0;right:0;background:var(--cbg);padding:10px 16px;box-shadow:0 -2px 8px rgba(0,0,0,0.1);display:flex;gap:10px;justify-content:center;z-index:100}
+.bar button{padding:10px 24px;border-radius:20px;font-size:0.9em}
+.overlay{display:none;position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,0.5);z-index:200;overflow-y:auto;padding:20px}
+.overlay.show{display:block}
+.ov-content{background:#fff;max-width:900px;margin:20px auto;border-radius:var(--r);padding:24px;max-height:90vh;overflow-y:auto}
+.toast{position:fixed;top:60px;left:50%;transform:translateX(-50%);background:#333;color:#fff;padding:10px 24px;border-radius:20px;font-size:0.85em;z-index:300;opacity:0;transition:opacity 0.3s;pointer-events:none}
+.toast.show{opacity:1}
+.ov-close{position:sticky;top:0;float:right;background:var(--dg);color:#fff;border:none;border-radius:50%;width:32px;height:32px;font-size:1.2em;cursor:pointer;z-index:10}
+@media print{
+  body{background:#fff}.hdr,.tabs,.bar,.no-print{display:none!important}
+  .main{max-width:100%;padding:0}.card{box-shadow:none;border:none;padding:0}
+  @page{size:A4;margin:15mm}
+}
+</style>
+<script src="docx/docx.js"></script>
+<link rel="stylesheet" href="../../assets/module.css"><script defer src="../../assets/module-bridge.js"></script><script defer src="../../assets/module-ux.js"></script><link rel="stylesheet" href="../../assets/module-ux.css"></head>
+<body>
+<div class="hdr">
+  <h1>🏗 配合比设计书生成系统</h1>
+  <div class="hdr-btns">
+    <button onclick="saveData()">💾 保存</button>
+    <button onclick="loadData()">📂 加载</button>
+    <button onclick="resetAll()">🔄 重置</button>
+  </div>
+</div>
+<div class="tabs" id="tabs">
+  <div class="tab active" data-tab="basic">📋 基础信息</div>
+  <div class="tab" data-tab="mix">🏗 配合比参数</div>
+  <div class="tab" data-tab="material">🔬 原材料检测</div>
+  <div class="tab" data-tab="trial">🧪 试配数据</div>
+  <div class="tab" data-tab="preview">📄 生成报告</div>
+</div>
+<div class="main" id="mainContent"></div>
+<div class="bar">
+  <button class="btn btn-o" onclick="saveData()">💾 保存数据</button>
+  <button class="btn btn-p" onclick="previewReport()">📄 预览报告</button>
+  <button class="btn btn-p" onclick="exportWord()">📥 导出Word</button>
+</div>
+<div class="overlay" id="reportOverlay">
+  <div class="ov-content" id="reportContent"></div>
+</div>
+<div class="toast" id="toast"></div>
+<script>
+// ==================== 常量 ====================
+const ADMIXTURE_TYPES = ['粉煤灰','硅粉','矿粉','沸石粉','石粉','石灰石粉','粒化高炉矿渣粉','钢渣粉'];
+const ADDITIVE_TYPES = ['减水剂','速凝剂','气密剂','引气剂','早强剂','缓凝剂'];
+const GRAVEL_SPECS = ['5-10mm','10-16mm','10-20mm','16-25mm','16-31.5mm','20-40mm','25-31.5mm','31.5-40mm'];
+const CONCRETE_TYPES = ['普通混凝土','水下混凝土','泵送混凝土','抗渗混凝土','抗折混凝土','喷射混凝土','自密实混凝土','钢纤维混凝土','大体积混凝土','抗冻混凝土'];
+const SIGMA_MAP = {C20:4,C25:5,C30:5,C35:5,C40:5,C45:5,C50:6,C55:6};
+const CN_NUMS = ['〇','一','二','三','四','五','六','七','八','九','十','十一','十二'];
+const CN_DIGITS = ['〇','一','二','三','四','五','六','七','八','九'];
+
+let bookPrintPrevious=null;
+window.addEventListener('beforeprint',()=>{bookPersist();const box=document.getElementById('reportContent');bookPrintPrevious={html:box.innerHTML,open:document.getElementById('reportOverlay').classList.contains('show')};box.innerHTML=buildReport();document.getElementById('reportOverlay').classList.add('show');});
+window.addEventListener('afterprint',()=>{if(!bookPrintPrevious)return;document.getElementById('reportContent').innerHTML=bookPrintPrevious.html;document.getElementById('reportOverlay').classList.toggle('show',bookPrintPrevious.open);bookPrintPrevious=null;});
+// ==================== 数据模型 ====================
+const defaultData = {
+  basic: {
+    projectName:'', engName:'', labName:'',
+    designer:'', reviewer:'', auditor:'', tester:'',
+    testStartDate:'', testEndDate:'',
+    usage:'路基、桥梁、隧道工程'
+  },
+  mix: {
+    grade:'C30', concreteType:'普通混凝土',
+    water:165, cement:298, sand:829, density:2400,
+    slump:'160-200mm', slumpCustom:'', sandRate:44, reportNo:'',
+    admixtures:[{type:'粉煤灰',amount:53}],
+    gravels:[{spec:'5-10mm',amount:316},{spec:'10-20mm',amount:738}],
+    additives:[{type:'减水剂',amount:5.97,dosage:1.7,waterReduce:27}],
+    otherAdds:[]
+  },
+  material: {
+    cement:{spec:'P·O 42.5',factory:'',initSet:'',finalSet:'',density:'',stability:'',flex3d:'',flex28d:'',comp3d:'',comp28d:'',cl:'',alkali:'',selfReport:'',extReport:''},
+    sand:{spec:'0-5mm',factory:'',bulkDensity:'',appDensity:'',mbValue:'',voidRatio:'',crushValue:'',powderContent:'',mudContent:'',finenessMod:'',selfReport:'',extReport:''},
+    water:{source:'',cl:'',alkali:'',extReport:''},
+    gravels:{factory:'',g1_spec:'',g2_spec:'',g3_spec:'',ratio:'',
+      synthetic:{bulkDensity:'',appDensity:'',voidRatio:'',crushValue:'',mudContent:'',mudLump:'',needleFlake:'',selfReport:'',extReport:''},
+      g3:{bulkDensity:'',appDensity:'',voidRatio:'',crushValue:'',mudContent:'',mudLump:'',needleFlake:'',selfReport:'',extReport:''}
+    },
+    admixtureItems:[], additiveItems:[], otherAddItems:[]
+  },
+  trial: { data:[
+    {wb:0.47,slump:190,spread:'',density:2410,str7d:35.4,str28d:41.4},
+    {wb:0.52,slump:205,spread:'',density:2390,str7d:31.9,str28d:36.5},
+    {wb:0.42,slump:180,spread:'',density:2410,str7d:39.8,str28d:45.5}
+  ], extraTests:[] }
+};
+
+let appData;
+// ==================== 工具函数 ====================
+function deepMerge(target, source) {
+  for (const key in source) {
+    if (source[key] && typeof source[key] === 'object' && !Array.isArray(source[key])) {
+      if (!target[key]) target[key] = {};
+      deepMerge(target[key], source[key]);
+    } else { target[key] = source[key]; }
+  }
+  return target;
+}
+
+function esc(s) { if (!s && s !== 0) return ''; return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+
+function numInput(label, path, value, opts) {
+  opts = opts || {};
+  return '<div class="fg"><label>'+label+'</label><input type="number" step="0.01" value="'+(value||'')+'" data-path="'+path+'" onchange="updateData(this)"'+(opts.readonly?' readonly style="background:#e8e8e8"':'')+'></div>';
+}
+
+function txtInput(label, path, value, placeholder) {
+  return '<div class="fg"><label>'+label+'</label><input value="'+esc(value)+'" data-path="'+path+'" onchange="updateData(this)" placeholder="'+(placeholder||'')+'"></div>';
+}
+
+function updateData(el) {
+  const path = el.dataset.path;
+  if (!path) return;
+  let val = el.value;
+  if (el.type === 'number') val = val === '' ? '' : parseFloat(val);
+  const parts = path.split('.');
+  let obj = appData;
+  for (let i = 0; i < parts.length - 1; i++) {
+    const p = parts[i];
+    if (/^\d+$/.test(parts[i+1])) {
+      const idx = parseInt(parts[++i]);
+      if (!obj[p]) obj[p] = [];
+      while (obj[p].length <= idx) obj[p].push({});
+      obj = obj[p][idx];
+    } else {
+      if (!obj[p]) obj[p] = {};
+      obj = obj[p];
+    }
+  }
+  obj[parts[parts.length-1]] = val;
+}
+
+function updateDataAndSync(el) { updateData(el); syncMaterialItems(); renderAll(); }
+
+// ==================== 数据管理 ====================
+function initData() {
+  appData = JSON.parse(JSON.stringify(defaultData));
+  const saved = localStorage.getItem('pbj_data_v2');
+  if (saved) {
+    try { appData = deepMerge(appData, JSON.parse(saved)); } catch(e) {}
+  }
+  syncMaterialItems();
+}
+
+function syncMaterialItems() {
+  const mat = appData.material, m = appData.mix;
+  if (!mat.admixtureItems) mat.admixtureItems = [];
+  if (!mat.additiveItems) mat.additiveItems = [];
+  if (!mat.otherAddItems) mat.otherAddItems = [];
+
+  const admTypes = mat.admixtureItems.map(a=>a.type);
+  m.admixtures.forEach(adm => { if (!admTypes.includes(adm.type)) mat.admixtureItems.push({type:adm.type,factory:'',spec:'',cl:'',alkali:'',extReport:''}); });
+  mat.admixtureItems = mat.admixtureItems.filter(a=>m.admixtures.some(x=>x.type===a.type));
+
+  const addTypes = mat.additiveItems.map(a=>a.type);
+  m.additives.forEach(add => { if (!addTypes.includes(add.type)) mat.additiveItems.push({type:add.type,factory:'',spec:'',cl:'',alkali:'',waterReduce:'',extReport:''}); });
+  mat.additiveItems = mat.additiveItems.filter(a=>m.additives.some(x=>x.type===a.type));
+
+  const otherNames = mat.otherAddItems.map(a=>a.name);
+  m.otherAdds.forEach(oa => { if (!otherNames.includes(oa.name)) mat.otherAddItems.push({name:oa.name,spec:'',factory:''}); });
+  mat.otherAddItems = mat.otherAddItems.filter(a=>m.otherAdds.some(x=>x.name===a.name));
+
+  // Auto-fill gravel specs
+  if (mat.gravels && m.gravels.length >= 1) mat.gravels.g1_spec = mat.gravels.g1_spec || m.gravels[0].spec;
+  if (mat.gravels && m.gravels.length >= 2) mat.gravels.g2_spec = mat.gravels.g2_spec || m.gravels[1].spec;
+  if (mat.gravels && m.gravels.length >= 3) mat.gravels.g3_spec = mat.gravels.g3_spec || m.gravels[2].spec;
+}
+
+function getUsageText() { return appData.basic.usage || '路基、桥梁、隧道工程'; }
+
+function getSlumpText() {
+  const m = appData.mix;
+  return m.slump === 'custom' ? m.slumpCustom : (m.slump || '160-200mm');
+}
+
+function calcGelTotal() {
+  const m = appData.mix;
+  return (parseFloat(m.cement)||0) + m.admixtures.reduce((s,a)=>s+(parseFloat(a.amount)||0),0);
+}
+
+function calcWBRatio() {
+  const gel = calcGelTotal();
+  return gel > 0 ? ((parseFloat(appData.mix.water)||0) / gel).toFixed(2) : '0.47';
+}
+// ==================== Tab渲染 ====================
+function renderAll() {
+  syncMaterialItems();
+  const mc = document.getElementById('mainContent');
+  const active = document.querySelector('.tab.active');
+  const tab = active ? active.dataset.tab : 'basic';
+  const renderers = {basic:renderBasicTab, mix:renderMixTab, material:renderMaterialTab, trial:renderTrialTab, preview:renderPreviewTab};
+  mc.innerHTML = '<div class="tab-content active" data-tab="'+tab+'">'+(renderers[tab] ? renderers[tab]() : '')+'</div>';
+}
+
+function renderBasicTab() {
+  const b = appData.basic;
+  return '<div class="card"><h3>📋 一、基础信息</h3>'+
+    '<div class="row"><div class="fg" style="flex:2;min-width:200px"><label>项目名称</label><input value="'+esc(b.projectName)+'" data-path="basic.projectName" onchange="updateData(this)"></div>'+
+    '<div class="fg" style="flex:2;min-width:200px"><label>工程名称</label><input value="'+esc(b.engName)+'" data-path="basic.engName" onchange="updateData(this)"></div></div>'+
+    '<div class="row"><div class="fg" style="flex:2;min-width:200px"><label>工地试验室名称</label><input value="'+esc(b.labName)+'" data-path="basic.labName" onchange="updateData(this)"></div></div>'+
+    '<div class="row">'+txtInput('设计','basic.designer',b.designer)+txtInput('复核','basic.reviewer',b.reviewer)+txtInput('审核','basic.auditor',b.auditor)+'</div>'+
+    '<div class="row">'+txtInput('试验人','basic.tester',b.tester)+'</div>'+
+    '<div class="row"><div class="fg"><label>试验开始日期</label><input type="date" value="'+b.testStartDate+'" data-path="basic.testStartDate" onchange="updateData(this)"></div>'+
+    '<div class="fg"><label>试验结束日期</label><input type="date" value="'+b.testEndDate+'" data-path="basic.testEndDate" onchange="updateData(this)"></div></div>'+
+    '<h4>用途</h4><div class="row"><div class="fg" style="flex:3"><label>工程用途</label><input value="'+esc(b.usage)+'" data-path="basic.usage" onchange="updateData(this)" placeholder="如：路基、桥梁、隧道工程、涵洞、挡墙等"></div></div>'+
+    '</div>';
+}
+
+function renderMixTab() {
+  const m = appData.mix;
+  let h = '<div class="card"><h3>🏗 二、配合比参数</h3>'+
+    '<div class="row"><div class="fg"><label>混凝土标号</label><input value="'+esc(m.grade)+'" data-path="mix.grade" onchange="updateData(this)" placeholder="如C30"></div>'+
+    '<div class="fg"><label>混凝土种类</label><select data-path="mix.concreteType" onchange="updateData(this)">'+CONCRETE_TYPES.map(t=>'<option '+(m.concreteType===t?'selected':'')+'>'+t+'</option>').join('')+'</select></div></div>'+
+    '<div class="row"><div class="fg"><label>设计坍落度</label><select data-path="mix.slump" onchange="updateDataAndSync(this)"><option value="160-200mm" '+(m.slump==='160-200mm'?'selected':'')+'>160-200mm</option><option value="180-220mm" '+(m.slump==='180-220mm'?'selected':'')+'>180-220mm</option><option value="custom" '+(m.slump==='custom'?'selected':'')+'>手动填写</option></select></div>'+
+    (m.slump==='custom'?'<div class="fg"><label>自定义坍落度</label><input value="'+esc(m.slumpCustom)+'" data-path="mix.slumpCustom" onchange="updateData(this)"></div>':'')+
+    '<div class="fg"><label>设计容重(kg/m³)</label><input type="number" value="'+m.density+'" data-path="mix.density" onchange="updateData(this)"></div>'+
+    '<div class="fg"><label>设计砂率(%)</label><input type="number" value="'+m.sandRate+'" data-path="mix.sandRate" onchange="updateData(this)"></div></div>'+
+    '<div class="row">'+txtInput('报告编号','mix.reportNo',m.reportNo)+'</div>'+
+    '<h4>每方混凝土用量（kg/m³）</h4>'+
+    '<div class="row">'+numInput('水','mix.water',m.water)+numInput('水泥','mix.cement',m.cement)+numInput('砂','mix.sand',m.sand)+'</div>';
+
+  // 掺合料
+  h += '<h4>掺合料 <button class="btn btn-sm btn-o" onclick="addAdmixture()">+ 添加</button></h4>';
+  m.admixtures.forEach((a,i)=>{
+    h += '<div class="row list-item"><button class="rm-btn" onclick="removeAdmixture('+i+')">×</button>'+
+      '<div class="fg"><label>种类</label><select data-path="mix.admixtures.'+i+'.type" onchange="updateDataAndSync(this)">'+ADMIXTURE_TYPES.map(t=>'<option '+(a.type===t?'selected':'')+'>'+t+'</option>').join('')+'</select></div>'+
+      '<div class="fg"><label>用量(kg/m³)</label><input type="number" step="0.01" value="'+a.amount+'" data-path="mix.admixtures.'+i+'.amount" onchange="updateData(this)"></div></div>';
+  });
+
+  // 碎石
+  h += '<h4>碎石 <button class="btn btn-sm btn-o" onclick="addGravel()">+ 添加</button></h4>';
+  m.gravels.forEach((g,i)=>{
+    h += '<div class="row list-item">'+(m.gravels.length>2?'<button class="rm-btn" onclick="removeGravel('+i+')">×</button>':'')+
+      '<div class="fg"><label>规格</label><select data-path="mix.gravels.'+i+'.spec" onchange="updateDataAndSync(this)">'+GRAVEL_SPECS.map(s=>'<option '+(g.spec===s?'selected':'')+'>'+s+'</option>').join('')+'</select></div>'+
+      '<div class="fg"><label>用量(kg/m³)</label><input type="number" step="0.1" value="'+g.amount+'" data-path="mix.gravels.'+i+'.amount" onchange="updateData(this)"></div></div>';
+  });
+
+  // 外加剂
+  h += '<h4>外加剂 <button class="btn btn-sm btn-o" onclick="addAdditive()">+ 添加</button></h4>';
+  m.additives.forEach((a,i)=>{
+    h += '<div class="row list-item"><button class="rm-btn" onclick="removeAdditive('+i+')">×</button>'+
+      '<div class="fg"><label>种类</label><select data-path="mix.additives.'+i+'.type" onchange="updateDataAndSync(this)">'+ADDITIVE_TYPES.map(t=>'<option '+(a.type===t?'selected':'')+'>'+t+'</option>').join('')+'</select></div>'+
+      '<div class="fg"><label>用量(kg/m³)</label><input type="number" step="0.01" value="'+a.amount+'" data-path="mix.additives.'+i+'.amount" onchange="updateData(this)"></div>'+
+      '<div class="fg"><label>掺量(%)</label><input type="number" step="0.1" value="'+a.dosage+'" data-path="mix.additives.'+i+'.dosage" onchange="updateData(this)"></div>'+
+      '<div class="fg"><label>减水率(%)</label><input type="number" step="0.1" value="'+(a.waterReduce||'')+'" data-path="mix.additives.'+i+'.waterReduce" onchange="updateData(this)"></div></div>';
+  });
+
+  // 其他添加料
+  h += '<h4>其他添加料 <button class="btn btn-sm btn-o" onclick="addOtherAdd()">+ 添加</button></h4>';
+  m.otherAdds.forEach((a,i)=>{
+    h += '<div class="row list-item"><button class="rm-btn" onclick="removeOtherAdd('+i+')">×</button>'+
+      '<div class="fg"><label>名称</label><input value="'+esc(a.name)+'" data-path="mix.otherAdds.'+i+'.name" onchange="updateDataAndSync(this)" placeholder="如：钢纤维"></div>'+
+      '<div class="fg"><label>用量(kg/m³)</label><input type="number" step="0.1" value="'+(a.amount||'')+'" data-path="mix.otherAdds.'+i+'.amount" onchange="updateData(this)"></div></div>';
+  });
+
+  h += '</div>';
+  return h;
+}
+// ==================== 添加/删除按钮 ====================
+function addAdmixture() { appData.mix.admixtures.push({type:'粉煤灰',amount:0}); syncMaterialItems(); renderAll(); }
+function removeAdmixture(i) { appData.mix.admixtures.splice(i,1); syncMaterialItems(); renderAll(); }
+function addGravel() { appData.mix.gravels.push({spec:'10-20mm',amount:0}); renderAll(); }
+function removeGravel(i) { if(appData.mix.gravels.length>2){appData.mix.gravels.splice(i,1);renderAll();} }
+function addAdditive() { appData.mix.additives.push({type:'减水剂',amount:0,dosage:0,waterReduce:''}); syncMaterialItems(); renderAll(); }
+function removeAdditive(i) { appData.mix.additives.splice(i,1); syncMaterialItems(); renderAll(); }
+function addOtherAdd() { appData.mix.otherAdds.push({name:'',amount:0}); syncMaterialItems(); renderAll(); }
+function removeOtherAdd(i) { appData.mix.otherAdds.splice(i,1); syncMaterialItems(); renderAll(); }
+function addExtraTest() { if(!appData.trial.extraTests)appData.trial.extraTests=[]; appData.trial.extraTests.push({name:'抗渗性',result:''}); renderAll(); }
+function removeExtraTest(i) { appData.trial.extraTests.splice(i,1); renderAll(); }
+
+// ==================== 原材料检测 ====================
+function renderMaterialTab() {
+  const mat = appData.material, m = appData.mix;
+  let h = '<div class="card"><h3>🔬 三、原材料检测数据</h3>';
+
+  // 水泥
+  const cm = mat.cement;
+  h += '<h4>1. 水泥</h4>'+
+    '<div class="row">'+txtInput('规格型号','material.cement.spec',cm.spec)+'<div class="fg" style="flex:2"><label>厂家</label><input value="'+esc(cm.factory)+'" data-path="material.cement.factory" onchange="updateData(this)"></div></div>'+
+    '<div class="row">'+numInput('初凝(min)','material.cement.initSet',cm.initSet)+numInput('终凝(min)','material.cement.finalSet',cm.finalSet)+numInput('密度(g/cm³)','material.cement.density',cm.density)+numInput('安定性(mm)','material.cement.stability',cm.stability)+'</div>'+
+    '<div class="row">'+numInput('3d抗折(MPa)','material.cement.flex3d',cm.flex3d)+numInput('28d抗折(MPa)','material.cement.flex28d',cm.flex28d)+numInput('3d抗压(MPa)','material.cement.comp3d',cm.comp3d)+numInput('28d抗压(MPa)','material.cement.comp28d',cm.comp28d)+'</div>'+
+    '<div class="row">'+numInput('氯离子(%)','material.cement.cl',cm.cl)+numInput('碱含量(%)','material.cement.alkali',cm.alkali)+'</div>'+
+    '<div class="row">'+txtInput('自检报告编号','material.cement.selfReport',cm.selfReport)+txtInput('外检报告编号','material.cement.extReport',cm.extReport)+'</div>';
+
+  // 掺合料
+  m.admixtures.forEach((adm,i)=>{
+    const item = (mat.admixtureItems&&mat.admixtureItems[i])||{};
+    h += '<h4>掺合料: '+adm.type+'</h4>'+
+      '<div class="row">'+txtInput('规格型号','material.admixtureItems.'+i+'.spec',item.spec)+'<div class="fg" style="flex:2"><label>厂家</label><input value="'+esc(item.factory)+'" data-path="material.admixtureItems.'+i+'.factory" onchange="updateData(this)"></div></div>'+
+      '<div class="row">'+numInput('氯离子(%)','material.admixtureItems.'+i+'.cl',item.cl)+numInput('碱含量(%)','material.admixtureItems.'+i+'.alkali',item.alkali)+txtInput('外检报告编号','material.admixtureItems.'+i+'.extReport',item.extReport)+'</div>';
+  });
+
+  // 砂
+  const sm = mat.sand;
+  h += '<h4>2. 砂（机制砂）</h4>'+
+    '<div class="row">'+txtInput('规格','material.sand.spec',sm.spec)+'<div class="fg" style="flex:2"><label>厂家</label><input value="'+esc(sm.factory)+'" data-path="material.sand.factory" onchange="updateData(this)"></div></div>'+
+    '<div class="row">'+numInput('堆积密度','material.sand.bulkDensity',sm.bulkDensity)+numInput('表观密度','material.sand.appDensity',sm.appDensity)+numInput('亚甲蓝值(%)','material.sand.mbValue',sm.mbValue)+numInput('空隙率(%)','material.sand.voidRatio',sm.voidRatio)+'</div>'+
+    '<div class="row">'+numInput('压碎值(%)','material.sand.crushValue',sm.crushValue)+numInput('石粉含量(%)','material.sand.powderContent',sm.powderContent)+numInput('泥块含量(%)','material.sand.mudContent',sm.mudContent)+numInput('细度模数','material.sand.finenessMod',sm.finenessMod)+'</div>'+
+    '<div class="row">'+txtInput('自检报告编号','material.sand.selfReport',sm.selfReport)+txtInput('外检报告编号','material.sand.extReport',sm.extReport)+'</div>';
+
+  // 碎石（合成级配）
+  const g = mat.gravels, gs = g.synthetic;
+  const gravelCount = m.gravels.length;
+  h += '<h4>3. 碎石（合成级配）</h4>'+
+    '<div class="row"><div class="fg" style="flex:2"><label>厂家</label><input value="'+esc(g.factory)+'" data-path="material.gravels.factory" onchange="updateData(this)"></div></div>'+
+    '<div class="row">'+txtInput('碎石1规格','material.gravels.g1_spec',g.g1_spec,'如5-10mm')+txtInput('碎石2规格','material.gravels.g2_spec',g.g2_spec,'如10-20mm')+
+    (gravelCount>=3?txtInput('碎石3规格','material.gravels.g3_spec',g.g3_spec,'如16-31.5mm'):'')+
+    '<div class="fg"><label>掺配比例</label><input value="'+esc(g.ratio||'')+'" data-path="material.gravels.ratio" onchange="updateData(this)" placeholder="如30:70"></div></div>'+
+    '<div class="row">'+numInput('堆积密度','material.gravels.synthetic.bulkDensity',gs.bulkDensity)+numInput('表观密度','material.gravels.synthetic.appDensity',gs.appDensity)+numInput('空隙率(%)','material.gravels.synthetic.voidRatio',gs.voidRatio)+numInput('压碎值(%)','material.gravels.synthetic.crushValue',gs.crushValue)+'</div>'+
+    '<div class="row">'+numInput('含泥量(%)','material.gravels.synthetic.mudContent',gs.mudContent)+numInput('泥块含量(%)','material.gravels.synthetic.mudLump',gs.mudLump)+numInput('针片状(%)','material.gravels.synthetic.needleFlake',gs.needleFlake)+'</div>'+
+    '<div class="row">'+txtInput('自检报告编号','material.gravels.synthetic.selfReport',gs.selfReport)+txtInput('外检报告编号','material.gravels.synthetic.extReport',gs.extReport)+'</div>';
+
+
+  // 水
+  const w = mat.water;
+  h += '<h4>4. 水</h4>'+
+    '<div class="row">'+txtInput('产地/来源','material.water.source',w.source)+numInput('氯离子(mg/L)','material.water.cl',w.cl)+numInput('碱含量(mg/L)','material.water.alkali',w.alkali)+txtInput('外检报告编号','material.water.extReport',w.extReport)+'</div>';
+
+  // 外加剂
+  m.additives.forEach((add,i)=>{
+    const item = (mat.additiveItems&&mat.additiveItems[i])||{};
+    h += '<h4>外加剂: '+add.type+'</h4>'+
+      '<div class="row">'+txtInput('规格型号','material.additiveItems.'+i+'.spec',item.spec)+'<div class="fg" style="flex:2"><label>厂家</label><input value="'+esc(item.factory)+'" data-path="material.additiveItems.'+i+'.factory" onchange="updateData(this)"></div></div>'+
+      '<div class="row">'+numInput('氯离子(%)','material.additiveItems.'+i+'.cl',item.cl)+numInput('碱含量(%)','material.additiveItems.'+i+'.alkali',item.alkali)+numInput('减水率(%)','material.additiveItems.'+i+'.waterReduce',item.waterReduce)+txtInput('外检报告编号','material.additiveItems.'+i+'.extReport',item.extReport)+'</div>';
+  });
+
+  // 其他添加料
+  m.otherAdds.forEach((oa,i)=>{
+    const item = (mat.otherAddItems&&mat.otherAddItems[i])||{};
+    h += '<h4>其他添加料: '+(oa.name||'未命名')+'</h4>'+
+      '<div class="row">'+txtInput('规格型号','material.otherAddItems.'+i+'.spec',item.spec)+'<div class="fg" style="flex:2"><label>厂家</label><input value="'+esc(item.factory)+'" data-path="material.otherAddItems.'+i+'.factory" onchange="updateData(this)"></div></div>';
+  });
+
+  h += '</div>';
+  return h;
+}
+// ==================== 试配数据 ====================
+function renderTrialTab() {
+  const t = appData.trial, m = appData.mix;
+  const wb = calcWBRatio();
+  let h = '<div class="card"><h3>🧪 四、配合比试验数据</h3>'+
+    '<div class="row"><div class="fg"><label>基准水胶比（自动计算）</label><input type="text" value="'+wb+'" readonly style="background:#e8e8e8;font-weight:bold"></div></div>'+
+    '<h4>三个水胶比试配数据</h4>';
+  ['基准水胶比','基准+0.05','基准-0.05'].forEach((label,i)=>{
+    const d = t.data[i]||{};
+    h += '<div class="list-item"><strong>'+label+'</strong>'+
+      '<div class="row">'+numInput('水胶比','trial.data.'+i+'.wb',d.wb)+numInput('坍落度(mm)','trial.data.'+i+'.slump',d.slump)+numInput('扩展度(mm)','trial.data.'+i+'.spread',d.spread)+numInput('容重(kg/m³)','trial.data.'+i+'.density',d.density)+'</div>'+
+      '<div class="row">'+numInput('7d抗压(MPa)','trial.data.'+i+'.str7d',d.str7d)+numInput('28d抗压(MPa)','trial.data.'+i+'.str28d',d.str28d)+'</div></div>';
+  });
+  h += '<h4>额外试验项 <button class="btn btn-sm btn-o" onclick="addExtraTest()">+ 添加</button></h4>';
+  t.extraTests.forEach((et,i)=>{
+    h += '<div class="row list-item"><button class="rm-btn" onclick="removeExtraTest('+i+')">×</button>'+
+      '<div class="fg"><label>试验项名称</label><select data-path="trial.extraTests.'+i+'.name" onchange="updateData(this)"><option value="抗渗性" '+(et.name==='抗渗性'?'selected':'')+'>抗渗性</option><option value="凝结时间" '+(et.name==='凝结时间'?'selected':'')+'>凝结时间</option><option value="抗折强度" '+(et.name==='抗折强度'?'selected':'')+'>抗折强度</option><option value="弹性模量" '+(et.name==='弹性模量'?'selected':'')+'>弹性模量</option><option value="氯离子渗透" '+(et.name==='氯离子渗透'?'selected':'')+'>氯离子渗透</option></select></div>'+
+      '<div class="fg"><label>结果</label><input value="'+esc(et.result||'')+'" data-path="trial.extraTests.'+i+'.result" onchange="updateData(this)"></div></div>';
+  });
+  h += '</div>';
+  return h;
+}
+
+function renderPreviewTab() {
+  return '<div class="card" style="text-align:center;padding:40px">'+
+    '<h3>📄 报告预览</h3>'+
+    '<p style="color:var(--tl);margin:16px 0">点击下方按钮生成完整配合比设计书</p>'+
+    '<button class="btn btn-p" onclick="previewReport()" style="margin:8px">📄 预览报告</button>'+
+    '<button class="btn btn-o" onclick="exportWord()" style="margin:8px">📥 导出为Word</button>'+
+    '<p style="color:var(--tl);font-size:0.8em;margin-top:16px">提示：导出Word = 预览报告 + Word格式排版</p></div>';
+}
+// ==================== 报告生成 ====================
+function buildReport() {
+  const b = appData.basic, m = appData.mix, mat = appData.material, t = appData.trial;
+  const grade = m.grade || 'C30';
+  const ctype = m.concreteType || '普通混凝土';
+  const fullType = grade + ctype;
+  const usageText = getUsageText();
+  const slumpText = getSlumpText();
+
+  const cementAmt = parseFloat(m.cement) || 0;
+  const waterAmt = parseFloat(m.water) || 0;
+  const sandAmt = parseFloat(m.sand) || 0;
+  const admixTotal = m.admixtures.reduce((s,a)=>s+(parseFloat(a.amount)||0),0);
+  const gelTotal = cementAmt + admixTotal;
+  const gravelTotal = m.gravels.reduce((s,g)=>s+(parseFloat(g.amount)||0),0);
+  const additiveTotal = m.additives.reduce((s,a)=>s+(parseFloat(a.amount)||0),0);
+  const otherTotal = m.otherAdds.reduce((s,a)=>s+(parseFloat(a.amount)||0),0);
+  const sandRate = parseFloat(m.sandRate) || ((sandAmt/(sandAmt+gravelTotal)*100).toFixed(0));
+  const wbRatio = parseFloat(calcWBRatio()) || 0.47;
+  const density = parseFloat(m.density) || 2400;
+  const gravelCount = m.gravels.length;
+
+  // 日期中文
+  let yearMonth = '';
+  if (b.testEndDate) {
+    const dt = new Date(b.testEndDate);
+    let yStr = ''+dt.getFullYear();
+    let yCn = CN_DIGITS[parseInt(yStr[0])]+CN_DIGITS[parseInt(yStr[1])]+CN_DIGITS[parseInt(yStr[2])]+CN_DIGITS[parseInt(yStr[3])];
+    yearMonth = yCn+'年'+CN_NUMS[dt.getMonth()+1]+'月';
+  }
+
+  let html = '<div class="report-container">';
+
+  // ===== 设计说明 =====
+  html += '<div class="report-page">';
+  html += '<h3 style="text-align:center">'+fullType+'配合比设计书</h3>';
+  html += '<p><strong>一、设计说明</strong></p>';
+  html += '<p style="text-indent:2em">'+fullType+'，用于本标段（'+usageText+'）等施工。根据我标（'+usageText+'）等工程施工实际情况（混凝土采用罐车运输）当地气温（最高、最低和年平均气温），结构物最小钢筋间距、一次最大浇筑方量，最远运距，对结构物混凝土施工用'+fullType+'进行配合比设计。用于'+fullType+'结构物施工，满足结构物设计强度、工作性、耐久性及施工工艺等要求，且经济合理。</p>';
+
+  // ===== 设计依据 =====
+  html += '<p><strong>二、设计及试验依据：</strong></p>';
+  html += '<p>(1) '+esc(b.projectName)+'设计文件</p>';
+  html += '<p>(2) JTG/T 3650-2020《公路桥涵施工技术规范》</p>';
+  html += '<p>(3) JTG 3420-2020《公路水泥及水泥混凝土试验规程》</p>';
+  html += '<p>(4) JTG F80/1-2017《公路工程质量检验评定标准第一册 土建工程》</p>';
+  html += '<p>(5) JGJ 55-2011《普通混凝土配合比设计规程》</p>';
+  html += '<p>(6) JTG/T 3310-2019《公路工程混凝土结构耐久性设计规范》</p>';
+
+  // ===== 表1：技术要求 =====
+  html += '<p><strong>表1 相关技术要求</strong></p>';
+  html += '<table class="rpt-table"><tr><td style="width:20%">项目</td><td>要求</td></tr>'+
+    '<tr><td>水泥</td><td>符合现行GB 175-2023规范标准要求。</td></tr>'+
+    (m.admixtures.some(a=>a.type==='粉煤灰')?'<tr><td>粉煤灰</td><td>符合现行GB/T1596-2017规范标准要求。</td></tr>':'')+
+    '<tr><td>细集料</td><td>符合JTG/T 3650-2020规范要求。</td></tr>'+
+    '<tr><td>粗集料</td><td>符合JTG/T 3650-2020规范要求，其最大粒径不得超过结构最小尺寸的1/4和钢筋最小净距的3/4。</td></tr>'+
+    (m.additives.length>0?'<tr><td>'+m.additives[0].type+'</td><td>符合GB 8076-2008规范要求。</td></tr>':'')+
+    '<tr><td>水</td><td>符合JGJ 63-2006规范标准要求，宜采用饮用水。</td></tr>'+
+    '<tr><td>δ取值</td><td>δ≤C20时δ取4，C25～C45时δ取5，C50～C55时δ取6</td></tr>'+
+    '<tr><td>坍落度</td><td>根据施工需求，设计为'+slumpText+'</td></tr></table>';
+
+  // ===== 三、原材料技术指标 =====
+  html += '<p><strong>三、所用原材料技术指标</strong></p>';
+
+  if (mat.cement.factory) {
+    html += '<p>1、水泥：采用'+esc(mat.cement.factory)+esc(mat.cement.spec)+'水泥，各项性能指标见下表：</p>';
+    html += '<table class="rpt-table" ><tr><td>名称</td><td>初凝(min)</td><td>终凝(min)</td><td>密度(g/cm³)</td><td>安定性</td><td>3d抗折(MPa)</td><td>28d抗折(MPa)</td><td>3d抗压(MPa)</td><td>28d抗压(MPa)</td></tr>'+
+      '<tr><td>水泥</td><td>'+(mat.cement.initSet||'')+'</td><td>'+(mat.cement.finalSet||'')+'</td><td>'+(mat.cement.density||'')+'</td><td>'+(mat.cement.stability||'')+'</td><td>'+(mat.cement.flex3d||'')+'</td><td>'+(mat.cement.flex28d||'')+'</td><td>'+(mat.cement.comp3d||'')+'</td><td>'+(mat.cement.comp28d||'')+'</td></tr></table>';
+  }
+
+  if (mat.sand.factory) {
+    html += '<p>2、机制砂：采用'+esc(mat.sand.factory)+'机制砂各项性能指标见下表：</p>';
+    html += '<table class="rpt-table" ><tr><td>名称</td><td>堆积密度</td><td>表观密度</td><td>亚甲蓝值(%)</td><td>空隙率(%)</td><td>压碎值(%)</td><td>石粉含量(%)</td><td>泥块含量(%)</td><td>细度模数</td></tr>'+
+      '<tr><td>机制砂</td><td>'+(mat.sand.bulkDensity||'')+'</td><td>'+(mat.sand.appDensity||'')+'</td><td>'+(mat.sand.mbValue||'')+'</td><td>'+(mat.sand.voidRatio||'')+'</td><td>'+(mat.sand.crushValue||'')+'</td><td>'+(mat.sand.powderContent||'')+'</td><td>'+(mat.sand.mudContent||'')+'</td><td>'+(mat.sand.finenessMod||'')+'</td></tr></table>';
+  }
+
+  if (mat.gravels.factory) {
+    const g1s = mat.gravels.g1_spec || m.gravels[0].spec;
+    const g2s = mat.gravels.g2_spec || m.gravels[1].spec;
+    const g3s = mat.gravels.g3_spec || (m.gravels[2]?m.gravels[2].spec:'');
+    const ratioText = mat.gravels.ratio || (gravelCount>=2?m.gravels.map(g=>((parseFloat(g.amount)/gravelTotal*100).toFixed(0))).join(':'):'');
+    const gradeText = gravelCount>=3 ? (g1s+'、'+g2s+'、'+g3s+'三种') : (g1s+'、'+g2s+'两种');
+    html += '<p>3、碎石：采用'+esc(mat.gravels.factory)+'的'+gradeText+'规格碎石掺配比例为'+ratioText+'，各项性能指标见下表：</p>';
+    html += '<table class="rpt-table" ><tr><td>名称</td><td>堆积密度</td><td>表观密度</td><td>空隙率(%)</td><td>含泥量(%)</td><td>泥块含量(%)</td><td>压碎值(%)</td><td>针片状含量(%)</td></tr>'+
+      '<tr><td>碎石</td><td>'+(mat.gravels.synthetic.bulkDensity||'')+'</td><td>'+(mat.gravels.synthetic.appDensity||'')+'</td><td>'+(mat.gravels.synthetic.voidRatio||'')+'</td><td>'+(mat.gravels.synthetic.mudContent||'')+'</td><td>'+(mat.gravels.synthetic.mudLump||'')+'</td><td>'+(mat.gravels.synthetic.crushValue||'')+'</td><td>'+(mat.gravels.synthetic.needleFlake||'')+'</td></tr></table>';
+  }
+
+  if (mat.water.source) {
+    html += '<p>4、水：采用'+esc(mat.water.source)+'，外委检测结果详见附件。</p>';
+  }
+
+  let itemNum = 5;
+  m.additives.forEach((add,i)=>{
+    const item = (mat.additiveItems&&mat.additiveItems[i])||{};
+    if (item.factory) {
+      html += '<p>'+itemNum+'、'+add.type+'：采用'+esc(item.factory)+esc(item.spec)+add.type+'，掺量为'+(add.dosage||'')+'%，外委检测结果详见附件。</p>'; itemNum++;
+    }
+  });
+  m.admixtures.forEach((adm,i)=>{
+    const item = (mat.admixtureItems&&mat.admixtureItems[i])||{};
+    if (item.factory) {
+      html += '<p>'+(itemNum++)+'、'+adm.type+'：采用'+esc(item.factory)+esc(item.spec)+adm.type+'，外委检测结果详见附件。</p>';
+    }
+  });
+  // ===== 四、配合比设计计算 =====
+  html += '<p><strong>四、'+fullType+'配合比设计计算及试配成果</strong></p>';
+
+  const gradeNum = parseInt(grade.replace('C','')) || 30;
+  const sigma = SIGMA_MAP[grade] || 5;
+  const fcuo = gradeNum + 1.645 * sigma;
+
+  html += '<p><strong>（一）、确定试配强度</strong></p>';
+  html += '<p>根据《普通混凝土配合比设计规程》JGJ 55-2011，混凝土的试配强度按下式计算：</p>';
+  html += '<p>f<sub>cu.o</sub>≥f<sub>cu,k</sub>+1.645δ</p>';
+  html += '<p>根据JGJ 55-2011要求'+grade+'混凝土δ取'+sigma+'MPa 则：</p>';
+  html += '<p>f<sub>cu.o</sub>='+gradeNum+'+1.645×'+sigma+'='+fcuo.toFixed(1)+'MPa</p>';
+
+  const cementStrength = parseFloat(mat.cement.comp28d) || 48.6;
+  const flyashAdm = m.admixtures.find(a=>a.type==='粉煤灰');
+  const flyashPct = flyashAdm ? (parseFloat(flyashAdm.amount)||0)/gelTotal : 0;
+  const gammaF = flyashPct <= 0 ? 1 : (flyashPct <= 0.10 ? 0.95 : (flyashPct <= 0.20 ? 0.85 : (flyashPct <= 0.30 ? 0.75 : 0.65)));
+  const fb = gammaF * cementStrength;
+  const wb_calc = 0.53 * fb / (fcuo + 0.53 * 0.20 * fb);
+
+  html += '<p><strong>（二）、计算水胶比（W/B）</strong></p>';
+  html += '<p>水泥强度'+cementStrength+'MPa；根据《公路桥涵施工技术规范》要求，本配比取粉煤灰'+(flyashPct*100).toFixed(0)+'%进行掺配。</p>';
+  html += '<p>胶凝材料抗压强度f<sub>b</sub>=γ<sub>f</sub>f<sub>ce</sub>='+gammaF+'×'+cementStrength+'='+fb.toFixed(1)+'MPa。</p>';
+  html += '<p>采用碎石取α<sub>a</sub>=0.53，α<sub>b</sub>=0.20，W/B=α<sub>a</sub>f<sub>b</sub>/(f<sub>cu.o</sub>+α<sub>a</sub>α<sub>b</sub>f<sub>b</sub>)=0.53×'+fb.toFixed(1)+'/('+fcuo.toFixed(1)+'+0.53×0.20×'+fb.toFixed(1)+')='+wb_calc.toFixed(2)+'，按经验取水胶比W/B='+wbRatio.toFixed(2)+'。</p>';
+
+  html += '<p><strong>（三）、计算1m³混凝土各项材料用量</strong></p>';
+
+  const wrRate = m.additives.length>0 && mat.additiveItems && mat.additiveItems[0] ? (parseFloat(mat.additiveItems[0].waterReduce)||27) : 27;
+  const tableWater = Math.round(waterAmt / (1 - wrRate/100));
+  html += '<p>（1）确定单位用水量：碎石最大粒径20mm，塌落度'+slumpText+'，查表取用水量'+tableWater+'kg/m³，掺入高效减水剂可减少单位用水量'+wrRate+'%，计算出单位用水量：m<sub>wo</sub>='+tableWater+'×(1-'+wrRate+'%)='+waterAmt+'kg</p>';
+  html += '<p>（2）确定1m³混凝土中单位胶凝材料用量：m<sub>bO</sub>=m<sub>wo</sub>/(W/B)='+waterAmt+'/'+wbRatio.toFixed(2)+'='+gelTotal+'kg/m³</p>';
+
+  let seq = 3;
+  m.additives.forEach((add,i)=>{
+    if (add.dosage) {
+      const label = m.additives.length>1 ? (add.type+(i+1)) : add.type;
+      html += '<p>（'+(seq++)+'）确定1m³混凝土中'+label+'用量：'+gelTotal+'×'+add.dosage+'%='+parseFloat(add.amount).toFixed(2)+'kg/m³</p>';
+    }
+  });
+  m.admixtures.forEach(adm=>{
+    const pct = ((parseFloat(adm.amount)||0)/gelTotal*100).toFixed(0);
+    html += '<p>（'+(seq++)+'）采用内掺'+pct+'%'+adm.type+'，确定'+adm.type+'用量：m<sub>fo</sub>=m<sub>bO</sub>×'+pct+'%='+gelTotal+'×'+pct+'%='+parseFloat(adm.amount).toFixed(0)+'kg/m³</p>';
+  });
+  html += '<p>确定水泥用量：m<sub>bO</sub>-掺合料总量='+gelTotal+'-'+admixTotal+'='+cementAmt+'kg/m³</p>';
+
+  m.otherAdds.forEach(oa=>{ html += '<p>（'+(seq++)+'）确定1m³混凝土中'+(oa.name||'其他添加料')+'用量：'+parseFloat(oa.amount||0).toFixed(0)+'kg/m³</p>'; });
+  html += '<p>（'+(seq++)+'）选定砂率：依据《普通混凝土配合比设计规程》查表取砂率 β<sub>s</sub>='+sandRate+'%。</p>';
+
+  const sandStoneTotal = density - waterAmt - (cementAmt + admixTotal) - otherTotal;
+  const sandCalc = Math.round(sandStoneTotal * parseFloat(sandRate) / 100);
+  const gravelCalc = Math.round(sandStoneTotal * (100 - parseFloat(sandRate)) / 100);
+
+  html += '<p>（'+(seq++)+'）计算1m³混凝土中砂、石用量：采用质量法计算，假定混凝土容量为'+density+'kg/m³：</p>';
+  html += '<p>m<sub>cp</sub>=m<sub>wo</sub>+m<sub>so</sub>+m<sub>bo</sub>+m<sub>go</sub>&nbsp;&nbsp;&nbsp;&nbsp;β<sub>s</sub>=m<sub>so</sub>/(m<sub>so</sub>+m<sub>go</sub>)×100%</p>';
+  html += '<p>计算得：砂m<sub>so</sub>='+sandCalc+'kg/m³，石m<sub>go</sub>='+gravelCalc+'kg/m³</p>';
+
+  if (gravelCount >= 2) {
+    const ratios = m.gravels.map(g=>((parseFloat(g.amount)/gravelTotal*100).toFixed(0))+'%').join('：');
+    html += '<p>碎石按G1'+(gravelCount>=3?'：G2：G3':'：G2')+'='+ratios+'求得，'+
+      m.gravels.map((g,i)=>'G'+(i+1)+'为'+parseFloat(g.amount).toFixed(0)+'kg/m³').join('，')+'。</p>';
+  }
+
+  const mixDesc = m.admixtures.map(a=>a.type).join('：');
+  html += '<p>计算初步配合比为：水泥：'+mixDesc+'：水：砂：'+m.gravels.map((g,i)=>'G'+(i+1)).join('：')+
+    (m.additives.length>0?'：'+m.additives.map(a=>a.type).join('：'):'')+
+    '='+cementAmt+':'+m.admixtures.map(a=>parseFloat(a.amount).toFixed(0)).join(':')+':'+waterAmt+':'+sandAmt+':'+
+    m.gravels.map(g=>parseFloat(g.amount).toFixed(0)).join(':')+
+    (m.additives.length>0?':'+m.additives.map(a=>parseFloat(a.amount).toFixed(2)).join(':'):'')+'</p>';
+
+  // ===== 试拌调整 =====
+  html += '<p><strong>（四）、试拌调整、确定基准配合比</strong></p>';
+  const baseTrial = t.data[0]||{};
+  html += '<p>用初步配合比进行试拌25L，实测塌落度为'+(baseTrial.slump||'')+'mm，混凝土粘聚性、保水性、流动性良好，满足配合比设计要求，实测容重为'+(baseTrial.density||'')+'kg/m³。</p>';
+  html += '<p>确定基准配合比为上述初步配合比。</p>';
+
+  // ===== 成型试件 =====
+  html += '<p><strong>（五）、成型试件</strong></p>';
+  html += '<p>成型时采用不变水量法，另外两个配合比的水胶比较基准配合比分别增加和减少0.05，砂率按递增1%、递减1%进行试配，记录见表3：</p>';
+  html += '<p style="text-align:center">表3 混凝土配合比室内试拌成型试件成果表</p>';
+
+  // 表3
+  const t3Headers = ['水胶比','砂率(%)','水泥(kg)','砂(kg)'];
+  m.gravels.forEach((g,i)=>t3Headers.push('碎石'+(i+1)+'('+g.spec+')'));
+  t3Headers.push('水(kg)');
+  m.admixtures.forEach(a=>t3Headers.push(a.type));
+  m.additives.forEach(a=>t3Headers.push(a.type));
+  m.otherAdds.forEach(a=>t3Headers.push(a.name||'其他'));
+  t3Headers.push('坍落度(mm)','实测容重(kg/m³)');
+
+  html += '<table class="rpt-table" ><tr>';
+  t3Headers.forEach(h=>html+='<td>'+h+'</td>');
+  html += '</tr>';
+
+  t.data.forEach((row,i)=>{
+    if (!row.wb && row.wb !== 0) return;
+    let rowWb = row.wb || wbRatio;
+    let adj = 0;
+    if (i === 1) adj = 0.05;
+    else if (i === 2) adj = -0.05;
+    if (!row.wb) rowWb = parseFloat((wbRatio + adj).toFixed(2));
+
+    let t3Water = waterAmt;
+    let t3Gel = rowWb > 0 ? t3Water / rowWb : gelTotal;
+    let t3AdmixTotal = 0, t3AdmixVals = [];
+    m.admixtures.forEach(a=>{
+      let origPct = gelTotal>0 ? (parseFloat(a.amount)||0)/gelTotal : 0;
+      let v = t3Gel * origPct;
+      t3AdmixVals.push(Math.round(v));
+      t3AdmixTotal += v;
+    });
+    let t3Cement = Math.round(t3Gel - t3AdmixTotal);
+    let srAdj = i===0?0:(i===1?1:-1);
+    let t3SandRate = parseFloat(sandRate) + srAdj;
+    let t3Density = density;
+    let t3Other = m.otherAdds.reduce((s,a)=>s+(parseFloat(a.amount)||0),0);
+    let t3SandStone = t3Density - Math.round(t3Gel) - t3Water - t3Other;
+    let t3Sand = Math.round(t3SandStone * t3SandRate / 100);
+    let t3Stone = Math.round(t3SandStone - t3Sand);
+    let t3GravelVals = [];
+    m.gravels.forEach(g=>{
+      let prop = gravelTotal>0 ? (parseFloat(g.amount)||0)/gravelTotal : 0;
+      t3GravelVals.push(Math.round(t3Stone * prop));
+    });
+
+    html += '<tr><td>'+rowWb+'</td><td>'+t3SandRate+'</td><td>'+t3Cement+'</td><td>'+t3Sand+'</td>';
+    t3GravelVals.forEach(v=>html+='<td>'+v+'</td>');
+    html += '<td>'+t3Water+'</td>';
+    t3AdmixVals.forEach(v=>html+='<td>'+v+'</td>');
+    m.additives.forEach(a=>{ let t3a = t3Gel * (parseFloat(a.dosage)||0) / 100; html+='<td>'+t3a.toFixed(2)+'</td>'; });
+    m.otherAdds.forEach(a=>html+='<td>'+(parseFloat(a.amount)||0).toFixed(0)+'</td>');
+    html += '<td>'+(row.slump||'')+'</td><td>'+(row.density||'')+'</td></tr>';
+  });
+  html += '</table>';
+
+  // 表4：强度
+  html += '<p style="text-align:center;margin-top:16px">表4 混凝土强度成果表</p>';
+  html += '<table class="rpt-table" style="font-size:12px"><tr><td>水胶比</td><td>7天抗压强度(MPa)</td><td>28天抗压强度(MPa)</td></tr>';
+  t.data.forEach(row=>{ html += '<tr><td>'+row.wb+'</td><td>'+(row.str7d||'')+'</td><td>'+(row.str28d||'')+'</td></tr>'; });
+  html += '</table>';
+
+  // ===== 理论配合比 =====
+  html += '<p><strong>（六）、确定理论配合比</strong></p>';
+  html += '<p>根据混凝土试拌的工作性及28d试验强度，选择'+fullType+'理论配合比见表5：</p>';
+  html += '<p style="text-align:center">表5 选定'+fullType+'配合比</p>';
+
+  const t5Headers = [], t5Values = [];
+  t5Headers.push('水泥'); t5Values.push(cementAmt);
+  m.admixtures.forEach(a=>{ t5Headers.push(a.type); t5Values.push(parseFloat(a.amount).toFixed(0)); });
+  t5Headers.push('砂'); t5Values.push(sandAmt);
+  m.gravels.forEach((g,i)=>{ t5Headers.push('碎石'+(i+1)+'('+g.spec+')'); t5Values.push(parseFloat(g.amount).toFixed(0)); });
+  t5Headers.push('水'); t5Values.push(waterAmt);
+  m.additives.forEach(a=>{ t5Headers.push(a.type); t5Values.push(parseFloat(a.amount).toFixed(2)) });
+  m.otherAdds.forEach(a=>{ t5Headers.push(a.name||'其他'); t5Values.push(parseFloat(a.amount||0).toFixed(0)); });
+
+  html += '<table class="rpt-table" style="font-size:12px"><tr>';
+  t5Headers.forEach(h=>html+='<td>'+h+'</td>');
+  html += '</tr><tr>';
+  t5Values.forEach(v=>html+='<td>'+v+'</td>');
+  html += '</tr></table>';
+  // ===== 氯离子和碱含量 =====
+  html += '<p><strong>（七）、氯离子和碱含量计算验证</strong></p>';
+  const totalRows = 3 + m.admixtures.length + m.additives.length + m.otherAdds.length;
+
+  // 计算每种材料的碱含量和氯离子含量
+  let totalAlk = 0, totalCl = 0;
+  const alkRows = [], clRows = [];
+
+  // 水：单位mg/L，需换算
+  const wClVal = parseFloat(mat.water.cl) || 63.43;
+  const wAlkVal = parseFloat(mat.water.alkali) || 21.4;
+  const waterAlk = wAlkVal * waterAmt / 1000000;
+  const waterCl = wClVal * waterAmt / 1000000;
+  totalAlk += waterAlk;
+  totalCl += waterCl;
+
+  // 水泥
+  const cCl = parseFloat(mat.cement.cl) || 0.032;
+  const cAlk = parseFloat(mat.cement.alkali) || 0.57;
+  const cementAlk = cAlk / 100 * cementAmt;
+  const cementCl = cCl / 100 * cementAmt;
+  totalAlk += cementAlk;
+  totalCl += cementCl;
+
+  html += '<table class="rpt-table" ><tr><td>材料名称</td><td>Cl⁻含量(%)</td><td>碱含量(%)</td><td>配比用量(kg/m³)</td><td>1m³砼总碱含量(kg)</td><td>1m³砼总Cl⁻含量(kg)</td><td>备注</td></tr>';
+  html += '<tr><td>水</td><td>'+wClVal+'mg/L</td><td>'+wAlkVal+'mg/L</td><td>'+waterAmt+'</td><td>'+waterAlk.toFixed(5)+'</td><td>'+waterCl.toFixed(6)+'</td><td></td></tr>';
+  html += '<tr><td>水泥</td><td>'+cCl+'</td><td>'+cAlk+'</td><td>'+cementAmt+'</td><td>'+cementAlk.toFixed(5)+'</td><td>'+cementCl.toFixed(6)+'</td><td></td></tr>';
+
+  // 掺合料
+  m.admixtures.forEach((adm,i)=>{
+    const item = (mat.admixtureItems&&mat.admixtureItems[i])||{};
+    const aCl = parseFloat(item.cl) || 0;
+    const aAlk = parseFloat(item.alkali) || 0;
+    const admAlk = aAlk / 100 * parseFloat(adm.amount);
+    const admCl = aCl / 100 * parseFloat(adm.amount);
+    totalAlk += admAlk;
+    totalCl += admCl;
+    html += '<tr><td>'+adm.type+'</td><td>'+(item.cl||'0')+'</td><td>'+(item.alkali||'0')+'</td><td>'+parseFloat(adm.amount).toFixed(0)+'</td><td>'+admAlk.toFixed(5)+'</td><td>'+admCl.toFixed(6)+'</td><td></td></tr>';
+  });
+
+  html += '<tr><td>机制砂</td><td>0</td><td>0</td><td>'+sandAmt+'</td><td>0</td><td>0</td><td rowspan="2">粗、细集料碱活性试验合格</td></tr>';
+  html += '<tr><td>碎石</td><td>0</td><td>0</td><td>'+gravelTotal+'</td><td>0</td><td>0</td></tr>';
+
+  // 外加剂
+  m.additives.forEach((add,i)=>{
+    const item = (mat.additiveItems&&mat.additiveItems[i])||{};
+    const xCl = parseFloat(item.cl) || 0;
+    const xAlk = parseFloat(item.alkali) || 0;
+    const addAlk = xAlk / 100 * parseFloat(add.amount);
+    const addCl = xCl / 100 * parseFloat(add.amount);
+    totalAlk += addAlk;
+    totalCl += addCl;
+    html += '<tr><td>'+add.type+'</td><td>'+(item.cl||'0')+'</td><td>'+(item.alkali||'0')+'</td><td>'+parseFloat(add.amount).toFixed(2)+'</td><td>'+addAlk.toFixed(5)+'</td><td>'+addCl.toFixed(6)+'</td><td></td></tr>';
+  });
+
+  // 总Cl⁻含量百分比 = 总Cl / 设计容重 * 100
+  const clPercent = totalCl / density * 100;
+
+  html += '<tr style="font-weight:bold"><td>合计</td><td></td><td></td><td></td><td>'+totalAlk.toFixed(4)+'</td><td>'+clPercent.toFixed(6)+'%</td><td></td></tr>';
+  html += '</table>';
+  html += '<p>注：总碱含量='+totalAlk.toFixed(4)+'kg/m³；总Cl⁻含量占胶凝材料百分比='+clPercent.toFixed(4)+'%。</p>';html += '<p><strong>（八）、说明</strong></p>';
+  html += '<p>（1）本配合比骨料以干燥状态为基准；</p>';
+  html += '<p>（2）现场施工时应根据砂、碎石含水率计算施工配合比。</p>';
+  html += '<p><strong>附件：</strong></p>';
+  html += '<p>（1）混凝土配合比试验检测报告；</p>';
+  html += '<p>（2）各类原材料自检试验检测报告；</p>';
+  html += '<p>（3）各类原材料外委试验检测报告；</p>';
+  html += '<p>（4）各类原材料质保书；</p>';
+
+  // ===== 审批表 =====
+  html += '<div class="report-page" style="page-break-before:always">'+buildApprovalForm()+'</div>';
+  // ===== 封面（末页） =====
+  html += '<div class="report-page" style="page-break-before:always"><div style="text-align:center;padding-top:20mm;min-height:240mm">'+
+    '<p style="font-family:宋体,SimSun;font-size:22pt">'+esc(b.projectName)+'</p>'+
+    '<p style="font-size:24pt">&nbsp;</p>'+
+    '<p style="font-size:24pt">&nbsp;</p>'+
+    '<p style="font-family:宋体,SimSun;font-size:26pt;font-weight:bold">'+fullType+'配合比设计书</p>'+
+    '<p style="font-size:24pt">&nbsp;</p>'+
+    '<p style="font-size:24pt">&nbsp;</p>'+
+    '<p style="font-family:宋体,SimSun;font-size:24pt">设计：<span style="display:inline-block;width:3em"></span>'+esc(b.designer)+'</p>'+
+    '<p style="font-size:24pt">&nbsp;</p>'+
+    '<p style="font-size:24pt">&nbsp;</p>'+
+    '<p style="font-family:宋体,SimSun;font-size:24pt">复核：<span style="display:inline-block;width:3em"></span>'+esc(b.reviewer)+'</p>'+
+    '<p style="font-size:24pt">&nbsp;</p>'+
+    '<p style="font-size:24pt">&nbsp;</p>'+
+    '<p style="font-family:宋体,SimSun;font-size:24pt">审核：<span style="display:inline-block;width:3em"></span>'+esc(b.auditor)+'</p>'+
+    '<p style="font-size:24pt">&nbsp;</p>'+
+    '<p style="font-size:24pt">&nbsp;</p>'+
+    '<p style="font-family:宋体,SimSun;font-size:18pt">'+esc(b.labName)+'</p>'+
+    '<p style="font-size:24pt">&nbsp;</p>'+
+    '<p style="font-size:24pt">&nbsp;</p>'+
+    '<p style="font-family:宋体,SimSun;font-size:24pt">'+(yearMonth||'二〇二五年一月')+'</p></div></div>';
+    html += '</div></div>'; // close report-page and report-container
+  return html;
+}
+
+// ==================== 审批表 ====================
+function buildApprovalForm() {
+  const b = appData.basic, m = appData.mix, mat = appData.material;
+  const cementAmt = parseFloat(m.cement) || 0, waterAmt = parseFloat(m.water) || 0;
+  const sandAmt = parseFloat(m.sand) || 0;
+  const admixTotal = m.admixtures.reduce((s,a)=>s+(parseFloat(a.amount)||0),0);
+  const gelTotal = cementAmt + admixTotal;
+  const gravelTotal = m.gravels.reduce((s,g)=>s+(parseFloat(g.amount)||0),0);
+  const grade = m.grade || 'C30', ctype = m.concreteType || '普通混凝土';
+  const reportNo = m.reportNo || '';
+  const usageText = getUsageText();
+
+  let html = '<div class="approval-title" style="text-align:center;margin:10px 0 16px">配合比标准试验审批表</div>';
+  html += '<table class="rpt-table">';
+
+  html += '<tr><td style="width:12%">试验室名称：</td><td colspan="4" style="text-align:left">'+esc(b.labName)+'</td><td style="width:8%">报验单编号：</td><td>'+esc(reportNo)+'</td></tr>';
+  html += '<tr><td>工程名称</td><td colspan="4" style="text-align:left">'+esc(b.engName||b.projectName)+'</td><td>合同号</td><td>/</td></tr>';
+  html += '<tr><td colspan="7" style="text-align:left">致（总监理工程师）</td></tr>';
+  html += '<tr><td colspan="7" style="text-align:left;padding:8px">'+grade+ctype+'配合比标准试验经自检试验符合设计、标准及规范要求，报请验证并予以批准使用。</td></tr>';
+  html += '<tr><td colspan="7" style="text-align:left">附件：1、配合比试验报告（含原材料报告）；<br>2、监理试验室验证报告（含原材料报告）。</td></tr>';
+  html += '<tr><td colspan="7" style="font-weight:bold;font-size:14px">原材料及配合比情况</td></tr>';
+  html += '<tr><td rowspan="2">序号</td><td colspan="4">原材料情况</td><td colspan="2">配合比情况</td></tr>';
+  html += '<tr><td>材料名称</td><td>材料规格</td><td>材料产地/厂家</td><td>材料试验报告编号</td><td>每方用量(kg)</td><td>质量比</td></tr>';
+
+  const materials = [];
+  let seq = 0;
+  const cmRpt = [mat.cement.selfReport, mat.cement.extReport].filter(Boolean).join('、');
+  const cementRatio = gelTotal>0?(cementAmt/gelTotal).toFixed(2):'1.00';
+  materials.push({seq:++seq,name:'水泥',spec:mat.cement.spec||'P·O 42.5',origin:mat.cement.factory,report:cmRpt,amount:cementAmt,ratio:cementRatio});
+
+  m.admixtures.forEach((adm,i)=>{
+    const item = (mat.admixtureItems&&mat.admixtureItems[i])||{};
+    const ratio = gelTotal>0?(parseFloat(adm.amount)/gelTotal).toFixed(2):'';
+    materials.push({seq:++seq,name:adm.type,spec:item.spec||'',origin:item.factory,report:item.extReport||'',amount:parseFloat(adm.amount).toFixed(0),ratio:ratio});
+  });
+
+  m.gravels.forEach((g,i)=>{
+    const ratio = gelTotal>0?(parseFloat(g.amount)/gelTotal).toFixed(2):'';
+    const reports = [mat.gravels.synthetic.selfReport, mat.gravels.synthetic.extReport].filter(Boolean).join('、');
+    let spec = g.spec;
+    if (i===0 && mat.gravels.g1_spec) spec = mat.gravels.g1_spec;
+    if (i===1 && mat.gravels.g2_spec) spec = mat.gravels.g2_spec;
+    if (i===2 && mat.gravels.g3_spec) spec = mat.gravels.g3_spec;
+    materials.push({seq:++seq,name:'碎石'+(i+1)+'('+g.spec+')',spec:spec,origin:mat.gravels.factory,report:reports,amount:parseFloat(g.amount).toFixed(0),ratio:ratio});
+  });
+
+  materials.push({seq:++seq,name:'砂',spec:mat.sand.spec||'0-5mm',origin:mat.sand.factory,report:[mat.sand.selfReport,mat.sand.extReport].filter(Boolean).join('、'),amount:sandAmt,ratio:gelTotal>0?(sandAmt/gelTotal).toFixed(2):''});
+  materials.push({seq:++seq,name:'水',spec:'/',origin:mat.water.source,report:mat.water.extReport||'',amount:waterAmt,ratio:gelTotal>0?(waterAmt/gelTotal).toFixed(2):''});
+
+  m.additives.forEach((add,i)=>{
+    const item = (mat.additiveItems&&mat.additiveItems[i])||{};
+    const ratio = gelTotal>0?(parseFloat(add.amount)/gelTotal).toFixed(3):'';
+    materials.push({seq:++seq,name:add.type,spec:item.spec||'',origin:item.factory,report:item.extReport||'',amount:parseFloat(add.amount).toFixed(2),ratio:ratio});
+  });
+
+  m.otherAdds.forEach((oa,i)=>{
+    const item = (mat.otherAddItems&&mat.otherAddItems[i])||{};
+    const ratio = gelTotal>0?(parseFloat(oa.amount)/gelTotal).toFixed(3):'';
+    materials.push({seq:++seq,name:oa.name||'其他',spec:item.spec||'',origin:item.factory||'',report:'',amount:parseFloat(oa.amount||0).toFixed(0),ratio:ratio});
+  });
+
+  materials.forEach(row=>{
+    html += '<tr><td>'+row.seq+'</td><td>'+row.name+'</td><td>'+row.spec+'</td><td >'+row.origin+'</td><td >'+row.report+'</td><td>'+row.amount+'</td><td>'+row.ratio+'</td></tr>';
+  });
+
+  html += '<tr><td colspan="4" style="font-weight:bold">承包人自检试验情况</td><td colspan="3" style="font-weight:bold">监理试验室验证情况</td></tr>';
+  html += '<tr><td colspan="2">配合比种类</td><td colspan="2">'+ctype+'</td><td colspan="1">配合比种类</td><td colspan="2"></td></tr>';
+  html += '<tr><td colspan="2">强度等级</td><td colspan="2">'+grade+'</td><td colspan="1">强度等级</td><td colspan="2"></td></tr>';
+  html += '<tr><td colspan="2">用途</td><td colspan="2">'+usageText+'</td><td colspan="1">用途</td><td colspan="2"></td></tr>';
+  html += '<tr><td colspan="2">试验结果</td><td colspan="2">符合</td><td colspan="1">试验结果</td><td colspan="2"></td></tr>';
+  html += '<tr><td colspan="2">试验人</td><td colspan="2">'+esc(b.tester)+'</td><td colspan="1">试验人</td><td colspan="2"></td></tr>';
+  html += '<tr><td colspan="2">试验日期</td><td colspan="2">'+b.testStartDate+'～'+b.testEndDate+'</td><td colspan="1">试验日期</td><td colspan="2"></td></tr>';
+  html += '<tr><td colspan="2">报告编号</td><td colspan="2">'+esc(reportNo)+'</td><td colspan="1">报告编号</td><td colspan="2"></td></tr>';
+
+  html += '<tr><td colspan="4" style="font-weight:bold;height:240px;text-align:left;vertical-align:top">承包人意见：<br><br><br><br><br><br><br><br><br><span style="float:right">签章：&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;日期：&nbsp;&nbsp;&nbsp;&nbsp;年&nbsp;&nbsp;&nbsp;&nbsp;月&nbsp;&nbsp;&nbsp;&nbsp;日</span></td>';
+  html += '<td colspan="3" style="font-weight:bold;text-align:left;vertical-align:top;height:240px">总监理工程师意见：<br><br><br><br><br><br><br><br><br><span style="float:right">签章：&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;日期：&nbsp;&nbsp;&nbsp;&nbsp;年&nbsp;&nbsp;&nbsp;&nbsp;月&nbsp;&nbsp;&nbsp;&nbsp;日</span></td></tr>';
+  html += '</table>';
+  return html;
+}
+// ==================== 预览/导出/保存 ====================
+function previewReport() {
+  syncMaterialItems();
+  const reportHtml = buildReport();
+  document.getElementById('reportContent').innerHTML = '<button class="ov-close" onclick="closeReport()">×</button>'+reportHtml;
+  document.getElementById('reportOverlay').classList.add('show');
+}
+
+function closeReport() {
+  document.getElementById('reportOverlay').classList.remove('show');
+}
+
+function exportWord() {
+  syncMaterialItems();
+  const reportHtml = buildReport();
+  const fullHtml = '<!DOCTYPE html><html><head><meta charset="UTF-8"><style>body{font-family:"仿宋","FangSong","宋体","SimSun",serif;font-size:14pt;line-height:1.6;color:#000}.report-container{max-width:210mm;margin:0 auto;padding:8mm}.report-page{page-break-before:always;padding:3mm}.report-page:first-child{page-break-before:auto}.rpt-table{width:100%;border-collapse:collapse;font-size:9pt;margin:10px auto}.rpt-table td,.rpt-table th{border:1px solid #000;padding:4px 6px;text-align:center;vertical-align:middle}.rpt-table th{background:#f0f0f0}.rpt-table td{font-size:9pt}.rpt-table th{font-size:9pt;font-weight:bold;background:#f5f5f5}h3{text-align:center;font-size:15pt;margin:10px 0}p{margin:6px 0;font-size:12pt}@page{size:A4;margin:15mm}div[style*="text-align:center"]{text-align:center!important}.cover-title{font-size:38pt!important;font-weight:bold}.cover-sub{font-size:20pt!important}.cover-info{font-size:16pt!important;line-height:3}.approval-title{font-size:16pt!important;font-weight:bold}</style></head><body>'+reportHtml+'</body></html>';
+
+  const grade = appData.mix.grade || 'C30';
+  const ctype = appData.mix.concreteType || '普通混凝土';
+  const fileName = grade + ctype + '配合比设计书.docx';
+  
+  const converted = htmlDocx.asBlob(fullHtml, {
+    orientation: 'portrait',
+    margins: { top: 1440, right: 1440, bottom: 1440, left: 1440 }
+  });
+  
+  const url = URL.createObjectURL(converted);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = fileName;
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+  showToast('✅ Word文档(.docx)已导出');
+}
+
+function saveData() {
+  syncMaterialItems();
+  localStorage.setItem('pbj_data_v2', JSON.stringify(appData));
+  showToast('💾 数据已保存');
+}
+
+function loadData() {
+  const saved = localStorage.getItem('pbj_data_v2');
+  if (!saved) { showToast('⚠️ 没有已保存的数据'); return; }
+  try {
+    appData = deepMerge(JSON.parse(JSON.stringify(defaultData)), JSON.parse(saved));
+    syncMaterialItems();
+    renderAll();
+    showToast('📂 数据已加载');
+  } catch(e) { showToast('❌ 数据加载失败'); }
+}
+
+function resetAll() {
+  if (!confirm('确定要重置所有数据吗？此操作不可恢复！')) return;
+  appData = JSON.parse(JSON.stringify(defaultData));
+  localStorage.removeItem('pbj_data_v2');
+  syncMaterialItems();
+  renderAll();
+  showToast('🔄 数据已重置');
+}
+
+function showToast(msg) {
+  const toast = document.getElementById('toast');
+  toast.textContent = msg;
+  toast.classList.add('show');
+  setTimeout(()=>toast.classList.remove('show'), 2000);
+}
+
+// ==================== 标签切换 ====================
+function switchTab(name) {
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+  const te = document.querySelector('.tab[data-tab="'+name+'"]');
+  if (te) te.classList.add('active');
+  renderAll();
+}
+
+// ==================== 初始化 ====================
+document.addEventListener('DOMContentLoaded', ()=>{
+  initData();
+  renderAll();
+
+  document.getElementById('tabs').addEventListener('click', (e)=>{
+    if (e.target.classList.contains('tab')) {
+      switchTab(e.target.dataset.tab);
+    }
+  });
+
+  document.getElementById('reportOverlay').addEventListener('click', (e)=>{
+    if (e.target === document.getElementById('reportOverlay')) closeReport();
+  });
+});
+</script>
+
+<!-- mix-book-ux-v3 -->
+<style>@media(min-width:1000px){.main{max-width:1180px;padding:24px}.hdr{padding:18px max(24px,calc((100vw - 1180px)/2))}.hdr h1{font-size:22px}.tabs{justify-content:center;top:69px}.card{padding:26px 30px;border:1px solid #dce5eb;border-radius:14px;box-shadow:0 6px 20px #17415c0a}.card h3{font-size:19px}.fg label{font-size:14px}.fg input,.fg select,.fg textarea{font-size:15px;padding:11px 12px}.row{gap:18px;margin-bottom:18px}.bar{padding:12px 24px}}
+.book-set-tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:0 0 20px;padding:12px;background:#f1f6fa;border-radius:9px}.book-set-tools select{min-width:190px;flex:1;padding:9px;border:1px solid #c9d7e2;border-radius:6px}.book-history{margin-top:20px}.book-history-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;border-bottom:1px solid #dae3eb;padding:18px 0}.book-history-row>div{flex:1;min-width:180px}.book-history-row p{font-size:13px;color:#65717d;margin-top:5px}
+@media(max-width:650px){.hdr{position:relative;flex-wrap:wrap;gap:10px}.hdr-btns{width:100%;display:grid;grid-template-columns:repeat(4,1fr)}.hdr-btns button{padding:9px}.tabs{top:0}.fg{min-width:135px}.fg input,.fg select,.fg textarea{font-size:16px;width:100%;min-width:0}.book-set-tools select{width:100%;flex-basis:100%}.ov-content{padding:15px}.overlay{padding:8px}.bar button{padding:10px 16px}.row{gap:10px}}
+@media print{.book-set-tools,.book-history,.hdr,.bar,.tabs{display:none!important}.overlay{position:static;display:block;background:white;padding:0}.ov-content{max-height:none;overflow:visible;padding:0;max-width:none;margin:0}.ov-close{display:none!important}.main{display:none!important}.report-page{break-before:page}.report-page:first-child{break-before:auto}.rpt-table{border-collapse:collapse;width:100%;margin:12px 0}.rpt-table td,.rpt-table th{border:1px solid #555;padding:5px;font-size:10pt}.report-container{font-family:SimSun,serif;font-size:12pt;line-height:1.5}}
+</style>
+<script>/* Editable OOXML export with explicit Word page and table layout. */
+async function nativeMixBookBlob(html){
+ if(!window.docx)throw Error('Word导出组件缺失，请保留同目录的docx文件夹。');
+ const D=window.docx,root=new DOMParser().parseFromString(html,'text/html').body;
+ const width=9638,font={ascii:'Times New Roman',hAnsi:'Times New Roman',eastAsia:'宋体',cs:'Times New Roman'};
+ const border={style:D.BorderStyle.SINGLE,size:4,color:'808080'};
+ const textOf=el=>(el.textContent||'').replace(/\s+/g,' ').trim();
+ function runs(node,opt={}){
+  if(node.nodeType===3)return node.textContent?[new D.TextRun({text:node.textContent,...opt,font,color:'000000'})]:[];
+  if(node.nodeType!==1)return[];
+  if(node.tagName==='BR')return[new D.TextRun({break:1})];
+  const next={...opt};
+  if(['B','STRONG','TH'].includes(node.tagName)||['bold','700'].includes(node.style.fontWeight))next.bold=true;
+  if(node.tagName==='SUB')next.subScript=true;
+  if(node.tagName==='SUP')next.superScript=true;
+  return [...node.childNodes].flatMap(n=>runs(n,next));
+ }
+ function para(el,opt={}){
+  const txt=textOf(el),title=/^H[1-3]$/.test(el.tagName),label=el.tagName==='P'&&el.firstElementChild?.tagName==='STRONG';
+  const caption=/^表\d/.test(txt),heading=title||label||caption;
+  const size=opt.size||(title?32:opt.table?20:24);
+  const align=opt.align||(title||caption||el.style.textAlign==='center'?D.AlignmentType.CENTER:el.style.textAlign==='right'?D.AlignmentType.RIGHT:D.AlignmentType.LEFT);
+  return new D.Paragraph({children:runs(el,{size,bold:title||opt.bold}),style:title?'Title':undefined,
+   alignment:align,spacing:{before:opt.before??(title?100:label?160:caption?100:0),after:opt.after??(title?240:opt.table?0:60),line:opt.line||(opt.table?240:320)},
+   indent:el.style.textIndent?{firstLine:480}:undefined,keepNext:opt.keepNext??heading,keepLines:true,widowControl:true});
+ }
+ function plain(text,opt={}){const el=document.createElement('p');el.textContent=text;return para(el,opt);}
+ function normalizedWidths(weights){
+  const total=weights.reduce((a,b)=>a+b,0),w=weights.map(v=>Math.floor(width*v/total));w[w.length-1]+=width-w.reduce((a,b)=>a+b,0);return w;
+ }
+ function transposeWideTable(el){
+  const rows=[...el.rows];
+  if(rows.length<2||rows[0].cells.length<9||rows.some(r=>[...r.cells].some(c=>c.colSpan!==1||c.rowSpan!==1)))return el;
+  const result=document.createElement('table'),head=result.insertRow();head.insertCell().textContent='项目';
+  for(let i=1;i<rows.length;i++)head.insertCell().textContent=rows.length===2?'检测结果':'配合比'+i;
+  for(let j=0;j<rows[0].cells.length;j++){const r=result.insertRow();r.insertCell().innerHTML=rows[0].cells[j].innerHTML;for(let i=1;i<rows.length;i++)r.insertCell().innerHTML=rows[i].cells[j]?.innerHTML||'';}
+  result.dataset.transposed='true';return result;
+ }
+ function makeTable(source,{approval=false}={}){
+  const el=approval?source:transposeWideTable(source),rows=[...el.rows],occupied=[],placements=[];let columns=0;
+  rows.forEach((r,ri)=>{let col=0;const row=[];for(const cell of r.cells){while(occupied[ri]?.[col])col++;row.push({cell,col});for(let y=ri;y<ri+cell.rowSpan;y++){occupied[y]??=[];for(let x=col;x<col+cell.colSpan;x++)occupied[y][x]=true;}col+=cell.colSpan;}columns=Math.max(columns,occupied[ri]?.length||col);placements.push(row);});
+  let weights=Array(columns).fill(1);
+  if(approval)weights=[12,13,12,17,18,14,14];
+  else if(columns===2)weights=el.dataset.transposed?[42,58]:[20,80];
+  else if(columns===3)weights=[24,38,38];
+  else if(el.dataset.transposed)weights=[1.55,...Array(columns-1).fill(1)];
+  else if(columns===7&&textOf(rows[0]).includes('Cl'))weights=[13,13,13,14,16,17,14];
+  else weights=[...rows[0].cells].map(c=>Math.max(4,Math.min(12,textOf(c).length)));
+  if(weights.length!==columns)weights=Array(columns).fill(1);const widths=normalizedWidths(weights);
+  const resultRows=placements.map((row,ri)=>new D.TableRow({tableHeader:!approval&&ri===0,cantSplit:true,children:row.map(({cell,col})=>{
+   const txt=textOf(cell),header=!approval&&ri===0,signature=approval&&/^(承包人意见|总监理工程师意见)/.test(txt);let paragraphs;
+   if(signature)paragraphs=[plain(txt.split('：')[0]+'：',{table:true,bold:true,align:D.AlignmentType.LEFT,after:760}),plain('签章：',{table:true,align:D.AlignmentType.LEFT,after:100}),plain('日期：       年     月     日',{table:true,align:D.AlignmentType.RIGHT,size:18})];
+   else{
+    const isTextColumn=(columns===2&&col===1&&!el.dataset.transposed)||cell.colSpan>2||txt.length>25;
+    const align=cell.style.textAlign==='left'||isTextColumn?D.AlignmentType.LEFT:D.AlignmentType.CENTER;
+    const blocks=[...cell.children].filter(c=>c.tagName==='P');
+    paragraphs=(blocks.length?blocks:[cell]).map(c=>para(c,{table:true,size:approval?18:20,bold:header,align,line:approval?220:240}));
+   }
+   return new D.TableCell({columnSpan:cell.colSpan,rowSpan:cell.rowSpan,width:{size:widths.slice(col,col+cell.colSpan).reduce((a,b)=>a+b,0),type:D.WidthType.DXA},verticalAlign:signature?D.VerticalAlign.TOP:D.VerticalAlign.CENTER,
+    margins:{top:approval?55:65,bottom:approval?55:65,left:75,right:75},shading:header?{fill:'EDF1F4'}:undefined,children:paragraphs});
+  })}));
+  return new D.Table({width:{size:width,type:D.WidthType.DXA},columnWidths:widths,layout:D.TableLayoutType.FIXED,borders:{top:border,bottom:border,left:border,right:border,insideHorizontal:border,insideVertical:border},rows:resultRows});
+ }
+ const pages=[...root.querySelectorAll('.report-page')],cover=pages.find(p=>[...p.children].some(c=>c.style.paddingTop==='20mm'));
+ const approval=pages.find(p=>[...p.children].some(c=>c.classList.contains('approval-title'))),body=[];
+ function visit(el){
+  if(el.nodeType===3){if(el.textContent.trim())body.push(plain(el.textContent));return;}
+  if(el.nodeType!==1||['STYLE','SCRIPT','BUTTON'].includes(el.tagName)||el===approval||el===cover)return;
+  if(el.tagName==='TABLE'){body.push(makeTable(el),plain('',{size:2,line:40,after:80}));return;}
+  if(/^H[1-6]$/.test(el.tagName)||el.tagName==='P'){body.push(para(el));return;}
+  for(const c of el.childNodes)visit(c);
+ }
+ for(const c of root.childNodes)visit(c);
+ const pageProps={size:{width:11906,height:16838},margin:{top:1134,bottom:1134,left:1134,right:1134,footer:567}};
+ const footer=new D.Footer({children:[new D.Paragraph({alignment:D.AlignmentType.CENTER,children:[new D.TextRun({text:'第 ',font,size:18}),new D.TextRun({children:[D.PageNumber.CURRENT],font,size:18}),new D.TextRun({text:' 页',font,size:18})]})]});
+ const sections=[{properties:{page:pageProps},footers:{default:footer},children:body}];
+ if(approval)sections.push({properties:{type:D.SectionType.NEXT_PAGE,page:pageProps},footers:{default:footer},children:[plain('配合比标准试验审批表',{size:30,bold:true,align:D.AlignmentType.CENTER,after:200,keepNext:true}),makeTable(approval.querySelector('table'),{approval:true})]});
+ if(cover){
+  const ps=[...cover.querySelectorAll('p')].filter(p=>textOf(p)),items=[];
+  ps.forEach((p,i)=>{const txt=textOf(p),isTitle=/配合比设计书$/.test(txt),isSign=/^(设计|复核|审核)：/.test(txt);
+   items.push(plain(txt,{size:isTitle?44:i===0?36:28,bold:isTitle,align:D.AlignmentType.CENTER,before:i===0?900:isTitle?900:isSign?360:600,after:isTitle?1100:isSign?180:120,line:isTitle?600:440}));});
+  sections.push({properties:{type:D.SectionType.NEXT_PAGE,page:pageProps},footers:{default:new D.Footer({children:[plain('')]})},children:items});
+ }
+ const doc=new D.Document({creator:'工地试验助手',title:'混凝土配合比设计书',styles:{default:{document:{run:{font,color:'000000',size:24},paragraph:{spacing:{line:320,after:60}}}}},sections});
+ return D.Packer.toBlob(doc);
+}
+
+const BOOK_HISTORY='pbj_history_v3',BOOK_MATERIALS='pbj_material_sets_v1',BOOK_BASICS='pbj_basic_sets_v1';
+const bookRead=(k,d=[])=>{try{return JSON.parse(localStorage.getItem(k)||'null')??d}catch{return d}},bookCopy=x=>JSON.parse(JSON.stringify(x));
+function bookPersist(){document.querySelectorAll('#mainContent [data-path]').forEach(updateData);syncMaterialItems();localStorage.setItem('pbj_data_v2',JSON.stringify(appData));}
+async function bookSaveSet(kind){bookPersist();const key=kind==='material'?BOOK_MATERIALS:BOOK_BASICS,name=await suitePrompt('给这套'+(kind==='material'?'原材料':'基础信息')+'起个名称：');if(!name?.trim())return;const data=bookCopy(appData[kind]);if(kind==='basic')for(const k of ['testStartDate','testEndDate','usage'])delete data[k];const sets=bookRead(key);if(sets.some(x=>x.name===name.trim()))return alert('这个名称已经存在，请换一个名称，或先删除原套装。');const item={id:Date.now().toString(36),name:name.trim(),data};if(kind==='material')item.catalog=Object.fromEntries(['admixtures','gravels','additives','otherAdds'].map(k=>[k,appData.mix[k].map(x=>Object.fromEntries(Object.entries(x).filter(([f])=>['type','spec','name'].includes(f))))]));sets.push(item);localStorage.setItem(key,JSON.stringify(sets));renderAll();showToast('已保存该套信息');}
+function bookLoadSet(kind,id){const item=bookRead(kind==='material'?BOOK_MATERIALS:BOOK_BASICS).find(x=>x.id===id);if(!item)return;if(!confirm('载入“'+item.name+'”将替换当前'+(kind==='material'?'原材料':'基础信息')+'，继续吗？'))return;if(kind==='basic')appData.basic={...appData.basic,...bookCopy(item.data)};else{appData.material=bookCopy(item.data);if(item.catalog)for(const[k,list]of Object.entries(item.catalog)){const previous=appData.mix[k]||[];appData.mix[k]=list.map(x=>{const match=previous.find(p=>(p.type||p.spec||p.name)===(x.type||x.spec||x.name));return{amount:'',...match,...x};});}}syncMaterialItems();renderAll();bookPersist();}
+function bookDeleteSet(kind){const select=document.getElementById('book-set-'+kind),id=select?.value,key=kind==='material'?BOOK_MATERIALS:BOOK_BASICS,sets=bookRead(key),item=sets.find(x=>x.id===id);if(!item)return alert('请先选择要删除的套装。');if(confirm('删除保存的“'+item.name+'”？当前界面和其他套装不变。')){localStorage.setItem(key,JSON.stringify(sets.filter(x=>x.id!==id)));renderAll();}}
+function bookSetToolbar(kind){const list=bookRead(kind==='material'?BOOK_MATERIALS:BOOK_BASICS);return '<div class="book-set-tools"><button class="btn btn-o" onclick="bookSaveSet(\''+kind+'\')">保存'+(kind==='material'?'原材料信息':'基础信息')+'</button><select id="book-set-'+kind+'"><option value="">选择已保存的'+(kind==='material'?'原材料':'基础信息')+'</option>'+list.map(x=>'<option value="'+esc(x.id)+'">'+esc(x.name)+'</option>').join('')+'</select><button class="btn btn-o" onclick="bookLoadSet(\''+kind+'\',document.getElementById(\'book-set-'+kind+'\').value)">载入</button><button class="btn btn-d" onclick="bookDeleteSet(\''+kind+'\')">删除整套</button></div>';}
+const bookOriginalRender=renderAll;
+renderAll=function(){bookOriginalRender();const tab=document.querySelector('.tab.active')?.dataset.tab;if(tab==='basic'||tab==='material'){const h=document.querySelector('#mainContent .card h3');if(h){h.classList.add('book-section-title');h.insertAdjacentHTML('afterend',bookSetToolbar(tab));}}};
+saveData=function(){bookPersist();const no=String(appData.mix.reportNo||'').trim();if(!no)return alert('请先在配合比参数中填写报告编号。');const records=bookRead(BOOK_HISTORY);if(records.some(r=>r.no.toUpperCase()===no.toUpperCase()))return alert('本编号已存在，请换一个编号保存。');records.unshift({id:Date.now().toString(36),no,date:new Date().toLocaleString('zh-CN'),data:bookCopy(appData)});localStorage.setItem(BOOK_HISTORY,JSON.stringify(records));showToast('已保存到历史');};
+function bookHistory(){const records=bookRead(BOOK_HISTORY),box=document.getElementById('reportContent');box.innerHTML='<button class="ov-close" onclick="closeReport()">×</button><h2>历史记录</h2><div class="book-history">'+records.map(r=>'<div class="book-history-row"><div><b>'+esc(r.no)+'</b><p>'+esc(r.data.mix.grade)+' · '+esc(r.date)+'</p></div><button class="btn btn-o" onclick="bookRestore(\''+r.id+'\')">载入</button><button class="btn btn-o" onclick="bookExportHistory(\''+r.id+'\')">导出Word</button><button class="btn btn-d" onclick="bookDeleteHistory(\''+r.id+'\')">删除</button></div>').join('')+(records.length?'':'<p>暂无历史记录</p>')+'</div>';document.getElementById('reportOverlay').classList.add('show');}
+function bookRestore(id){const r=bookRead(BOOK_HISTORY).find(x=>x.id===id);if(r&&confirm('载入该记录会替换当前界面，继续吗？')){appData=bookCopy(r.data);renderAll();bookPersist();closeReport();}}
+function bookDeleteHistory(id){if(confirm('删除这条历史记录？')){localStorage.setItem(BOOK_HISTORY,JSON.stringify(bookRead(BOOK_HISTORY).filter(x=>x.id!==id)));bookHistory();}}
+async function bookExportHistory(id){const r=bookRead(BOOK_HISTORY).find(x=>x.id===id);if(!r)return;bookPersist();const current=appData;try{appData=bookCopy(r.data);await exportWord();}finally{appData=current;}}
+resetAll=function(){if(!confirm('清空当前界面数据？已保存的历史、原材料和基础信息套装不会删除。'))return;appData=bookCopy(defaultData);const empty=x=>{if(Array.isArray(x))return x.map(empty);if(x&&typeof x==='object')return Object.fromEntries(Object.entries(x).map(([k,v])=>[k,empty(v)]));return '';};appData.basic=empty(defaultData.basic);appData.material=empty(defaultData.material);appData.trial=empty(defaultData.trial);appData.mix.reportNo='';for(const k of ['water','cement','sand','density','sandRate'])appData.mix[k]='';for(const arr of ['admixtures','gravels','additives','otherAdds'])appData.mix[arr].forEach(x=>{for(const k of ['amount','dosage','waterReduce'])if(k in x)x[k]='';});syncMaterialItems();renderAll();bookPersist();showToast('界面已清空，已保存的套装和历史保留');};
+function bookExample(){if(!confirm('载入示例到当前界面？历史和信息套装不变。'))return;appData=bookCopy(defaultData);appData.basic={...appData.basic,projectName:'示例公路工程',engName:'示例合同段',labName:'示例工地试验室'};appData.mix.reportNo='示例-C30-001';renderAll();bookPersist();}
+exportWord=async function(){try{syncMaterialItems();const html=buildReport(),blob=await nativeMixBookBlob(html),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=(appData.mix.reportNo?appData.mix.reportNo+'-':'')+(appData.mix.grade||'')+'混凝土配合比设计书.docx';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000);showToast('已导出可编辑Word文档');}catch(e){alert('导出失败：'+e.message);}};
+document.addEventListener('DOMContentLoaded',()=>{document.querySelector('.hdr-btns').innerHTML='<button onclick="bookExample()">示例</button><button onclick="saveData()">保存</button><button onclick="bookHistory()">历史</button><button onclick="resetAll()">清空</button>';document.querySelector('.bar button').remove();renderAll();});
+let bookDraftTimer;document.addEventListener('input',e=>{if(e.target.matches('#mainContent [data-path]'))updateData(e.target);clearTimeout(bookDraftTimer);bookDraftTimer=setTimeout(bookPersist,250);});document.addEventListener('change',()=>{clearTimeout(bookDraftTimer);bookDraftTimer=setTimeout(bookPersist,250);});window.addEventListener('pagehide',bookPersist);window.addEventListener('beforeunload',bookPersist);document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')bookPersist();});
+</script>
+</body>
+</html>
