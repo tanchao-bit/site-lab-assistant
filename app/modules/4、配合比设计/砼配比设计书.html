@@ -419,14 +419,14 @@ function buildReport() {
   const gravelTotal = m.gravels.reduce((s,g)=>s+(parseFloat(g.amount)||0),0);
   const additiveTotal = m.additives.reduce((s,a)=>s+(parseFloat(a.amount)||0),0);
   const otherTotal = m.otherAdds.reduce((s,a)=>s+(parseFloat(a.amount)||0),0);
-  const sandRate = parseFloat(m.sandRate) || ((sandAmt/(sandAmt+gravelTotal)*100).toFixed(0));
+  const sandRate = parseFloat(m.sandRate) || (sandAmt+gravelTotal>0?(sandAmt/(sandAmt+gravelTotal)*100).toFixed(0):'—');
   const wbRatio = parseFloat(calcWBRatio()) || 0.47;
   const density = parseFloat(m.density) || 2400;
   const gravelCount = m.gravels.length;
 
   // 日期中文
   let yearMonth = '';
-  if (b.testEndDate) {
+  if (b.testEndDate && !Number.isNaN(Date.parse(b.testEndDate))) {
     const dt = new Date(b.testEndDate);
     let yStr = ''+dt.getFullYear();
     let yCn = CN_DIGITS[parseInt(yStr[0])]+CN_DIGITS[parseInt(yStr[1])]+CN_DIGITS[parseInt(yStr[2])]+CN_DIGITS[parseInt(yStr[3])];
@@ -478,11 +478,11 @@ function buildReport() {
   }
 
   if (mat.gravels.factory) {
-    const g1s = mat.gravels.g1_spec || m.gravels[0].spec;
-    const g2s = mat.gravels.g2_spec || m.gravels[1].spec;
+    const g1s = mat.gravels.g1_spec || m.gravels[0]?.spec || '';
+    const g2s = mat.gravels.g2_spec || m.gravels[1]?.spec || '';
     const g3s = mat.gravels.g3_spec || (m.gravels[2]?m.gravels[2].spec:'');
-    const ratioText = mat.gravels.ratio || (gravelCount>=2?m.gravels.map(g=>((parseFloat(g.amount)/gravelTotal*100).toFixed(0))).join(':'):'');
-    const gradeText = gravelCount>=3 ? (g1s+'、'+g2s+'、'+g3s+'三种') : (g1s+'、'+g2s+'两种');
+    const ratioText = mat.gravels.ratio || (gravelCount>=2&&gravelTotal>0?m.gravels.map(g=>(((parseFloat(g.amount)||0)/gravelTotal*100).toFixed(0))).join(':'):'');
+    const gradeText = gravelCount<2 ? g1s : gravelCount>=3 ? (g1s+'、'+g2s+'、'+g3s+'三种') : (g1s+'、'+g2s+'两种');
     html += '<p>3、碎石：采用'+esc(mat.gravels.factory)+'的'+gradeText+'规格碎石掺配比例为'+ratioText+'，各项性能指标见下表：</p>';
     html += '<table class="rpt-table" ><tr><td>名称</td><td>堆积密度</td><td>表观密度</td><td>空隙率(%)</td><td>含泥量(%)</td><td>泥块含量(%)</td><td>压碎值(%)</td><td>针片状含量(%)</td></tr>'+
       '<tr><td>碎石</td><td>'+(mat.gravels.synthetic.bulkDensity||'')+'</td><td>'+(mat.gravels.synthetic.appDensity||'')+'</td><td>'+(mat.gravels.synthetic.voidRatio||'')+'</td><td>'+(mat.gravels.synthetic.mudContent||'')+'</td><td>'+(mat.gravels.synthetic.mudLump||'')+'</td><td>'+(mat.gravels.synthetic.crushValue||'')+'</td><td>'+(mat.gravels.synthetic.needleFlake||'')+'</td></tr></table>';
@@ -755,7 +755,7 @@ function buildReport() {
     '<p style="font-family:宋体,SimSun;font-size:18pt">'+esc(b.labName)+'</p>'+
     '<p style="font-size:24pt">&nbsp;</p>'+
     '<p style="font-size:24pt">&nbsp;</p>'+
-    '<p style="font-family:宋体,SimSun;font-size:24pt">'+(yearMonth||'二〇二五年一月')+'</p></div></div>';
+    '<p style="font-family:宋体,SimSun;font-size:24pt">'+(yearMonth||'　　 年　 月')+'</p></div></div>';
     html += '</div></div>'; // close report-page and report-container
   return html;
 }
@@ -788,22 +788,24 @@ function buildApprovalForm() {
   let seq = 0;
   const cmRpt = [mat.cement.selfReport, mat.cement.extReport].filter(Boolean).join('、');
   const cementRatio = gelTotal>0?(cementAmt/gelTotal).toFixed(2):'1.00';
+  const materialValue=(amount,digits)=>Number.isFinite(parseFloat(amount))?parseFloat(amount).toFixed(digits):'';
+  const qualityRatio=(amount,digits)=>gelTotal>0&&Number.isFinite(parseFloat(amount))?(parseFloat(amount)/gelTotal).toFixed(digits):'';
   materials.push({seq:++seq,name:'水泥',spec:mat.cement.spec||'P·O 42.5',origin:mat.cement.factory,report:cmRpt,amount:cementAmt,ratio:cementRatio});
 
   m.admixtures.forEach((adm,i)=>{
     const item = (mat.admixtureItems&&mat.admixtureItems[i])||{};
-    const ratio = gelTotal>0?(parseFloat(adm.amount)/gelTotal).toFixed(2):'';
-    materials.push({seq:++seq,name:adm.type,spec:item.spec||'',origin:item.factory,report:item.extReport||'',amount:parseFloat(adm.amount).toFixed(0),ratio:ratio});
+    const ratio = qualityRatio(adm.amount,2);
+    materials.push({seq:++seq,name:adm.type,spec:item.spec||'',origin:item.factory,report:item.extReport||'',amount:materialValue(adm.amount,0),ratio:ratio});
   });
 
   m.gravels.forEach((g,i)=>{
-    const ratio = gelTotal>0?(parseFloat(g.amount)/gelTotal).toFixed(2):'';
+    const ratio = qualityRatio(g.amount,2);
     const reports = [mat.gravels.synthetic.selfReport, mat.gravels.synthetic.extReport].filter(Boolean).join('、');
     let spec = g.spec;
     if (i===0 && mat.gravels.g1_spec) spec = mat.gravels.g1_spec;
     if (i===1 && mat.gravels.g2_spec) spec = mat.gravels.g2_spec;
     if (i===2 && mat.gravels.g3_spec) spec = mat.gravels.g3_spec;
-    materials.push({seq:++seq,name:'碎石'+(i+1)+'('+g.spec+')',spec:spec,origin:mat.gravels.factory,report:reports,amount:parseFloat(g.amount).toFixed(0),ratio:ratio});
+    materials.push({seq:++seq,name:'碎石'+(i+1)+'('+g.spec+')',spec:spec,origin:mat.gravels.factory,report:reports,amount:materialValue(g.amount,0),ratio:ratio});
   });
 
   materials.push({seq:++seq,name:'砂',spec:mat.sand.spec||'0-5mm',origin:mat.sand.factory,report:[mat.sand.selfReport,mat.sand.extReport].filter(Boolean).join('、'),amount:sandAmt,ratio:gelTotal>0?(sandAmt/gelTotal).toFixed(2):''});
@@ -811,18 +813,18 @@ function buildApprovalForm() {
 
   m.additives.forEach((add,i)=>{
     const item = (mat.additiveItems&&mat.additiveItems[i])||{};
-    const ratio = gelTotal>0?(parseFloat(add.amount)/gelTotal).toFixed(3):'';
-    materials.push({seq:++seq,name:add.type,spec:item.spec||'',origin:item.factory,report:item.extReport||'',amount:parseFloat(add.amount).toFixed(2),ratio:ratio});
+    const ratio = qualityRatio(add.amount,3);
+    materials.push({seq:++seq,name:add.type,spec:item.spec||'',origin:item.factory,report:item.extReport||'',amount:materialValue(add.amount,2),ratio:ratio});
   });
 
   m.otherAdds.forEach((oa,i)=>{
     const item = (mat.otherAddItems&&mat.otherAddItems[i])||{};
-    const ratio = gelTotal>0?(parseFloat(oa.amount)/gelTotal).toFixed(3):'';
-    materials.push({seq:++seq,name:oa.name||'其他',spec:item.spec||'',origin:item.factory||'',report:'',amount:parseFloat(oa.amount||0).toFixed(0),ratio:ratio});
+    const ratio = qualityRatio(oa.amount,3);
+    materials.push({seq:++seq,name:oa.name||'其他',spec:item.spec||'',origin:item.factory||'',report:'',amount:materialValue(oa.amount,0),ratio:ratio});
   });
 
   materials.forEach(row=>{
-    html += '<tr><td>'+row.seq+'</td><td>'+row.name+'</td><td>'+row.spec+'</td><td >'+row.origin+'</td><td >'+row.report+'</td><td>'+row.amount+'</td><td>'+row.ratio+'</td></tr>';
+    html += '<tr><td>'+row.seq+'</td><td>'+esc(row.name)+'</td><td>'+esc(row.spec)+'</td><td>'+esc(row.origin)+'</td><td>'+esc(row.report)+'</td><td>'+row.amount+'</td><td>'+row.ratio+'</td></tr>';
   });
 
   html += '<tr><td colspan="4" style="font-weight:bold">承包人自检试验情况</td><td colspan="3" style="font-weight:bold">监理试验室验证情况</td></tr>';
@@ -840,9 +842,42 @@ function buildApprovalForm() {
   return html;
 }
 // ==================== 预览/导出/保存 ====================
+function showDesktopBook(source){
+ const doc=new DOMParser().parseFromString(source,'text/html'),body=doc.querySelector('.report-container');
+ const pages=[...body.querySelectorAll('.report-page')],approval=pages.find(p=>p.querySelector(':scope > .approval-title'));
+ const cover=pages.find(p=>p.firstElementChild?.style.paddingTop==='20mm');
+ if(approval){
+  approval.classList.add('approval');body.append(approval);
+  for(const cell of approval.querySelectorAll('tr:last-child td')){
+   const sign=cell.querySelector('span');
+   if(sign){sign.style.cssText='display:block;text-align:right;font-weight:normal';sign.textContent='签章：　　　　　日期：　　年　月　日';}
+  }
+ }
+ if(cover){
+  cover.classList.add('book-cover');body.append(cover);
+  cover.querySelectorAll('p').forEach(p=>{if(!p.textContent.trim())p.remove();});
+ }
+ for(const table of body.querySelectorAll('.rpt-table')){
+  if(table.closest('.approval'))continue;
+  const first=table.rows[0];if(!first)continue;
+  if(first.cells.length>8)table.classList.add('dense');
+  if(first.cells.length===2&&first.cells[1].textContent==='要求')table.classList.add('requirements');
+  if(table.rows.length<=6&&table.textContent.length<420)table.classList.add('intact');
+  if(table.previousElementSibling?.tagName==='P')table.previousElementSibling.classList.add('caption');
+  table.createTHead().append(first);
+ }
+ const css='@page{size:A4 portrait;margin:16mm 18mm 18mm;@bottom-center{content:"第 " counter(page) " 页";font-size:9pt}}'+
+ '@page plain{@bottom-center{content:none}}*{box-sizing:border-box}body{font:11pt/1.47 SimSun,serif;color:#172720;margin:0}h3{font-size:17pt;margin:0 0 5mm}p{margin:1.35mm 0}p:has(>strong:first-child),.caption{break-after:avoid}.intact{break-inside:avoid}'+
+ '.rpt-table{border-collapse:collapse;margin:1.5mm 0 3mm;table-layout:fixed;width:100%;font-size:9.5pt}td{border:1px solid #53605b;text-align:center;vertical-align:middle;overflow-wrap:anywhere;line-height:1.38;padding:3pt}thead td,.approval tr:nth-child(6) td,.approval tr:nth-child(7) td,.approval tr:nth-child(8) td{font-weight:bold;background:#eef3f1}.requirements tbody td:last-child{text-align:left}.dense td{padding:2pt;font-size:8.5pt}'+
+ '.approval,.book-cover{page:plain;break-before:page}.approval-title{font-size:16pt;font-weight:bold}.approval td{padding:2.3pt;font-size:9pt}.approval tr:last-child td{height:38mm!important}.book-cover>div{min-height:0!important}.book-cover p{font-size:18pt!important;line-height:1.5;margin:9mm 0}.book-cover p:nth-child(2){font-size:24pt!important;margin:17mm 0 24mm}.book-cover p:nth-last-child(2){margin-top:22mm}'+
+ '@media screen{.approval,.book-cover{border-top:1px dashed #9ab4a7;padding-top:10mm;margin-top:14mm}}';
+ const title=(appData.mix.reportNo?appData.mix.reportNo+'-':'')+(appData.mix.grade||'')+'混凝土配合比设计书';
+ window.parent.SiteReports.showHTML('<!doctype html><html lang="zh-CN"><meta charset="utf-8"><style>'+css+'</style><body>'+body.outerHTML+'</body></html>',title,document.baseURI,{word:()=>nativeMixBookBlob(source)});
+}
 function previewReport() {
   syncMaterialItems();
   const reportHtml = buildReport();
+  if(window.parent.DesktopFiles&&window.parent.SiteReports)return showDesktopBook(reportHtml);
   document.getElementById('reportContent').innerHTML = '<button class="ov-close" onclick="closeReport()">×</button>'+reportHtml;
   document.getElementById('reportOverlay').classList.add('show');
 }
@@ -959,12 +994,12 @@ async function nativeMixBookBlob(html){
  }
  function para(el,opt={}){
   const txt=textOf(el),title=/^H[1-3]$/.test(el.tagName),label=el.tagName==='P'&&el.firstElementChild?.tagName==='STRONG';
-  const caption=/^表\d/.test(txt),heading=title||label||caption;
+  const caption=/^表\d/.test(txt),heading=!opt.table&&(title||caption||/见下表[：:]?$/.test(txt)||(label&&txt.length<38));
   const size=opt.size||(title?32:opt.table?20:24);
   const align=opt.align||(title||caption||el.style.textAlign==='center'?D.AlignmentType.CENTER:el.style.textAlign==='right'?D.AlignmentType.RIGHT:D.AlignmentType.LEFT);
   return new D.Paragraph({children:runs(el,{size,bold:title||opt.bold}),style:title?'Title':undefined,
    alignment:align,spacing:{before:opt.before??(title?100:label?160:caption?100:0),after:opt.after??(title?240:opt.table?0:60),line:opt.line||(opt.table?240:320)},
-   indent:el.style.textIndent?{firstLine:480}:undefined,keepNext:opt.keepNext??heading,keepLines:true,widowControl:true});
+   indent:el.style.textIndent?{firstLine:480}:undefined,...((opt.keepNext??heading)?{keepNext:true}:{})});
  }
  function plain(text,opt={}){const el=document.createElement('p');el.textContent=text;return para(el,opt);}
  function normalizedWidths(weights){
@@ -982,26 +1017,32 @@ async function nativeMixBookBlob(html){
   const el=approval?source:transposeWideTable(source),rows=[...el.rows],occupied=[],placements=[];let columns=0;
   rows.forEach((r,ri)=>{let col=0;const row=[];for(const cell of r.cells){while(occupied[ri]?.[col])col++;row.push({cell,col});for(let y=ri;y<ri+cell.rowSpan;y++){occupied[y]??=[];for(let x=col;x<col+cell.colSpan;x++)occupied[y][x]=true;}col+=cell.colSpan;}columns=Math.max(columns,occupied[ri]?.length||col);placements.push(row);});
   let weights=Array(columns).fill(1);
-  if(approval)weights=[12,13,12,17,18,14,14];
+  if(approval)weights=[10,14,13,16,20,14,13];
   else if(columns===2)weights=el.dataset.transposed?[42,58]:[20,80];
   else if(columns===3)weights=[24,38,38];
   else if(el.dataset.transposed)weights=[1.55,...Array(columns-1).fill(1)];
   else if(columns===7&&textOf(rows[0]).includes('Cl'))weights=[13,13,13,14,16,17,14];
   else weights=[...rows[0].cells].map(c=>Math.max(4,Math.min(12,textOf(c).length)));
   if(weights.length!==columns)weights=Array(columns).fill(1);const widths=normalizedWidths(weights);
-  const resultRows=placements.map((row,ri)=>new D.TableRow({tableHeader:!approval&&ri===0,cantSplit:true,children:row.map(({cell,col})=>{
-   const txt=textOf(cell),header=!approval&&ri===0,signature=approval&&/^(承包人意见|总监理工程师意见)/.test(txt);let paragraphs;
+  const resultRows=placements.map((row,ri)=>new D.TableRow({...(!approval&&ri===0?{tableHeader:true}:{}),cantSplit:true,children:row.map(({cell,col})=>{
+   const txt=textOf(cell),header=approval?([5,6,7].includes(ri)||/^承包人自检试验情况|^监理试验室验证情况/.test(txt)):ri===0,signature=approval&&/^(承包人意见|总监理工程师意见)/.test(txt);let paragraphs;
    if(signature)paragraphs=[plain(txt.split('：')[0]+'：',{table:true,bold:true,align:D.AlignmentType.LEFT,after:760}),plain('签章：',{table:true,align:D.AlignmentType.LEFT,after:100}),plain('日期：       年     月     日',{table:true,align:D.AlignmentType.RIGHT,size:18})];
    else{
-    const isTextColumn=(columns===2&&col===1&&!el.dataset.transposed)||cell.colSpan>2||txt.length>25;
-    const align=cell.style.textAlign==='left'||isTextColumn?D.AlignmentType.LEFT:D.AlignmentType.CENTER;
+    const isTextColumn=!header&&((columns===2&&col===1&&!el.dataset.transposed)||txt.length>25||(approval&&col===3&&cell.colSpan===1&&txt.length>8));
+    const align=cell.style.textAlign==='right'?D.AlignmentType.RIGHT:cell.style.textAlign==='left'||isTextColumn?D.AlignmentType.LEFT:D.AlignmentType.CENTER;
     const blocks=[...cell.children].filter(c=>c.tagName==='P');
     paragraphs=(blocks.length?blocks:[cell]).map(c=>para(c,{table:true,size:approval?18:20,bold:header,align,line:approval?220:240}));
    }
    return new D.TableCell({columnSpan:cell.colSpan,rowSpan:cell.rowSpan,width:{size:widths.slice(col,col+cell.colSpan).reduce((a,b)=>a+b,0),type:D.WidthType.DXA},verticalAlign:signature?D.VerticalAlign.TOP:D.VerticalAlign.CENTER,
-    margins:{top:approval?55:65,bottom:approval?55:65,left:75,right:75},shading:header?{fill:'EDF1F4'}:undefined,children:paragraphs});
+    margins:{top:approval?45:65,bottom:approval?45:65,left:70,right:70},shading:header?{fill:'EDF1F4'}:undefined,children:paragraphs});
   })}));
-  return new D.Table({width:{size:width,type:D.WidthType.DXA},columnWidths:widths,layout:D.TableLayoutType.FIXED,borders:{top:border,bottom:border,left:border,right:border,insideHorizontal:border,insideVertical:border},rows:resultRows});
+  const table=new D.Table({width:{size:width,type:D.WidthType.DXA},columnWidths:widths,layout:D.TableLayoutType.FIXED,borders:{top:border,bottom:border,left:border,right:border,insideHorizontal:border,insideVertical:border},rows:resultRows});
+  // Keep short material grids in one non-splitting row without a keep flag on every paragraph.
+  if(approval||rows.length>13||textOf(el).length>400||(!el.dataset.transposed&&rows.length>6))return table;
+  const edge={style:D.BorderStyle.NONE,size:0,color:'FFFFFF'},zero={top:0,bottom:0,left:0,right:0};
+  return new D.Table({width:{size:width,type:D.WidthType.DXA},columnWidths:[width],layout:D.TableLayoutType.FIXED,
+   margins:zero,borders:{top:edge,bottom:edge,left:edge,right:edge,insideHorizontal:edge,insideVertical:edge},
+   rows:[new D.TableRow({cantSplit:true,children:[new D.TableCell({margins:zero,children:[table,plain('',{size:2,line:30,after:0})]})]})]});
  }
  const pages=[...root.querySelectorAll('.report-page')],cover=pages.find(p=>[...p.children].some(c=>c.style.paddingTop==='20mm'));
  const approval=pages.find(p=>[...p.children].some(c=>c.classList.contains('approval-title'))),body=[];
@@ -1016,7 +1057,7 @@ async function nativeMixBookBlob(html){
  const pageProps={size:{width:11906,height:16838},margin:{top:1134,bottom:1134,left:1134,right:1134,footer:567}};
  const footer=new D.Footer({children:[new D.Paragraph({alignment:D.AlignmentType.CENTER,children:[new D.TextRun({text:'第 ',font,size:18}),new D.TextRun({children:[D.PageNumber.CURRENT],font,size:18}),new D.TextRun({text:' 页',font,size:18})]})]});
  const sections=[{properties:{page:pageProps},footers:{default:footer},children:body}];
- if(approval)sections.push({properties:{type:D.SectionType.NEXT_PAGE,page:pageProps},footers:{default:footer},children:[plain('配合比标准试验审批表',{size:30,bold:true,align:D.AlignmentType.CENTER,after:200,keepNext:true}),makeTable(approval.querySelector('table'),{approval:true})]});
+ if(approval)sections.push({properties:{type:D.SectionType.NEXT_PAGE,page:pageProps},footers:{default:new D.Footer({children:[new D.Paragraph('')]})},children:[plain('配合比标准试验审批表',{size:30,bold:true,align:D.AlignmentType.CENTER,after:200,keepNext:true}),makeTable(approval.querySelector('table'),{approval:true})]});
  if(cover){
   const ps=[...cover.querySelectorAll('p')].filter(p=>textOf(p)),items=[];
   ps.forEach((p,i)=>{const txt=textOf(p),isTitle=/配合比设计书$/.test(txt),isSign=/^(设计|复核|审核)：/.test(txt);

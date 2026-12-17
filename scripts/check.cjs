@@ -49,7 +49,7 @@ function checkTree(folder, expectedVersion) {
 }
 
 checkTree('app', json(path.join(root, 'desktop/package.json')).version);
-checkTree('mobile', '1.2.3');
+checkTree('mobile', '1.2.8');
 const map = json(path.join(root, 'mobile-path-map.json'));
 const paths = Object.values(map);
 assert.equal(new Set(paths).size, paths.length);

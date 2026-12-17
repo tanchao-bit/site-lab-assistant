@@ -6,16 +6,26 @@
 
 | 平台 | 版本 | 安装包 | 大小 |
 | --- | --- | --- | ---: |
-| Windows 64 位 | 1.2.4 | [下载 Windows 安装程序（EXE）](https://github.com/tanchao-bit/site-lab-assistant/releases/download/win-1.2.4-android-1.2.3/SiteLab-Windows-x64-1.2.4.exe) | 118.6 MiB |
-| Android 手机 | 1.2.3 | [下载 Android 安装包（APK）](https://github.com/tanchao-bit/site-lab-assistant/releases/download/win-1.2.4-android-1.2.3/SiteLab-Android-1.2.3.apk) | 20.2 MiB |
+| Windows 64 位 | 1.2.8 | [下载 Windows 安装程序（EXE）](https://github.com/tanchao-bit/site-lab-assistant/releases/download/v1.2.8/SiteLab-Windows-x64-1.2.8.exe) | 120.3 MiB |
+| Android 手机 | 1.2.8 | [下载 Android 安装包（APK）](https://github.com/tanchao-bit/site-lab-assistant/releases/download/v1.2.8/SiteLab-Android-1.2.8.apk) | 22.2 MiB |
 
-[查看发布说明](https://github.com/tanchao-bit/site-lab-assistant/releases/tag/win-1.2.4-android-1.2.3) · [核对 SHA-256](SHA256SUMS.txt) · [从源码构建](docs/BUILD.md)
+[查看发布说明](https://github.com/tanchao-bit/site-lab-assistant/releases/tag/v1.2.8) · [核对 SHA-256](SHA256SUMS.txt) · [从源码构建](docs/BUILD.md)
 
 Windows 安装程序未做数字签名，系统可能显示“未知发布者”。Android 安装包已通过 APK v1 和 v2 签名校验。安装前请核对文件来源和校验值，升级前建议先备份试验数据。
 
 **首次使用**　部分工具保留原版的 365 天试用和设备授权机制。首次联网校时成功后会开始试用，也可在「我的 → 使用授权」中启用试用或输入已有授权码。规范查新需要联网。
 
+## 1.2.8 更新
+
+- 规范查新优先核对官方目录和公告，同批合并重复编号。工标网受限后，其他来源继续查询。支持手动核对、名称纠正、已购买后更新台账和待实施新版提示。
+- 调整 Word、Excel 和 PDF 的表格对齐与分页，改进打印预览。规范台账和查新记录保留 Excel、PDF 和打印。
+- 证件照新增两款男士发型，试验室建模增加围栏选择，优化手机端触控。
+
+仅需查新功能时，可使用 [TC 规范查新独立电脑版](https://github.com/tanchao-bit/tc-standard-check)。两个程序的数据分开保存，已建立的台账可以用 Excel 转移。
+
 ## 界面预览
+
+下图展示工具首页和击实试验，取自早期版本。
 
 <table>
   <tr>
@@ -46,7 +56,7 @@ Windows 安装程序未做数字签名，系统可能显示“未知发布者”
 ## 源码与许可
 
 - [Windows 界面和试验模块](app/) · [Electron 桌面端](desktop/) · [本地查询服务](service/)
-- [Android 1.2.3 源码](mobile/) · [中文文件名与移动端路径对照](mobile-path-map.json)
+- [Android 1.2.8 源码](mobile/) · [中文文件名与移动端路径对照](mobile-path-map.json)
 - [构建与校验说明](docs/BUILD.md) · [反馈问题](https://github.com/tanchao-bit/site-lab-assistant/issues)
 
 本项目自有源码按 [GNU GPL 第 3 版](LICENSE)（`GPL-3.0-only`）发布。原版程序内的设备授权用于控制部分功能的使用，源码的使用、修改和分发适用上述开源许可。第三方库及运行时保留各自的许可证，详见[第三方声明](docs/THIRD_PARTY.md)。

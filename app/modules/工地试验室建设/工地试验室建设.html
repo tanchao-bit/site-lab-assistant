@@ -233,13 +233,55 @@
 <link rel="stylesheet" href="../../assets/module.css"><script defer src="../../assets/module-bridge.js"></script><script defer src="../../assets/module-ux.js"></script><link rel="stylesheet" href="../../assets/module-ux.css"><style>
 body{color:#22483c;background:#f1f6f3}#toolbar,#left{background:#f8fbf9;color:#22483c}#toolbar h1{color:#175e49}button{background:#18785e;border-radius:8px}button.active{background:#d2eadc;color:#155d45}button.danger{background:#627a70}.section{border-color:#d5e5dc}input,select{background:#fff;color:#234b3b;border-color:#c9dfd2}#labMobileTools{display:none}
 @media(max-width:700px), (orientation:landscape) and (max-height:500px){#app{display:block;min-width:0}#toolbar{position:relative;grid-template-columns:repeat(3,minmax(0,1fr))}body:not(.lab-settings-open) #toolbar>button:not(#modeSelect):not(#saveBtn):not(#loadBtn),body:not(.lab-settings-open) #toolbar input{display:none}#labMobileTools{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;padding:6px;background:#edf5f0}#labMobileTools button{min-height:38px;font-size:13px;padding:5px}#main{display:flex;flex-direction:column;min-width:0}#canvasWrap{order:1;width:100%;height:55svh;min-height:260px}#left{order:2;width:100%;max-height:60svh;overflow:auto}body:not(.lab-settings-open) #left{display:none}#threeWrap{order:3;height:50svh;min-height:260px}#plan{touch-action:none}#toolbar .tip{font-size:11px}#toolbar h1{font-size:15px}#main>section{min-width:0}#status{max-width:100%;overflow-wrap:anywhere}#toolbar button{min-width:0}}
+@media(min-width:701px) and (min-height:501px){
+body.lab-desktop{height:100vh;overflow:hidden}
+.lab-desktop #app{grid-template-rows:auto minmax(0,1fr);height:100vh;min-height:0}
+.lab-desktop #main{grid-template-columns:clamp(244px,21vw,314px) minmax(0,1fr) minmax(0,1fr);grid-template-rows:minmax(0,1fr)}
+.lab-desktop #toolbar{padding:8px 12px;gap:6px;flex-wrap:wrap;border-bottom:1px solid #ccded6}
+.lab-desktop #toolbar h1,.lab-desktop #toolbar .tip{display:none}
+.lab-desktop #toolbar button{min-height:34px;padding:6px 10px;font-size:13px;white-space:nowrap}
+.lab-desktop #toolbar [data-mode],.lab-desktop #gridBtn,.lab-desktop #snapBtn{background:white;color:#265943;border:1px solid #c7dbd3}
+.lab-desktop #toolbar [data-mode].active{background:#176d55;color:white;border-color:#176d55}
+.lab-desktop #toolbar [aria-pressed=true]:not([data-mode]){background:#dcf4e9;color:#146247;border-color:#62aa92}
+.lab-desktop #toolbar .danger{background:#fff1ec;color:#9d4226;border:1px solid #efd4c7}
+.lab-desktop #left{border-right:1px solid #c8ddd3;scrollbar-gutter:stable}
+.lab-desktop #left h2{color:#154837;font-size:15px}
+.lab-desktop #left h2::after{color:#407565;font-size:12px;font-weight:400}
+.lab-desktop #left .section{padding-bottom:9px;margin-bottom:10px}
+.lab-desktop #left button{font-size:13px;min-height:32px;padding:6px 5px}
+.lab-desktop #toolbar button,.lab-desktop #left button{line-height:1.35}
+.lab-desktop #left label,.lab-desktop .rowItem .meta{color:#466456}
+.lab-desktop .note,.lab-desktop .rowItem{background:#eaf3ef;color:#36554b;border-color:#cbded4;overflow-wrap:anywhere}
+.lab-desktop .rowItem.active{outline:2px solid #398d70}
+.lab-desktop button:hover:not(:disabled){filter:brightness(.94)}
+.lab-desktop button:disabled{opacity:.47;cursor:default}
+.lab-desktop :focus-visible{outline:2px solid #229070;outline-offset:2px}
+.lab-desktop .hint,.lab-desktop #status{max-width:94%;white-space:normal;text-align:center;line-height:1.55;color:white;background:#173f39e3;padding:5px 9px;border-radius:7px}
+.lab-desktop #canvasWrap{border-color:#d0ddd8}
+.lab-desktop #canvasWrap,.lab-desktop #threeWrap{overflow:hidden}
+.lab-desktop .viewTools{position:absolute;right:10px;top:55px;display:grid;gap:4px}
+.lab-desktop .viewTools button{width:40px;height:34px;background:#f5fbf8;color:#174838;padding:0;font-size:16px;box-shadow:0 1px 3px #0002}
+.lab-desktop #sceneFit{position:absolute;top:12px;right:12px;z-index:4;background:#f5fbf8;color:#164b3b;border:1px solid #c0d7cf;padding:7px 10px;font-size:13px}
+.lab-desktop #main.focus-plan{grid-template-columns:clamp(244px,21vw,314px) minmax(0,1fr) 0}
+.lab-desktop #main.focus-scene{grid-template-columns:clamp(244px,21vw,314px) 0 minmax(0,1fr)}
+.lab-desktop #layoutMode{width:auto;font-size:13px;height:34px;padding:4px 6px}
+}
+#wallPanel{background:#eaf4f0;padding:10px;border-radius:8px;margin:8px 0}
+#wallPanel [type=number]{width:100%}
+#wallPanel button{margin-top:8px;width:100%}
+#wallPanel .grid2{grid-template-columns:1.35fr 1fr}
+#wallPanel label{min-width:0}
+#wallPanel select{width:100%}
+#wallPanel .note{padding:6px 0 0}
+#wallPanel[hidden],.viewTools[hidden],#layoutMode[hidden],#redoBtn[hidden]{display:none!important}
+
 </style></head>
 <body>
   <div id="app">
     <div id="toolbar">
       <h1>工地试验室建设</h1>
       <button id="modeSelect" class="active" data-mode="select">选择</button>
-      <button id="deletePicked" class="danger">删除选中物品</button>
+      <button id="deletePicked" class="danger">删除选中</button>
       <button id="modeDoor" data-mode="door">门</button>
       <button id="modeWindow" data-mode="window">窗</button>
       <button id="modeYard" data-mode="yard">场地构件</button>
@@ -249,7 +291,9 @@ body{color:#22483c;background:#f1f6f3}#toolbar,#left{background:#f8fbf9;color:#2
       <button id="saveBtn" class="green">保存工程</button>
       <button id="loadBtn">读取工程</button>
       <input id="loadInput" type="file" accept="application/json" style="display:none">
-      <button id="undoBtn" class="danger">返回上一步</button>
+      <button id="undoBtn" title="撤销上一步 (Ctrl+Z)">撤销</button>
+    <button id="redoBtn" title="恢复上一步 (Ctrl+Y)" hidden>重做</button>
+    <select id="layoutMode" aria-label="视图布局" hidden><option value="">双视图</option><option value="focus-plan">仅平面图</option><option value="focus-scene">仅三维图</option></select>
       <span class="tip">2D：滚轮缩放 / 右键平移 / 拖动整排 / 旋转整排</span>
     </div>
     <div id="main">
@@ -276,7 +320,7 @@ body{color:#22483c;background:#f1f6f3}#toolbar,#left{background:#f8fbf9;color:#2
             <label>边角度 °<input id="customAng" type="number" value="0" step="1"></label>
           </div>
           <div class="grid2" style="margin-top:8px">
-            <button id="applySite" class="red">应用场地</button>
+            <button id="applySite" class="green">应用场地</button>
             <button id="fitView">居中显示</button>
           </div>
           <button id="addCustomEdge" class="small" style="width:100%;margin-top:8px">按长度和角度添加自定义边</button>
@@ -373,7 +417,7 @@ body{color:#22483c;background:#f1f6f3}#toolbar,#left{background:#f8fbf9;color:#2
                 <option value="fire">消防砂池水池</option>
                 <option value="sedimentation">3级沉淀池</option>
                 <option value="flag">红旗台</option>
-                <option value="wall">围墙</option>
+                <option value="wall">围墙 / 围栏</option>
                 <option value="culture">文化栏</option>
               </select>
             </label>
@@ -381,9 +425,15 @@ body{color:#22483c;background:#f1f6f3}#toolbar,#left{background:#f8fbf9;color:#2
           </div>
           <div class="grid2" style="margin-top:8px">
             <label>构件角度 °<input id="yardAngle" type="number" value="0" step="1"></label>
-            <button id="deleteOpening" class="danger">删除选中门窗</button>
+            <button id="deleteOpening" class="danger">删除门窗</button>
           </div>
-          <div class="note" style="margin-top:8px">点“场地构件”后，在2D图上点哪里就放哪里。</div>
+          <div id="wallPanel" hidden>
+      <div class="grid2"><label>围栏样式<select id="wallStyle"><option value="rail">金属竖栏</option><option value="panel">蓝灰围挡</option><option value="masonry">白墙灰瓦</option><option value="timber">木色横栏</option></select></label>
+      <label>高度（米）<input id="wallHeight" type="number" min="0.6" max="4" step="0.05" value="1.45"></label></div>
+      <button id="applyFence">沿场地边界布置</button>
+      <div class="note">随场地形状变化，靠近边界的大门自动留出入口。重复应用会更新原围栏。</div>
+     </div>
+     <div class="note" id="yardHint" style="margin-top:8px">选择构件后，点“场地构件”，在平面图中放置。按 Esc 退出放置。</div>
         </div>
 
         <div class="section">
@@ -590,11 +640,13 @@ body{color:#22483c;background:#f1f6f3}#toolbar,#left{background:#f8fbf9;color:#2
 
       <section id="canvasWrap">
         <canvas id="plan"></canvas>
+    <div class="viewTools" hidden><button id="planPlus" title="放大" aria-label="放大平面图">＋</button><button id="planMinus" title="缩小" aria-label="缩小平面图">−</button><button id="planFit" title="完整场地" aria-label="完整显示场地">全图</button></div>
         <div id="status">准备好了</div>
-        <div class="hint">左键选择/拖动/放门窗构件，右键拖动画布，滚轮缩放，双击自定义场地闭合</div>
+        <div class="hint">拖动摆放 · 右键平移 · 滚轮缩放 · Esc 结束放置</div>
       </section>
 
       <section id="threeWrap">
+        <button id="sceneFit" hidden title="将场地完整放入三维视图">三维全景</button>
         <div id="threeBlocker">三维视图未能初始化，可继续使用二维布局；请检查设备是否支持 WebGL。</div>
         <div class="hint">3D：左键旋转，滚轮缩放，右键平移，可转到正面/背面/侧面</div>
       </section>
@@ -629,7 +681,12 @@ body{color:#22483c;background:#f1f6f3}#toolbar,#left{background:#f8fbf9;color:#2
       arch: { name: "金属拱形大棚", wall: "#d7dde3", roof: "#aeb8c2", h: 4.2, roofH: 1.2, fixedD: 20 }
     };
 
-    const state = {
+    const desktopLab=!!window.parent.DesktopFiles;
+  const fenceStyles={rail:["金属竖栏","#95bece"],panel:["蓝灰围挡","#6aaee6"],masonry:["白墙灰瓦","#f0ead9"],timber:["木色横栏","#d5a16e"]};
+  const wallStyle=item=>Object.hasOwn(fenceStyles,item?.style)?item.style:"rail";
+  const wallHeight=item=>Math.min(4,Math.max(.6,Number(item?.height)||1.45));
+  const redoStack=[];
+  const state = {
       mode: "select",
       shape: "rect",
       siteW: 40,
@@ -828,6 +885,7 @@ body{color:#22483c;background:#f1f6f3}#toolbar,#left{background:#f8fbf9;color:#2
         siteW: state.siteW,
         siteH: state.siteH,
         site: state.site,
+        edgeText: state.edgeText||"",
         custom: state.custom,
         rows: state.rows,
         yard: state.yard,
@@ -840,20 +898,30 @@ body{color:#22483c;background:#f1f6f3}#toolbar,#left{background:#f8fbf9;color:#2
         nextId: state.nextId
       });
     }
+    function historyControls(){
+      $("undoBtn").disabled=!state.history.length;
+      $("redoBtn").disabled=!redoStack.length;
+    }
     function pushHistory() {
       state.history.push(snapshot());
-      if (state.history.length > 80) state.history.shift();
+      if(state.history.length>80)state.history.shift();
+      redoStack.length=0;historyControls();
     }
-    function undo() {
-      const last = state.history.pop();
-      if (!last) return setStatus("没有上一步了");
-      const data = JSON.parse(last);
-      Object.assign(state, data);
-      refreshList();
-      render2d();
-      rebuild3d();
-      setStatus("已返回上一步");
+    function syncSiteControls(){
+      $("siteW").value=state.siteW;$("siteH").value=state.siteH;
+      if(state.edgeText!=null)$("edgeLens").value=state.edgeText;
+      document.querySelectorAll(".shapeBtn").forEach(b=>b.classList.toggle("active",state.shape===b.dataset.shape));
+      updateFencePanel(true);historyControls();
     }
+    function restoreStep(from,to,msg){
+      if(!from.length||state.dragging)return;
+      to.push(snapshot());
+      Object.assign(state,JSON.parse(from.pop()),{panning:null,hoverPlacement:null,drawingCustom:false});
+      syncSiteControls();syncSelectedRoomInput();refreshList();render2d();rebuild3d();setStatus(msg);
+      persistProjectDraft();
+    }
+    function undo(){restoreStep(state.history,redoStack,"已撤销");}
+    function redo(){restoreStep(redoStack,state.history,"已重做");}
     function projectData() {
       return {
         app: "工地试验室活动板房",
@@ -889,7 +957,7 @@ body{color:#22483c;background:#f1f6f3}#toolbar,#left{background:#f8fbf9;color:#2
         panning: null,
         hoverPlacement: null
       });
-      state.history = [];
+      state.history = [];redoStack.length=0;syncSiteControls();fitView();if(desktopLab)fitScene();
       refreshList();
       render2d();
       rebuild3d();
@@ -963,7 +1031,8 @@ body{color:#22483c;background:#f1f6f3}#toolbar,#left{background:#f8fbf9;color:#2
 
     function computeSite() {
       const w = state.siteW, h = state.siteH;
-      const lens = parseLens($("edgeLens").value);
+      state.edgeText=$("edgeLens").value;
+      const lens = parseLens(state.edgeText);
       if (state.shape === "custom" && state.custom.length >= 3) return [...state.custom];
       if (state.shape === "circle") {
         const r = Math.min(w, h) / 2;
@@ -1056,9 +1125,12 @@ body{color:#22483c;background:#f1f6f3}#toolbar,#left{background:#f8fbf9;color:#2
     function hitYard(p, includeWall = false) {
       for (let i = state.yard.length - 1; i >= 0; i--) {
         const y = state.yard[i];
-        if (y.type === "wall" && !includeWall) continue;
+        if(y.type==="wall"){
+          if(includeWall&&projectBoundary(p)?.distance<=Math.max(.18,6/state.scale))return y;
+          continue;
+        }
         const size = yardSize(y.type);
-        const dx = p.x - y.x, dy = p.y - y.y;
+        const a=rad(y.rot||0),dx=(p.x-y.x)*Math.cos(a)+(p.y-y.y)*Math.sin(a),dy=(p.y-y.y)*Math.cos(a)-(p.x-y.x)*Math.sin(a);
         if (Math.abs(dx) <= size.w / 2 + .4 && Math.abs(dy) <= size.d / 2 + .4) return y;
       }
       return null;
@@ -1410,14 +1482,15 @@ body{color:#22483c;background:#f1f6f3}#toolbar,#left{background:#f8fbf9;color:#2
     }
     function drawGrid() {
       if (!state.showGrid) return;
+      const step=K*Math.max(1,Math.ceil(7/(K*state.scale)));
       ctx.strokeStyle = "rgba(255,255,255,.06)";
       ctx.lineWidth = 1;
       const tl = s2w(0, 0), br = s2w(viewW(), viewH());
-      for (let x = Math.floor(tl.x / K) * K; x < br.x; x += K) {
+      for (let x = Math.floor(tl.x / step) * step; x < br.x; x += step) {
         const a = w2s(x, tl.y), b = w2s(x, br.y);
         ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
       }
-      for (let y = Math.floor(br.y / K) * K; y < tl.y; y += K) {
+      for (let y = Math.floor(br.y / step) * step; y < tl.y; y += step) {
         const a = w2s(tl.x, y), b = w2s(br.x, y);
         ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
       }
@@ -1496,8 +1569,14 @@ body{color:#22483c;background:#f1f6f3}#toolbar,#left{background:#f8fbf9;color:#2
       ctx.fillStyle = "#1a2b3a";
       ctx.font = "bold 13px Microsoft YaHei";
       ctx.textAlign = "center";
-      ctx.fillText(`${BD[row.type].name} ${BD[row.type].kBased ? `${row.totalK}K` : `${row.totalM}m`}`, cen.x, cen.y - 8);
-      ctx.fillText(`${row.floors}层`, cen.x, cen.y + 10);
+      const title=BD[row.type].name+" "+(BD[row.type].kBased?row.totalK+"K":row.totalM+"m");
+      const pixelDepth=sz.d*state.scale;
+      if(pixelDepth>76){
+        ctx.fillText(title,cen.x,cen.y-9);
+        ctx.fillText(row.floors+"层",cen.x,cen.y+8);
+      }else if(pixelDepth>48&&sz.w*state.scale>108){
+        ctx.font="bold 11px Microsoft YaHei";ctx.fillText(title+" · "+row.floors+"层",cen.x,cen.y-8,sz.w*state.scale-6);
+      }
       if (row.slogan) {
         const p = w2s(...xy(localToWorld(row, 0, sz.d / 2 + .75)));
         ctx.fillStyle = "#e43d4f";
@@ -1531,7 +1610,11 @@ body{color:#22483c;background:#f1f6f3}#toolbar,#left{background:#f8fbf9;color:#2
           ctx.fillStyle = "#173047";
           ctx.font = "bold 12px Microsoft YaHei";
           ctx.textAlign = "center";
-          ctx.fillText(name, p.x, p.y + 27);
+          const roomPixels=width*state.scale;
+          if(roomPixels>=24&&sz.d*state.scale>=22){
+            const yOffset=sz.d*state.scale>76?27:sz.d*state.scale>48?14:1;
+            ctx.fillText(name,p.x,p.y+yOffset,Math.max(18,roomPixels-5));
+          }
           ctx.textAlign = "left";
         }
         roomStart += width;
@@ -1786,15 +1869,9 @@ body{color:#22483c;background:#f1f6f3}#toolbar,#left{background:#f8fbf9;color:#2
       }
     }
     function drawYard2d(item) {
-      const s = w2s(item.x, item.y);
-      ctx.save();
-      ctx.translate(s.x, s.y);
-      ctx.rotate(rad(item.rot || 0));
-      if (item.type === "wall") {
-        drawWall2d();
-        ctx.restore();
-        return;
-      }
+      if(item.type==="wall")return drawWall2d(item);
+      const s=w2s(item.x,item.y);
+      ctx.save();ctx.translate(s.x,s.y);ctx.rotate(-rad(item.rot||0));
       const size = yardSize(item.type);
       if (item.id === state.selected) {
         ctx.strokeStyle = "#ffeb3b";
@@ -1810,7 +1887,7 @@ body{color:#22483c;background:#f1f6f3}#toolbar,#left{background:#f8fbf9;color:#2
       } else if (item.type === "parking") {
         ctx.strokeStyle = "#e0a600"; ctx.lineWidth = 3; ctx.strokeRect(-28, -16, 56, 32);
       } else if (item.type === "gate") {
-        ctx.fillStyle = "#1c7fc6"; ctx.fillRect(-35, -5, 70, 10);
+        ctx.fillStyle = "#1c7fc6"; ctx.fillRect(-3.4*state.scale,-4,6.8*state.scale,8);
       } else if (item.type === "guard") {
         ctx.fillStyle = "#e9f1f7"; ctx.strokeStyle = "#4f91c5"; ctx.fillRect(-22, -16, 44, 32); ctx.strokeRect(-22, -16, 44, 32);
       } else if (item.type === "fire") {
@@ -1831,27 +1908,66 @@ body{color:#22483c;background:#f1f6f3}#toolbar,#left{background:#f8fbf9;color:#2
       ctx.fillText(item.name || yardName(item.type), 0, 26);
       ctx.restore();
     }
-    function drawWall2d() {
-      if (!state.site.length) return;
-      ctx.restore();
-      ctx.save();
-      ctx.strokeStyle = "#bfc7ce";
-      ctx.lineWidth = 4;
-      ctx.setLineDash([10, 5]);
-      const gates = state.yard.filter((y) => y.type === "gate").map((g) => g.x);
-      const left = -state.siteW / 2, right = state.siteW / 2, bottom = -state.siteH / 2, top = state.siteH / 2;
-      const segs = [];
-      if (gates.length) {
-        const gx = gates[0], gap = 3.5;
-        segs.push([[left, bottom], [gx - gap, bottom]], [[gx + gap, bottom], [right, bottom]]);
-      } else segs.push([[left, bottom], [right, bottom]]);
-      segs.push([[right, bottom], [right, top]], [[right, top], [left, top]], [[left, top], [left, bottom]]);
-      for (const [[x1, y1], [x2, y2]] of segs) {
-        const a = w2s(x1, y1), b = w2s(x2, y2);
-        ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
-      }
-      ctx.setLineDash([]);
+  function boundaryEdges() {
+    const edges=[];let start=0;
+    state.site.forEach((a,i)=>{
+      const b=state.site[(i+1)%state.site.length],len=Math.hypot(b.x-a.x,b.y-a.y);
+      if(len<.001)return;
+      edges.push({a,b,len,start,dx:(b.x-a.x)/len,dy:(b.y-a.y)/len});
+      start+=len;
+    });
+    return edges;
+  }
+  function projectBoundary(point,edges=boundaryEdges()) {
+    let nearest=null;
+    for(const e of edges){
+      const t=Math.max(0,Math.min(e.len,(point.x-e.a.x)*e.dx+(point.y-e.a.y)*e.dy));
+      const x=e.a.x+t*e.dx,y=e.a.y+t*e.dy,distance=Math.hypot(x-point.x,y-point.y);
+      if(!nearest||distance<nearest.distance)nearest={x,y,distance,at:e.start+t,rot:Math.atan2(e.dy,e.dx)*180/Math.PI};
     }
+    return nearest;
+  }
+  // Distances along the perimeter keep openings continuous at corners and on circles.
+  function fenceSegments() {
+    const edges=boundaryEdges(),length=edges.reduce((s,e)=>s+e.len,0);
+    if(!length)return [];
+    const gaps=[];
+    for(const gate of state.yard.filter(y=>y.type==="gate")){
+      const hit=projectBoundary(gate,edges);
+      if(!hit||hit.distance>2)continue;
+      for(const d of [-length,0,length])gaps.push([hit.at+d-3.5,hit.at+d+3.5]);
+    }
+    gaps.sort((a,b)=>a[0]-b[0]);
+    const segments=[];
+    for(const e of edges){
+      let at=e.start;const end=at+e.len;
+      function add(to){
+        if(to-at<.04)return;
+        segments.push({x:e.a.x+(at-e.start)*e.dx,y:e.a.y+(at-e.start)*e.dy,len:to-at,dx:e.dx,dy:e.dy});
+      }
+      for(const [a,b] of gaps){
+        if(b<=at)continue;
+        if(a>=end)break;
+        add(a);at=Math.max(at,b);
+        if(at>=end)break;
+      }
+      add(end);
+    }
+    return segments;
+  }
+  function drawWall2d(item) {
+    const style=wallStyle(item),selected=item.id===state.selected;
+    ctx.save();
+    ctx.lineWidth=selected?5:3;ctx.lineCap="round";
+    ctx.strokeStyle=selected?"#ffce64":fenceStyles[style][1];
+    ctx.setLineDash(style==="rail"?[6,3]:style==="timber"?[11,4]:[]);
+    ctx.beginPath();
+    for(const {x,y,len,dx,dy} of fenceSegments()){
+      const a=w2s(x,y),b=w2s(x+dx*len,y+dy*len);
+      ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);
+    }
+    ctx.stroke();ctx.restore();
+  }
     function drawHoverPlacement() {
       const h = state.hoverPlacement;
       if (h.kind === "opening") {
@@ -1980,6 +2096,7 @@ body{color:#22483c;background:#f1f6f3}#toolbar,#left{background:#f8fbf9;color:#2
     }
     function animate3d() {
       requestAnimationFrame(animate3d);
+      if($("main").classList.contains("focus-plan")||window.frameElement?.closest("[hidden]"))return;
       updateWalkMotion();
       updateRoomTour();
       if (controls) controls.update();
@@ -1989,7 +2106,7 @@ body{color:#22483c;background:#f1f6f3}#toolbar,#left{background:#f8fbf9;color:#2
     }
     function resize3d() {
       if (!renderer) return;
-      const r = threeWrap.getBoundingClientRect();
+      const r = threeWrap.getBoundingClientRect();if(!r.width||!r.height)return;
       applyMobileLightingMode();
       camera.aspect = Math.max(.1, r.width / r.height);
       camera.updateProjectionMatrix();
@@ -2016,6 +2133,7 @@ body{color:#22483c;background:#f1f6f3}#toolbar,#left{background:#f8fbf9;color:#2
       while (g.children.length) {
         const o = g.children.pop();
         o.traverse?.((c) => {
+          if(c.isInstancedMesh)c.dispose();
           c.geometry?.dispose?.();
           if (Array.isArray(c.material)) c.material.forEach((m) => m.dispose?.());
           else c.material?.dispose?.();
@@ -2029,13 +2147,13 @@ body{color:#22483c;background:#f1f6f3}#toolbar,#left{background:#f8fbf9;color:#2
       addSite3d();
       state.yard.forEach(addYard3d);
       state.rows.forEach(addRow3d);
-      focus3d();
+      if(!desktopLab)focus3d();
     }
     function addSite3d() {
       if (state.site.length < 3) return;
       const shape = new THREE.Shape();
-      shape.moveTo(state.site[0].x, state.site[0].y);
-      state.site.slice(1).forEach((p) => shape.lineTo(p.x, p.y));
+      shape.moveTo(state.site[0].x, -state.site[0].y);
+      state.site.slice(1).forEach((p) => shape.lineTo(p.x, -p.y));
       shape.closePath();
       const geo = new THREE.ExtrudeGeometry(shape, { depth: CONCRETE_H, bevelEnabled: false });
       const mat = material(0x9ea7ad, .65);
@@ -5534,7 +5652,7 @@ body{color:#22483c;background:#f1f6f3}#toolbar,#left{background:#f8fbf9;color:#2
           const post = box(.1, 2, .1, 0x60656b); post.position.set(x, 1, 0); group.add(post);
         });
       } else if (item.type === "wall") {
-        addWall3d(group);
+        group.position.set(0,0,0);group.rotation.y=0;addWall3d(group,item);
       }
     }
     function addSedimentationTankModel(group) {
@@ -5571,39 +5689,46 @@ body{color:#22483c;background:#f1f6f3}#toolbar,#left{background:#f8fbf9;color:#2
       m.position.set(x, y, z);
       group.add(m);
     }
-    function addWall3d(group) {
-      const left = -state.siteW / 2, right = state.siteW / 2, bottom = -state.siteH / 2, top = state.siteH / 2;
-      const gates = state.yard.filter((y) => y.type === "gate");
-      const gapCenter = gates[0]?.x ?? 9999;
-      const gap = 3.5;
-      const addFence = (x1, z1, x2, z2) => {
-        const len = Math.hypot(x2 - x1, z2 - z1);
-        const count = Math.max(2, Math.floor(len / 1.2));
-        for (let i = 0; i <= count; i++) {
-          const t = i / count;
-          const x = x1 + (x2 - x1) * t, z = z1 + (z2 - z1) * t;
-          const post = box(.16, 1.45, .16, 0x5d646b);
-          post.position.set(x, .72, z);
-          group.add(post);
-        }
-        cylinderBetween(group, [x1, 1.25, z1], [x2, 1.25, z2], .025, 0x2b2f35);
-        cylinderBetween(group, [x1, .62, z1], [x2, .62, z2], .025, 0x2b2f35);
-        for (let i = 0; i <= Math.floor(len / .35); i++) {
-          const t = i / Math.max(1, Math.floor(len / .35));
-          const x = x1 + (x2 - x1) * t, z = z1 + (z2 - z1) * t;
-          cylinderBetween(group, [x, .24, z], [x, 1.18, z], .012, 0x2b2f35);
-        }
-      };
-      if (Math.abs(gapCenter) < state.siteW / 2) {
-        addFence(left, bottom, gapCenter - gap, bottom);
-        addFence(gapCenter + gap, bottom, right, bottom);
-      } else {
-        addFence(left, bottom, right, bottom);
+  function addWall3d(group,item) {
+    const h=wallHeight(item),style=wallStyle(item);
+    // One instanced draw per finish rather than a mesh/material for each individual bar.
+    const parts=new Map(),temp=new THREE.Object3D();
+    for(const {x,y,len,dx,dy} of fenceSegments()){
+      const count=Math.max(1,Math.min(500,Math.ceil(len/(style==="rail"?1.8:2.6))));
+      function piece(color,t,z,w,height,depth){
+        temp.position.set(x+dx*t,z,y+dy*t);
+        temp.rotation.y=-Math.atan2(dy,dx);temp.scale.set(w,height,depth);temp.updateMatrix();
+        if(!parts.has(color))parts.set(color,[]);
+        parts.get(color).push(temp.matrix.clone());
       }
-      addFence(right, bottom, right, top);
-      addFence(right, top, left, top);
-      addFence(left, top, left, bottom);
+      const stone=style==="masonry",wood=style==="timber";
+      for(let i=0;i<=count;i++){
+        const t=i*len/count;
+        piece(stone?0xc9c9be:0x415760,t,h/2,stone?.26:.12,h,stone?.29:.12);
+        piece(stone?0x434f56:0x90a4aa,t,h+.025,stone?.34:.16,.055,stone?.36:.16);
+      }
+      const line=(color,z,height,depth)=>piece(color,len/2,z,len,height,depth);
+      if(stone){
+        line(0xe8e6da,h*.47,h*.94,.19);line(0x586370,h*.96,h*.075,.27);
+        line(0x849092,.1,.2,.22);
+      }else if(style==="panel"){
+        line(0x537e9f,h/2,h*.94,.075);line(0xc4d8df,h-.06,.08,.13);line(0x405563,.1,.16,.13);
+        const n=Math.min(1800,Math.ceil(len/.32));
+        for(let i=1;i<n;i++)piece(0x6c97b3,i*len/n,h/2,.034,h*.87,.106);
+      }else if(wood){
+        for(let i=0;i<5;i++)line(i%2?0xb37c4f:0xc28d60,h*(.16+.18*i),h*.13,.064);
+      }else{
+        line(0x45606a,h*.87,.07,.075);line(0x45606a,h*.21,.065,.075);
+        const n=Math.min(2200,Math.ceil(len/.22));
+        for(let i=1;i<n;i++)piece(0x49656d,i*len/n,h*.53,.03,h*.73,.036);
+      }
     }
+    for(const [color,matrices] of parts){
+      const mesh=new THREE.InstancedMesh(new THREE.BoxGeometry(1,1,1),material(color),matrices.length);
+      matrices.forEach((matrix,i)=>mesh.setMatrixAt(i,matrix));
+      mesh.receiveShadow=true;group.add(mesh);
+    }
+  }
     function box(w, h, d, color) {
       const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), material(color));
       m.castShadow = true;
@@ -6363,17 +6488,12 @@ body{color:#22483c;background:#f1f6f3}#toolbar,#left{background:#f8fbf9;color:#2
     }
 
     function applySite() {
-      pushHistory();
-      state.siteW = +$("siteW").value || 40;
-      state.siteH = +$("siteH").value || 30;
-      state.site = computeSite();
-      state.rows = [];
-      state.yard = [];
-      state.selected = null;
-      fitView();
-      rebuild3d();
-      refreshList();
-      setStatus("场地已应用");
+      const w=Number($("siteW").value),h=Number($("siteH").value);
+      if(!(w>0&&h>0&&Number.isFinite(w+h)))return setStatus("请填写有效的场地尺寸");
+      if(state.shape==="custom"&&state.custom.length<3)return setStatus("自定义场地至少需要三个点");
+      pushHistory();state.siteW=w;state.siteH=h;state.site=computeSite();state.drawingCustom=false;
+      fitView();rebuild3d();refreshList();
+      setStatus(state.rows.length||state.yard.length?"已保留布置，请检查边界位置":"场地已应用");
     }
     function addCustomEdgeByInput() {
       pushHistory();
@@ -6389,9 +6509,11 @@ body{color:#22483c;background:#f1f6f3}#toolbar,#left{background:#f8fbf9;color:#2
       setStatus("已按长度和角度添加边");
     }
     function fitView() {
-      state.scale = Math.min(viewW() / (state.siteW + 8), viewH() / (state.siteH + 8));
-      state.scale = Math.max(8, Math.min(38, state.scale));
-      state.panX = 0; state.panY = 0;
+      const bounds=state.site.reduce((a,p)=>[Math.min(a[0],p.x),Math.max(a[1],p.x),Math.min(a[2],p.y),Math.max(a[3],p.y)],[Infinity,-Infinity,Infinity,-Infinity]);
+      if(state.site.length<3)return;
+      const [left,right,bottom,top]=bounds;
+      state.scale=Math.max(.05,Math.min(80,viewW()/(right-left+5),Math.max(60,viewH()-70)/(top-bottom+5)));
+      state.panX=-(left+right)*state.scale/2;state.panY=(bottom+top)*state.scale/2;
       render2d();
     }
     function addRow() {
@@ -6461,6 +6583,7 @@ body{color:#22483c;background:#f1f6f3}#toolbar,#left{background:#f8fbf9;color:#2
     function applyAngle() {
       const obj = selectedRow() || selectedYard();
       if (!obj) return setStatus("先选中对象");
+      if(obj.type==="wall")return setStatus("围栏跟随场地边界，无需旋转");
       pushHistory();
       const value = +(selectedRow() ? $("rowAngle").value : $("yardAngle").value);
       obj.rot = Number.isFinite(value) ? value : 0;
@@ -6746,10 +6869,42 @@ body{color:#22483c;background:#f1f6f3}#toolbar,#left{background:#f8fbf9;color:#2
       render2d(); rebuild3d();
       setStatus("已删除选中门窗");
     }
-    function addYardAt(p) {
+    function updateFencePanel(load=false) {
+      const wall=state.yard.find(v=>v.type==="wall");
+      const on=$("yardType").value==="wall";
+      $("wallPanel").hidden=!on||!desktopLab;
+      $("yardHint").hidden=on&&desktopLab;
+      $("yardAngle").disabled=on;$("yardName").disabled=on;
+      $("applyFence").textContent=wall?"更新围栏":"沿场地边界布置";
+      if(load&&wall){
+        $("wallStyle").value=wallStyle(wall);$("wallHeight").value=wallHeight(wall);
+      }
+    }
+    function applyFence(){
+      if(state.site.length<3||state.drawingCustom)return setStatus("请先闭合场地边界");
+      const input=$("wallHeight"),height=Number(input.value);
+      if(height<.6||height>4||!Number.isFinite(height)){input.focus();return setStatus("高度范围为 0.6 至 4 米");}
       pushHistory();
-      const type = $("yardType").value;
-      const item = { id: nextId("yard"), type, name: $("yardName").value.trim(), x: type === "wall" ? 0 : snap(p.x), y: type === "wall" ? 0 : snap(p.y), rot: +( $("yardAngle").value || 0) };
+      const wall=state.yard.find(y=>y.type==="wall")||{type:"wall",id:nextId("yard")};
+      Object.assign(wall,{x:0,y:0,rot:0,style:$("wallStyle").value,height});
+      state.yard=state.yard.filter(y=>y.type!=="wall");
+      state.yard.unshift(wall);
+      state.selected=wall.id;state.selectedKind="yard";state.selectedOpening=state.selectedInterior=state.selectedRoom=null;
+      setMode("select");refreshList();render2d();rebuild3d();updateFencePanel();
+      setStatus(fenceStyles[wall.style][0]+" · 高 "+height+" 米");
+    }
+    function snapGate(item){
+      if(item.type!=="gate"||!state.snap)return;
+      const hit=projectBoundary(item);
+      if(hit&&hit.distance<=1.5)Object.assign(item,{x:hit.x,y:hit.y,rot:hit.rot});
+    }
+    function addYardAt(p) {
+      const type=$("yardType").value;
+      if(type==="wall")return applyFence();
+      pushHistory();
+      const item={id:nextId("yard"),type,name:$("yardName").value.trim(),x:snap(p.x),y:snap(p.y),rot:Number($("yardAngle").value)||0};
+      snapGate(item);
+      state.selectedOpening=state.selectedInterior=state.selectedRoom=null;
       state.yard.push(item);
       state.selected = item.id;
       state.selectedKind = "yard";
@@ -6759,9 +6914,11 @@ body{color:#22483c;background:#f1f6f3}#toolbar,#left{background:#f8fbf9;color:#2
     function yardName(type) {
       return ({ flower: "花坛", tree: "树木", parking: "车位", gate: "大门", guard: "门卫室", fire: "消防砂池水池", sedimentation: "3级沉淀池", flag: "红旗台", wall: "围墙", culture: "文化栏" })[type] || "构件";
     }
+    function escapeLabel(text){const label=document.createElement("span");label.textContent=text;return label.innerHTML;}
     function refreshList() {
+      $("applyFence").textContent=state.yard.some(y=>y.type==="wall")?"更新围栏":"沿场地边界布置";
       const rows = state.rows.map((r) => `<div class="rowItem ${r.id === state.selected ? "active" : ""}" data-kind="row" data-id="${r.id}"><span>${BD[r.type].name}</span><span class="meta">${BD[r.type].kBased ? `${r.totalK}K` : `${r.totalM}m`} / ${rowParts(r).join("+")}</span><button class="deleteItem" data-kind="row" data-id="${r.id}">删除</button></div>`);
-      const yards = state.yard.map((y) => `<div class="rowItem ${y.id === state.selected ? "active" : ""}" data-kind="yard" data-id="${y.id}"><span>${yardName(y.type)}</span><span class="meta">${y.name || "构件"}</span><button class="deleteItem" data-kind="yard" data-id="${y.id}">删除</button></div>`);
+      const yards = state.yard.map((y) => `<div class="rowItem ${y.id === state.selected ? "active" : ""}" data-kind="yard" data-id="${y.id}"><span>${yardName(y.type)}</span><span class="meta">${y.type==="wall"?fenceStyles[wallStyle(y)][0]+" · "+wallHeight(y)+" m":y.name?escapeLabel(y.name):"构件"}</span><button class="deleteItem" data-kind="yard" data-id="${y.id}">删除</button></div>`);
       const openings = state.rows.flatMap((r) => r.openings.map((op) => `<div class="rowItem ${op.id === state.selectedOpening ? "active" : ""}" data-kind="opening" data-row="${r.id}" data-id="${op.id}"><span>${op.kind === "door" ? "门" : "窗"} ${op.floor || 1}F</span><span class="meta">${BD[r.type].name} / ${op.wall}</span><button class="deleteItem" data-kind="opening" data-row="${r.id}" data-id="${op.id}">删除</button></div>`));
       const interiors = state.rows.flatMap((r) => (r.interiors || []).filter((item) => !item.autoToilet && !item.autoCuring).map((item) => `<div class="rowItem ${item.id === state.selectedInterior ? "active" : ""}" data-kind="interior" data-row="${r.id}" data-id="${item.id}"><span>${item.name || interiorDef(item.type).name}</span><span class="meta">${item.floor || 1}F / 房间${(item.room || 0) + 1}</span><button class="deleteItem" data-kind="interior" data-row="${r.id}" data-id="${item.id}">删除</button></div>`));
       $("rowList").innerHTML = [...rows, ...yards, ...openings, ...interiors].join("") || "<div class='note'>暂无</div>";
@@ -6792,6 +6949,7 @@ body{color:#22483c;background:#f1f6f3}#toolbar,#left{background:#f8fbf9;color:#2
           }
           state.selected = el.dataset.id;
           state.selectedKind = el.dataset.kind;
+          if(selectedYard()?.type==="wall")showFenceSettings();
           state.selectedOpening = null;
           state.selectedInterior = null;
           state.selectedRoom = null;
@@ -6828,8 +6986,95 @@ body{color:#22483c;background:#f1f6f3}#toolbar,#left{background:#f8fbf9;color:#2
       refreshList(); render2d(); rebuild3d();
       setStatus("已删除");
     }
+        let frame2d;
+    function schedulePlan(){
+      if(!frame2d)frame2d=requestAnimationFrame(()=>{frame2d=0;render2d();});
+    }
+    function showSettingsFor(id){
+      if(!desktopLab)return;
+      const panel=$(id)?.closest(".section");if(!panel)return;
+      panel.classList.remove("collapsed");
+      panel.querySelector("h2").setAttribute("aria-expanded","true");
+      const left=$("left"),a=left.getBoundingClientRect(),b=panel.getBoundingClientRect();
+      if(b.top<a.top||b.height>a.height)left.scrollTop+=b.top-a.top-6;
+      else if(b.bottom>a.bottom)left.scrollTop+=b.bottom-a.bottom+6;
+    }
+    function showFenceSettings(){
+      $("yardType").value="wall";updateFencePanel(true);showSettingsFor("yardType");
+    }
+    function markPlanControls(){
+      $("gridBtn").setAttribute("aria-pressed",String(state.showGrid));
+      $("snapBtn").setAttribute("aria-pressed",String(state.snap));
+      $("gridBtn").title=state.showGrid?"隐藏网格":"显示网格";
+      $("snapBtn").title=state.snap?"关闭吸附，自由移动":"打开网格吸附";
+    }
+    function fitScene(){
+      if(!camera||!controls||!state.site.length)return;
+      if(state.firstPerson)exitRoomView();
+      const bounds=new THREE.Box3();
+      for(const p of state.site)bounds.expandByPoint(new THREE.Vector3(p.x,0,p.y));
+      const center=bounds.getCenter(new THREE.Vector3()),radius=Math.max(3,bounds.getSize(new THREE.Vector3()).length()*.53);
+      const halfAngle=rad(camera.fov/2),angle=Math.min(halfAngle,Math.atan(Math.tan(halfAngle)*camera.aspect));
+      const distance=Math.min(400,radius/Math.sin(angle));
+      controls.target.copy(center);
+      camera.position.copy(center).addScaledVector(new THREE.Vector3(.58,.85,1).normalize(),distance);
+      controls.update();
+    }
+    function changeLayout(){
+      const main=$("main");
+      main.classList.remove("focus-plan","focus-scene");
+      const value=$("layoutMode").value;
+      if(value)main.classList.add(value);
+      resizePlan();resize3d();if(value!=="focus-scene")fitView();
+    }
+    function zoomPlan(factor){
+      const old=state.scale;
+      state.scale=Math.min(90,Math.max(.05,old*factor));
+      state.panX*=state.scale/old;state.panY*=state.scale/old;render2d();
+    }
+    function deletePicked(){
+      if(state.selectedOpening)return deleteOpening();
+      if(state.selectedInterior)return deleteSelectedInteriorOnly();
+      if(!state.selected)return setStatus("先选择要删除的对象");
+      const row=selectedRow();
+      if(row&&!confirm("这会同时删除该排房屋及其内部设施，确认删除？"))return;
+      deletePlaced(state.selected,row?"row":"yard");
+      updateFencePanel();
+    }
+    function installLabControls(){
+      if(!desktopLab)return;
+      document.body.classList.add("lab-desktop");
+      $("redoBtn").hidden=$("layoutMode").hidden=document.querySelector(".viewTools").hidden=false;
+      $("planPlus").onclick=()=>zoomPlan(1.2);$("planMinus").onclick=()=>zoomPlan(1/1.2);$("planFit").onclick=fitView;
+      $("layoutMode").onchange=changeLayout;$("redoBtn").onclick=redo;
+      $("sceneFit").hidden=false;$("sceneFit").onclick=fitScene;
+      $("applyFence").onclick=applyFence;
+      $("yardType").onchange=()=>{updateFencePanel(true);setMode("yard");};
+      markPlanControls();
+      for(const id of ["snapBtn","gridBtn"])$(id).addEventListener("click",markPlanControls);
+      document.addEventListener("keydown",e=>{
+        if(e.isComposing||e.defaultPrevented||e.target.matches("input,textarea,select,[contenteditable]")||document.querySelector("dialog[open]")||state.dragging)return;
+        const key=e.key.toLowerCase();
+        if(e.ctrlKey&&(key==="z"||key==="y")){e.preventDefault();if(key==="y"||e.shiftKey)redo();else undo();return;}
+        if(e.ctrlKey||e.metaKey||e.altKey)return;
+        if(key==="escape"){
+          if(state.drawingCustom){state.drawingCustom=false;if(state.history.length)undo();}
+          setMode("select");state.hoverPlacement=null;render2d();
+        }
+        if(key==="delete"&&!e.repeat){e.preventDefault();deletePicked();persistProjectDraft();}
+      });
+    }
+
     function setMode(mode) {
       state.mode = mode;
+      if(desktopLab){
+        state.hoverPlacement=null;
+        const id={yard:"yardType",interior:"interiorType",door:"doorType",window:"windowType"}[mode];
+        if(id&&$("layoutMode").value==="focus-scene"){$("layoutMode").value="";changeLayout();}
+        if(id)showSettingsFor(id);
+        plan.style.cursor=mode==="select"?"default":"crosshair";
+        render2d();
+      }
       document.querySelectorAll("#toolbar button[data-mode]").forEach((b) => b.classList.toggle("active", b.dataset.mode === mode));
       setStatus(mode === "door" ? "点击墙边放门" : mode === "window" ? "点击墙边放窗" : mode === "yard" ? "点击场地放构件" : mode === "interior" ? "点击房间内部放装修物品" : "选择模式");
     }
@@ -6838,21 +7083,23 @@ body{color:#22483c;background:#f1f6f3}#toolbar,#left{background:#f8fbf9;color:#2
       e.preventDefault();
       const rect = plan.getBoundingClientRect();
       const before = s2w(e.clientX - rect.left, e.clientY - rect.top);
-      state.scale = Math.max(5, Math.min(90, state.scale * (e.deltaY > 0 ? .9 : 1.1)));
+      state.scale = Math.max(.05, Math.min(90, state.scale * (e.deltaY > 0 ? 1/1.1 : 1.1)));
       const after = s2w(e.clientX - rect.left, e.clientY - rect.top);
       state.panX += (after.x - before.x) * state.scale;
       state.panY -= (after.y - before.y) * state.scale;
-      render2d();
+      schedulePlan();
     }, { passive: false });
 
     plan.addEventListener("mousedown", (e) => {
       const rect = plan.getBoundingClientRect();
       const p = s2w(e.clientX - rect.left, e.clientY - rect.top);
-      if (e.button === 2) {
+      if (e.button === 2 || e.button === 1) {
         state.panning = { x: e.clientX, y: e.clientY, panX: state.panX, panY: state.panY };
         return;
       }
       if (state.drawingCustom) {
+        if(e.detail>1)return;
+        const last=state.custom.at(-1);if(last&&last.x===snap(p.x)&&last.y===snap(p.y))return;
         state.custom.push({ x: snap(p.x), y: snap(p.y) });
         render2d();
         return;
@@ -6862,7 +7109,6 @@ body{color:#22483c;background:#f1f6f3}#toolbar,#left{background:#f8fbf9;color:#2
       if (state.mode === "interior") return addInteriorAt(p);
       const interiorHit = hitInterior(p);
       if (interiorHit) {
-        pushHistory();
         state.selected = interiorHit.row.id;
         state.selectedKind = "row";
         state.selectedOpening = null;
@@ -6871,7 +7117,7 @@ body{color:#22483c;background:#f1f6f3}#toolbar,#left{background:#f8fbf9;color:#2
         syncInteriorSelectionInputs(interiorHit.item);
         syncSelectedRoomInput();
         state.dragging = {
-          id: interiorHit.item.id,
+          downX:p.x,downY:p.y,id: interiorHit.item.id,
           rowId: interiorHit.row.id,
           kind: "interior",
           startX: interiorHit.item.x,
@@ -6893,25 +7139,24 @@ body{color:#22483c;background:#f1f6f3}#toolbar,#left{background:#f8fbf9;color:#2
       }
       const row = hitRow(p);
       if (row) {
-        pushHistory();
         state.selected = row.id;
         state.selectedKind = "row";
         state.selectedOpening = null;
         state.selectedInterior = null;
         state.selectedRoom = roomIndexAt(row, p);
         syncSelectedRoomInput();
-        state.dragging = { id: row.id, kind: "row", startX: row.x, startY: row.y, mx: p.x, my: p.y };
+        state.dragging = { downX:p.x,downY:p.y,id: row.id, kind: "row", startX: row.x, startY: row.y, mx: p.x, my: p.y };
         refreshList(); render2d(); rebuild3d();
         return;
       }
       const yard = hitYard(p, false) || hitYard(p, true);
       if (yard) {
-        pushHistory();
         state.selected = yard.id;
         state.selectedKind = "yard";
         state.selectedOpening = null;
         state.selectedInterior = null;
-        state.dragging = { id: yard.id, kind: "yard", startX: yard.x, startY: yard.y, mx: p.x, my: p.y };
+        if(yard.type==="wall"){showFenceSettings();refreshList();render2d();return;}
+        state.dragging = { downX:p.x,downY:p.y,id: yard.id, kind: "yard", startX: yard.x, startY: yard.y, mx: p.x, my: p.y };
         refreshList(); render2d(); rebuild3d();
         return;
       }
@@ -6928,10 +7173,14 @@ body{color:#22483c;background:#f1f6f3}#toolbar,#left{background:#f8fbf9;color:#2
       if (state.panning) {
         state.panX = state.panning.panX + e.clientX - state.panning.x;
         state.panY = state.panning.panY + e.clientY - state.panning.y;
-        render2d();
+        schedulePlan();
         return;
       }
       if (state.dragging) {
+        if(!state.dragging.moved){
+          if(Math.hypot(p.x-state.dragging.downX,p.y-state.dragging.downY)*state.scale<3)return;
+          pushHistory();state.dragging.moved=true;
+        }
         if (state.dragging.kind === "interior") {
           const row = state.rows.find((r) => r.id === state.dragging.rowId);
           const item = row?.interiors?.find((v) => v.id === state.dragging.id);
@@ -6945,16 +7194,17 @@ body{color:#22483c;background:#f1f6f3}#toolbar,#left{background:#f8fbf9;color:#2
             if (interiorDef(item.type).wallBack) snapBackToWall(row, item);
             if (item.type === "partitionDoor") snapPartitionDoorToWall(row, item);
             if (item.type === "partitionWall") updatePartitionDoorsForWall(row, item);
-            render2d(); rebuild3d();
+            schedulePlan();
           }
           return;
         }
         const obj = state.dragging.kind === "yard" ? state.yard.find((r) => r.id === state.dragging.id) : state.rows.find((r) => r.id === state.dragging.id);
         obj.x = snap(state.dragging.startX + p.x - state.dragging.mx);
         obj.y = snap(state.dragging.startY + p.y - state.dragging.my);
-        render2d(); rebuild3d();
+        snapGate(obj);schedulePlan();
         return;
       }
+      if(state.mode==="select"&&!state.hoverPlacement)return;
       state.hoverPlacement = null;
       if ((state.mode === "door" || state.mode === "window") && (selectedRow() || hitRow(p))) {
         const row = selectedRow() || hitRow(p);
@@ -6974,10 +7224,13 @@ body{color:#22483c;background:#f1f6f3}#toolbar,#left{background:#f8fbf9;color:#2
       }
       render2d();
     });
-    window.addEventListener("mouseup", () => {
-      state.dragging = null;
-      state.panning = null;
-    });
+    function finishDrag(){
+      const changed=state.dragging?.moved;
+      state.dragging=null;state.panning=null;
+      if(changed){render2d();rebuild3d();persistProjectDraft();}
+    }
+    window.addEventListener("mouseup",finishDrag);
+    window.addEventListener("blur",finishDrag);
     plan.addEventListener("dblclick", () => {
       if (state.drawingCustom && state.custom.length >= 3) {
         state.site = computeSite();
@@ -6998,9 +7251,11 @@ body{color:#22483c;background:#f1f6f3}#toolbar,#left{background:#f8fbf9;color:#2
 
     document.querySelectorAll(".shapeBtn").forEach((btn) => {
       btn.addEventListener("click", () => {
+        pushHistory();
         state.shape = btn.dataset.shape;
         state.drawingCustom = state.shape === "custom";
         if (state.drawingCustom) { state.custom = []; state.site = []; }
+        else { state.site=computeSite();rebuild3d();fitView(); }
         document.querySelectorAll(".shapeBtn").forEach((b) => b.classList.toggle("active", b === btn));
         setStatus(state.drawingCustom ? "在2D图上逐点点击，双击闭合" : "选择了场地形状");
         render2d();
@@ -7009,7 +7264,7 @@ body{color:#22483c;background:#f1f6f3}#toolbar,#left{background:#f8fbf9;color:#2
     document.querySelectorAll("#toolbar button[data-mode]").forEach((btn) => btn.addEventListener("click", () => setMode(btn.dataset.mode)));
     $("gridBtn").addEventListener("click", () => { state.showGrid = !state.showGrid; render2d(); });
     $("snapBtn").addEventListener("click", () => { state.snap = !state.snap; setStatus(state.snap ? "吸附已开" : "吸附已关"); });
-    $("deletePicked").addEventListener("click", deleteSelectedInteriorOnly);
+    $("deletePicked").addEventListener("click", desktopLab?deletePicked:deleteSelectedInteriorOnly);
     $("saveBtn").addEventListener("click", saveProject);
     $("loadBtn").addEventListener("click", () => $("loadInput").click());
     $("loadInput").addEventListener("change", (e) => loadProjectFile(e.target.files?.[0]));
@@ -7021,7 +7276,7 @@ body{color:#22483c;background:#f1f6f3}#toolbar,#left{background:#f8fbf9;color:#2
     $("saveRoomName").addEventListener("click", saveSelectedRoomName);
     $("rotateRow").addEventListener("click", rotateRow);
     $("applyAngle").addEventListener("click", applyAngle);
-    $("deleteSelected").addEventListener("click", deleteSelected);
+    $("deleteSelected").addEventListener("click", desktopLab?deletePicked:deleteSelected);
     $("deleteOpening").addEventListener("click", deleteOpening);
     $("equipmentCategory").addEventListener("change", () => { filterInteriorOptions(); syncInteriorInputs(); });
     $("interiorType").addEventListener("change", syncInteriorInputs);
@@ -7040,7 +7295,7 @@ body{color:#22483c;background:#f1f6f3}#toolbar,#left{background:#f8fbf9;color:#2
         section.classList.add("collapsed");
         const title = section.querySelector("h2");
         if (!title) return;
-        title.setAttribute("role", "button");
+        title.setAttribute("role", "button");title.tabIndex=0;title.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();title.click();}});
         title.setAttribute("aria-expanded", "false");
         title.addEventListener("click", () => {
           const collapsed = section.classList.toggle("collapsed");
@@ -7050,7 +7305,7 @@ body{color:#22483c;background:#f1f6f3}#toolbar,#left{background:#f8fbf9;color:#2
     }
 
     function boot() {
-      setupCollapsibleSections();
+      setupCollapsibleSections();installLabControls();
       resizePlan();
       state.site = computeSite();
       fitView();
@@ -7059,6 +7314,7 @@ body{color:#22483c;background:#f1f6f3}#toolbar,#left{background:#f8fbf9;color:#2
       filterInteriorOptions();
       syncInteriorInputs();
       setMode("select");
+      if(desktopLab){showSettingsFor("siteW");showSettingsFor("yardType");$("left").scrollTop=0;fitScene();}
     }
     boot();
     // Current project draft is separate from the user's explicitly saved project.

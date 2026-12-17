@@ -1,0 +1,148 @@
+[
+  {
+    "code": "JTG E42-2005",
+    "name": "公路工程集料试验规程",
+    "newCode": "JTG 3432-2024",
+    "newName": "公路工程集料试验规程",
+    "newImpDate": "2024-05-01",
+    "sourceUrl": "https://xxgk.mot.gov.cn/2020/jigou/glj/202403/t20240301_4032013.html"
+  },
+  {
+    "code": "JTG E51-2009",
+    "name": "公路工程无机结合料稳定材料试验规程",
+    "newCode": "JTG 3441-2024",
+    "newName": "公路工程无机结合料稳定材料试验规程",
+    "newImpDate": "2024-05-01",
+    "sourceUrl": "https://xxgk.mot.gov.cn/2020/jigou/glj/202403/t20240301_4032012.html"
+  },
+  {
+    "code": "JTG E40-2007",
+    "name": "公路土工试验规程",
+    "newCode": "JTG 3430-2020",
+    "newName": "公路土工试验规程",
+    "newImpDate": "2021-01-01",
+    "sourceUrl": "https://xxgk.mot.gov.cn/jigou/glj/202008/t20200818_3452949.html"
+  },
+  {
+    "code": "JTG E30-2005",
+    "name": "公路工程水泥及水泥混凝土试验规程",
+    "newCode": "JTG 3420-2020",
+    "newName": "公路工程水泥及水泥混凝土试验规程",
+    "newImpDate": "2021-03-01",
+    "sourceUrl": "https://xxgk.mot.gov.cn/jigou/glj/202011/t20201119_3491866.html"
+  },
+  {
+    "code": "JTG E20-2011",
+    "name": "公路工程沥青及沥青混合料试验规程",
+    "newCode": "JTG 3410-2025",
+    "newName": "公路工程沥青及沥青混合料试验规程",
+    "newImpDate": "2025-10-01",
+    "sourceUrl": "https://xxgk.mot.gov.cn/jigou/glj/202508/t20250822_4175218.html"
+  },
+  {
+    "code": "GB/T 50082-2009",
+    "name": "普通混凝土长期性能和耐久性能试验方法标准",
+    "newCode": "GB/T 50082-2024",
+    "newName": "混凝土长期性能和耐久性能试验方法标准",
+    "newImpDate": "2025-01-01",
+    "sourceUrl": "https://www.mohurd.gov.cn/gongkai/zc/wjk/art/2024/art_17339_780101.html"
+  },
+  {
+    "code": "GB 50500-2013",
+    "name": "建设工程工程量清单计价规范",
+    "newCode": "GB/T 50500-2024",
+    "newName": "建设工程工程量清单计价标准",
+    "newImpDate": "2025-09-01",
+    "sourceUrl": "https://www.mohurd.gov.cn/gongkai/zc/wjk/art/2024/art_6186304e164c4c4982904f8734983235.html"
+  },
+  {
+    "code": "JTG E50-2006",
+    "name": "公路工程土工合成材料试验规程",
+    "newCode": "JTG 3460-2026",
+    "newName": "公路工程土工合成材料试验规程",
+    "newPubDate": "2026-05-12",
+    "newImpDate": "2026-08-01",
+    "sourceUrl": "https://xxgk.mot.gov.cn/jigou/glj/202606/t20260602_4206738.html"
+  },
+  {
+    "code": "JTG/T D32-2012",
+    "name": "公路土工合成材料应用技术规范",
+    "newCode": "JTG/T 3332-2026",
+    "newName": "公路土工合成材料应用技术规范",
+    "newPubDate": "2026-04-24",
+    "newImpDate": "2026-07-01",
+    "sourceUrl": "https://xxgk.mot.gov.cn/jigou/glj/202605/t20260514_4205443.html"
+  },
+  {
+    "code": "JTG/T E61-2014",
+    "name": "公路路面技术状况自动化检测规程",
+    "newCode": "JTG/T 5212-2026",
+    "newName": "公路路面技术状况自动化检测规程",
+    "newPubDate": "2026-06-04",
+    "newImpDate": "2026-09-01",
+    "sourceUrl": "https://xxgk.mot.gov.cn/jigou/glj/202607/t20260710_4209312.html"
+  },
+  {
+    "code": "JTG/T J22-2008",
+    "name": "公路桥梁加固设计规范",
+    "newCode": "JTG/T 5431-2025",
+    "newName": "公路桥梁加固设计规范",
+    "newPubDate": "2025-12-16",
+    "newImpDate": "2026-04-01",
+    "sourceUrl": "https://xxgk.mot.gov.cn/2020/jigou/glj/202601/t20260105_4196388.html"
+  },
+  {
+    "code": "JTG/T J23-2008",
+    "name": "公路桥梁加固施工技术规范",
+    "newCode": "JTG/T 5531-2025",
+    "newName": "公路桥梁加固施工技术规范",
+    "newPubDate": "2025-12-16",
+    "newImpDate": "2026-04-01",
+    "sourceUrl": "https://xxgk.mot.gov.cn/2020/jigou/glj/202601/t20260105_4196388.html"
+  },
+  {
+    "code": "JTG D40-2011",
+    "name": "公路水泥混凝土路面设计规范",
+    "newCode": "JTG 3340-2026",
+    "newName": "公路水泥混凝土路面设计规范",
+    "newPubDate": "2026-06-24",
+    "newImpDate": "2026-10-01",
+    "sourceUrl": "https://xxgk.mot.gov.cn/jigou/glj/202608/t20260803_4211001.html"
+  },
+  {
+    "code": "JTG H12-2015",
+    "name": "公路隧道养护技术规范",
+    "newCode": "JTG 5130-2026",
+    "newName": "公路隧道养护技术规范",
+    "newPubDate": "2026-06-24",
+    "newImpDate": "2026-09-01",
+    "sourceUrl": "https://xxgk.mot.gov.cn/jigou/glj/202607/t20260714_4209592.html"
+  },
+  {
+    "code": "JTG/T F72-2011",
+    "name": "公路隧道交通工程与附属设施施工技术规范",
+    "newCode": "JTG/T 3661-2025",
+    "newName": "公路隧道交通工程与附属设施施工技术规范",
+    "newPubDate": "2025-01-03",
+    "newImpDate": "2025-04-01",
+    "sourceUrl": "https://xxgk.mot.gov.cn/2020/jigou/glj/202501/t20250123_4163054.html"
+  },
+  {
+    "code": "JTG/T C21-01-2005",
+    "name": "公路工程地质遥感勘察规范",
+    "newCode": "JTG/T 3221-01-2025",
+    "newName": "公路工程地质遥感勘察规范",
+    "newPubDate": "2025-06-23",
+    "newImpDate": "2025-10-01",
+    "sourceUrl": "https://xxgk.mot.gov.cn/jigou/glj/202507/t20250722_4172992.html"
+  },
+  {
+    "code": "JTG/T D33-2012",
+    "name": "公路排水设计规范",
+    "newCode": "JTG/T 3333-2026",
+    "newName": "公路排水设计规范",
+    "newPubDate": "2026-10-21",
+    "newImpDate": "2027-01-01",
+    "sourceUrl": "https://xxgk.mot.gov.cn/jigou/glj/202612/t20261209_4229545.html"
+  }
+]

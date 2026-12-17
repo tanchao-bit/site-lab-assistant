@@ -4,17 +4,24 @@
  const native=()=>window.plus||(window.parent!==window&&window.parent.plus);
  const shell=()=>{try{return window.parent.SiteLab;}catch{return null;}};
  const note=m=>{if(shell())shell().toast(m);else alert(m);};
+ if(window.parent.DesktopFiles&&window.parent.ReportExcel&&typeof window.zipStore==='function'){
+  const zip=window.zipStore;
+  window.zipStore=function(entries){
+   window.parent.ReportExcel.prepare(entries,shell().currentTool());
+   return zip(entries);
+  };
+ }
  // Preserve real units and table sequence columns; the numeric folder prefix is navigation metadata only.
  document.title=document.title.replace(/^\d+[、.．]\s*/,'');
  document.addEventListener('click',async e=>{const a=e.target.closest('a[href]');if(!a)return;const plus=native();if(!plus)return;if(/^https?:/.test(a.href)){e.preventDefault();plus.runtime.openURL(a.href);}},true);
  if(typeof window.XLSX!=='undefined'&&document.getElementById('apiBase')){
   window.applySuiteService=function(base,token){state.settings.apiBase=base;document.getElementById('apiBase').value=base;document.getElementById('apiToken').value=token;persist();};
-  const strip=document.createElement('div');strip.id='suiteConnectionNotice';strip.textContent='联网查新优先工标网；手机默认直接联网，电脑使用本机查询服务。未完成项可继续补查。';document.body.insertBefore(strip,document.body.firstChild);
+  const strip=document.createElement('div');strip.id='suiteConnectionNotice';strip.textContent=native()?'手机默认直接联网，未完成项可继续补查。':'优先核对官方来源，工标网仅补查。来源受限时保留结果并继续核对其余条目。';document.body.insertBefore(strip,document.body.firstChild);
   const originalGetApi=window.getApi;
   const isLocal=base=>{try{return ['localhost','127.0.0.1','[::1]'].includes(new URL(base).hostname);}catch{return false;}};
   window.getApi=function(){const configured=document.getElementById('apiBase').value.trim();if(native()&&(!configured||isLocal(configured)))return 'native-direct';if(isLocal(location.origin)&&(!configured||isLocal(configured)))return location.origin;return originalGetApi();};
   if(isLocal(document.getElementById('apiBase').value)){document.getElementById('apiBase').value='';state.settings.apiBase='';persist();}
-  window.NormAppBridge={printHTML:({html,title})=>window.parent.SiteReports.showHTML(html,title,document.baseURI),saveFile:({blob,name})=>shell()?shell().saveFile(blob,name):Promise.reject(Error('应用文件服务不可用'))};
+  window.NormAppBridge={printHTML:({html,title})=>window.parent.SiteReports.showHTML(html,title,document.baseURI,{word:!window.parent.DesktopFiles}),saveFile:({blob,name})=>shell()?shell().saveFile(blob,name):Promise.reject(Error('应用文件服务不可用'))};
   const originalLookup=window.streamLookup;
   const originalRequestApi=window.requestApi;
   window.requestApi=async function(endpoint,body,signal){

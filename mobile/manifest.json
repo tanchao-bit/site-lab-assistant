@@ -2,8 +2,8 @@
   "id": "H50B5AB11",
   "name": "工地试验助手",
   "version": {
-    "name": "1.2.3",
-    "code": 123
+    "name": "1.2.8",
+    "code": 128
   },
   "description": "现场检测、规范查新与材料试验工具合集",
   "launch_path": "index.html",

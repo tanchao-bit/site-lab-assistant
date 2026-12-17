@@ -491,11 +491,40 @@ body{background:#f2f6f5;color:#193b31;font-family:'Microsoft YaHei',sans-serif}
 function designRaw(){return Object.fromEntries([...document.querySelectorAll('input[id],select[id]')].map(e=>[e.id,e.type==='checkbox'?e.checked:e.value]));}
 saveData=function(){if(!designSaveOriginal())return false;try{const d=JSON.parse(localStorage.getItem('mixDesignData'));d._raw=designRaw();localStorage.setItem('mixDesignData',JSON.stringify(d));return true;}catch{return false;}};
 loadData=function(){const ok=designLoadOriginal();try{const d=JSON.parse(localStorage.getItem('mixDesignData'));if(d?._raw)for(const[k,v]of Object.entries(d._raw)){const e=document.getElementById(k);if(e)e.type==='checkbox'?e.checked=v:e.value=v;}}catch{}return ok;};
+function printConcreteDesign(){
+ if(!window.parent.SiteReports)return window.print();
+ const controls=[...document.querySelectorAll('.main-grid .form-group :is(input,select)')].filter(e=>!e.closest('.hidden'));
+ const invalid=controls.find(e=>!e.value.trim()||e.validity.badInput||e.validity.rangeOverflow||e.validity.rangeUnderflow);
+ if(invalid){invalid.focus();return alert('请先检查“'+invalid.closest('.form-group').querySelector('label').textContent.trim()+'”的输入值。');}
+ calculate();
+ const error=$('calcError').textContent.trim();
+ if(error||!$('resultsContent').querySelector('table'))return alert(error||'请先完成计算。');
+ const cleanText=s=>String(s).replace(/[\p{Extended_Pictographic}\uFE0F]/gu,'').trim();
+ const encode=s=>cleanText(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+ const params=controls.map(field=>{
+  const card=field.closest('.card'),title=card?.querySelector('.card-title')?.lastChild.textContent.trim()||'';
+  let label=field.closest('.form-group').querySelector('label').textContent.trim();
+  if(field.id.startsWith('stoneRatio'))label='分档'+(1+Number(field.id.slice(10)))+' 掺配比例 %';
+  else if(!/设计参数|分档/.test(title+label)&&!label.startsWith(title))label=title+' '+label;
+  const value=field.tagName==='SELECT'?field.selectedOptions[0].textContent:field.value;
+  return '<td>'+encode(label)+'</td><td>'+encode(value)+'</td>';
+ });
+ let table='<table class="parameters"><thead><tr><th>设计参数</th><th>取值</th><th>设计参数</th><th>取值</th></tr></thead><tbody>';
+ for(let i=0;i<params.length;i+=2)table+='<tr>'+params[i]+(params[i+1]||'<td></td><td></td>')+'</tr>';
+ const result=$('resultsContent').cloneNode(true);
+ result.querySelectorAll('td').forEach(c=>c.textContent=cleanText(c.textContent));
+ result.querySelectorAll('.alert').forEach(c=>c.textContent=cleanText(c.textContent));
+ const foot=result.querySelector('.step-flow');if(foot)foot.textContent=[...foot.children].map(c=>c.textContent).join('　');
+ const title='C'+$('grade').value+' 水泥混凝土配合比设计计算表';
+ const html='<!doctype html><html lang="zh-CN"><meta charset="utf-8"><title>'+title+'</title><style>'+
+  '@page{size:A4 portrait;margin:14mm}body{color:#162824;font:10pt/1.4 SimSun,serif;margin:0}h1{text-align:center;font-size:17pt;margin:0 0 5mm}h2{font-size:12pt;margin:4mm 0 2mm}table{border-collapse:collapse;table-layout:fixed;width:100%}th,td{border:1px solid #455954;padding:3pt 6pt;text-align:center;overflow-wrap:anywhere}th,tfoot{background:#edf3f1;font-weight:bold}.parameters th:nth-child(odd){width:30%}td:first-child,.parameters td:nth-child(3){text-align:left}.result-table th:first-child{width:43%}.result-table td:nth-child(2){text-align:right;padding-right:12pt}.alert,.step-flow{margin:2mm 0;line-height:1.5}.step-flow{font-size:9pt}.result-table{break-inside:avoid}tfoot{display:table-row-group}</style><body><h1>'+title+'</h1>'+table+'</tbody></table><h2>配合比计算结果</h2>'+result.innerHTML+'</body></html>';
+ window.parent.SiteReports.showHTML(html,title,document.baseURI);
+}
 function designHistory(){try{return JSON.parse(localStorage.getItem(designHistoryKey)||'[]')}catch{return[]}}
-function saveDesignRecord(){if(!saveData())return alert('保存失败，请检查浏览器存储空间。');const name=prompt('保存名称：',document.getElementById('grade').value+' 配合比设计');if(!name?.trim())return;const h=designHistory();h.unshift({id:Date.now().toString(36),name:name.trim(),time:new Date().toLocaleString('zh-CN'),data:JSON.parse(localStorage.getItem('mixDesignData'))});localStorage.setItem(designHistoryKey,JSON.stringify(h));alert('已保存到历史记录。');}
+async function saveDesignRecord(){if(!saveData())return alert('保存失败，请检查浏览器存储空间。');const name=await suitePrompt('保存名称：',document.getElementById('grade').value+' 配合比设计');if(!name?.trim())return;const h=designHistory();h.unshift({id:Date.now().toString(36),name:name.trim(),time:new Date().toLocaleString('zh-CN'),data:JSON.parse(localStorage.getItem('mixDesignData'))});localStorage.setItem(designHistoryKey,JSON.stringify(h));alert('已保存到历史记录。');}
 function openDesignHistory(){let dialog=document.getElementById('design-history');if(!dialog){dialog=document.createElement('dialog');dialog.id='design-history';document.body.append(dialog);}dialog.innerHTML='<div class="design-history-head"><h2>历史记录</h2><button type="button" onclick="document.getElementById(\'design-history\').close()">关闭</button></div>';const list=designHistory();for(const r of list){const row=document.createElement('div');row.className='design-history-row';const label=document.createElement('div');label.textContent=r.name+' · '+r.time;row.append(label);const load=document.createElement('button');load.textContent='载入';load.onclick=()=>{if(confirm('载入这条记录，替换当前界面？')){localStorage.setItem('mixDesignData',JSON.stringify(r.data));loadData();document.getElementById('resultsContent').innerHTML='';dialog.close();}};const del=document.createElement('button');del.textContent='删除';del.onclick=()=>{if(confirm('删除这条历史记录？')){localStorage.setItem(designHistoryKey,JSON.stringify(designHistory().filter(x=>x.id!==r.id)));openDesignHistory();}};row.append(load,del);dialog.append(row);}if(!list.length){const p=document.createElement('p');p.textContent='暂无历史记录';dialog.append(p);}if(!dialog.open)dialog.showModal();}
 resetData=function(){if(!confirm('清空当前录入数据？历史记录不受影响，材料类型和方法选择保留。'))return;document.querySelectorAll('input:not([type=checkbox]):not([type=radio])').forEach(e=>{if(!e.readOnly)e.value='';});document.getElementById('resultsContent').innerHTML='';saveData();};
-document.addEventListener('DOMContentLoaded',()=>{const old=[...document.querySelectorAll('button')].find(b=>b.textContent.includes('保存数据'));if(old){const parent=old.parentElement;parent.classList.add('design-main-actions');parent.innerHTML='<button class="btn-sm" onclick="saveDesignRecord()">保存</button><button class="btn-sm" onclick="openDesignHistory()">历史</button><button class="btn-sm" onclick="window.print()">报告 / 导出</button><button class="btn-sm" onclick="resetData()">清空</button>';}});
+document.addEventListener('DOMContentLoaded',()=>{const old=[...document.querySelectorAll('button')].find(b=>b.textContent.includes('保存数据'));if(old){const parent=old.parentElement;parent.classList.add('design-main-actions');parent.innerHTML='<button class="btn-sm" onclick="saveDesignRecord()">保存</button><button class="btn-sm" onclick="openDesignHistory()">历史</button><button class="btn-sm" onclick="printConcreteDesign()">报告 / 导出</button><button class="btn-sm" onclick="resetData()">清空</button>';}});
 let designTimer;for(const type of ['input','change'])document.addEventListener(type,()=>{clearTimeout(designTimer);designTimer=setTimeout(saveData,200);});window.addEventListener('pagehide',()=>saveData());window.addEventListener('beforeunload',()=>saveData());document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')saveData();});
 </script>
 </body>

@@ -1,3 +1,16 @@
 #reportViewer{position:fixed;inset:0;background:#e9eeec;z-index:99999;display:flex;flex-direction:column}#reportViewer[hidden]{display:none}#reportViewer>header{display:flex;align-items:center;gap:8px;padding:10px 12px;background:#18785e;color:white;flex:none}#reportViewer strong{margin-right:auto;font-size:15px}#reportViewer button{padding:9px 12px;border:0;border-radius:7px;background:white;color:#176e57;white-space:nowrap;font:14px sans-serif;cursor:pointer}.report-scroll{flex:1;overflow:auto;padding:12px}.report-holder{margin:0 auto;position:relative}.report-holder iframe{border:0;display:block;background:white;transform-origin:top left}.report-message{padding:8px 12px;min-height:20px;text-align:center;font:13px sans-serif}.report-open{overflow:hidden!important}@media print{body.report-open>#app,body.report-open>#launchScreen,body.report-open>#toast{display:none!important}body.report-open,#reportViewer,.report-scroll,.report-holder{position:static!important;display:block!important;height:auto!important;overflow:visible!important;padding:0!important;background:white!important}.report-holder iframe{transform:none!important;width:100%!important}#reportViewer>header,.report-message{display:none!important}}
 
 #imageSourcePicker{position:fixed;inset:0;z-index:100001;background:#0006;display:flex;align-items:flex-end;justify-content:center;padding:16px}.image-source-card{background:#fff;border-radius:18px;padding:20px;width:min(100%,440px);display:grid;gap:12px;color:#173b30}.image-source-card strong{text-align:center;padding-bottom:8px}.image-source-card button{background:#edf6f2;border:0;border-radius:10px;padding:15px;font:16px sans-serif;color:#18785e}.image-source-card button:last-child{background:#f3f3f3;color:#666}@media(max-width:600px){#reportViewer>header{flex-wrap:wrap;gap:6px}#reportViewer>header strong{flex-basis:100%}#reportViewer>header button{flex:1;padding:9px 5px;font-size:12px}}
+
+#reportViewer [hidden]{display:none!important}
+@media screen and (min-width:760px){
+ #reportViewer>header{padding:10px 20px;gap:10px;box-shadow:0 1px 5px #203e3524;z-index:1}
+ #reportViewer strong{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+ #reportViewer select{font:14px "Microsoft YaHei",sans-serif;color:#fff;background:#12674f;border:1px solid #ffffff70;border-radius:7px;padding:7px 10px;cursor:pointer}
+ #reportViewer button{font:14px "Microsoft YaHei",sans-serif;min-height:36px;padding:6px 17px}
+ #reportViewer button:hover:enabled{background:#e0f4ea}
+ #reportViewer button:disabled{cursor:progress;opacity:.72}
+ #reportViewer :is(button,select):focus-visible{outline:2px solid #ffe8a0;outline-offset:2px}
+ .report-holder iframe{box-shadow:0 3px 15px #173b3026}
+ .report-message:empty{min-height:0;padding:0}
+}

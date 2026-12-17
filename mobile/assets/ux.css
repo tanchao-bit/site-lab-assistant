@@ -4,3 +4,73 @@
 @media(orientation:landscape) and (max-height:500px){.tool-active .topbar{background:#18785e;color:white}.tool-active .topbar button{color:white}}
 
 .bottom-nav{grid-template-columns:repeat(3,1fr)!important}.tool-item .tool-open{width:100%}
+
+@media screen and (min-width:761px){
+ .suite-pc{--muted:#536e64;--line:#dce8e1}
+ .suite-pc :is(.card-count,.section-heading h2 span,.quick-card small,.category-card p,.card-arrow,.search-hint,#pageSubtitle){color:#567166}
+ .suite-pc .card-count,.suite-pc .quick-card small,.suite-pc .section-heading h2 span{font-size:12px}
+ .suite-pc .category-card p,.suite-pc .tool-open small{font-size:12px;line-height:1.65}
+ .suite-pc :is(.category-card,.quick-card,.tool-item){border-color:#dce7e1;transition:background-color .15s,border-color .15s,box-shadow .15s}
+ .suite-pc :is(.category-card,.quick-card,.tool-item):is(:hover,:focus-within){background:#fbfefc;border-color:#6bac94;box-shadow:0 4px 13px #194b3810;transform:none}
+ .suite-pc .tool-open:focus-visible{outline-offset:-3px}
+ .suite-pc .card-arrow{font-size:20px}
+ .suite-pc .search-box:focus-within{border-color:#259674;box-shadow:0 0 0 3px #18785e17}
+ .suite-pc .search-box input::placeholder{color:#667f75}
+ .suite-pc .search-hint{font-size:12px;white-space:nowrap;padding:3px 8px;background:#f5f9f7}
+ .suite-pc .search-wrap{margin-block:0 22px}
+ .suite-pc .tool-item,.suite-pc .category-card{scroll-margin-top:110px}
+}
+
+@media screen{
+ :root{--muted:#546f64;--line:#dbe7e0}
+ body{color:#193a31}
+ body :is(button,.tool-open,.category-card){touch-action:manipulation;-webkit-tap-highlight-color:#18785e18}
+ .topbar :is(.icon-button,.settings-shortcut),.bottom-nav button{min-width:40px;min-height:40px}
+ .search-box:focus-within{outline:2px solid #298166;outline-offset:1px}
+ .search-box input{font-size:15px;min-height:40px}
+ .search-box input::placeholder{color:#687d76}
+ .section-heading h2 span,.section-heading button,.quick-card small,.tool-open small,.section-heading>span{font-size:12px;color:#526d63}
+ #homeContent .category-card,.tool-item{border:1px solid #dae6e0}
+ #homeContent .category-card:active,.tool-open:active{background:#e0f1e8;border-color:#79b69c;transform:none}
+ .tool-item{scroll-margin-top:74px}
+ .tool-item .tool-open{line-height:1.45;text-align:left}
+ .tool-item .tool-open b{font-size:15px}
+ .tool-item .tool-open small{line-height:1.55}
+ .tool-active .top-left{min-width:0}
+ .tool-active #pageSubtitle{font-size:12px;line-height:1.25;opacity:.94;max-width:49vw}
+ .tool-active .topbar .top-right{flex:none;gap:6px}
+ .tool-active #toolBack{min-height:40px}
+ .bottom-nav{padding-bottom:env(safe-area-inset-bottom)}
+ .tool-active #toolFrame{display:block}
+ #sidebar{overscroll-behavior:contain}
+ .bottom-nav button.active{font-weight:650}
+ .workspace-record .button-row{row-gap:8px}
+}
+@media screen and (max-width:760px){
+ #homeContent .category-grid{gap:9px;grid-auto-rows:clamp(92px,calc((100dvh - 281px)/5),110px)}
+ #homeContent .category-card{min-width:0;padding:8px 5px;border-radius:13px}
+ #homeContent .category-card h3{font-size:13px;line-height:1.45;text-wrap:balance}
+ #homeContent .category-card .card-icon{height:34px;width:34px;margin:0 auto 6px}
+ #homeContent .section-heading h2,#searchArea h2{font-size:17px}
+ #searchArea .section-heading>span{font-size:12px}
+ #searchArea .tool-open{padding:12px 10px}
+ #main .search-box{min-height:46px}
+ #searchArea .tool-item .card-icon{flex-shrink:0}
+ .library-search{font-size:16px}
+}
+@media(max-width:359px){
+ #homeContent .category-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .tool-active #pageSubtitle{max-width:42vw}
+}
+@media(orientation:landscape) and (max-height:500px){
+ .tool-active #pageSubtitle{font-size:11px}
+ .tool-active .topbar{min-height:42px}
+ #homeContent .category-grid{grid-auto-rows:auto}
+}
+
+.mobile-card-name{display:none}
+@media screen and (max-width:760px){
+ .category-card .full-card-name{display:none}
+ .category-card .mobile-card-name{display:block;line-height:1.42}
+}
+@media (min-width:360px) and (max-width:390px){#homeContent .category-card .mobile-card-name{font-size:12px}}

@@ -1,10 +1,38 @@
-(()=>{'use strict';if(typeof window.streamLookup!=='function')return;
- const KEY='site-lab-norm-cache-v1',DAY=24*60*60*1000;let last=0;try{last=Number(sessionStorage.getItem('site-lab-query-last')||0);}catch{}
- const normalize=s=>String(s||'').toUpperCase().replace(/[\s—–－]/g,c=>/\s/.test(c)?'':'-');
- const delay=(ms,signal)=>new Promise((ok,no)=>{if(signal?.aborted)return no(new DOMException('已停止','AbortError'));const stop=()=>{clearTimeout(timer);signal?.removeEventListener('abort',stop);no(new DOMException('已停止','AbortError'));};const timer=setTimeout(()=>{signal?.removeEventListener('abort',stop);ok();},ms);signal?.addEventListener('abort',stop,{once:true});});
- const strip=document.getElementById('suiteConnectionNotice');const label=document.createElement('label');label.style.cssText='display:flex;gap:8px;align-items:center;min-height:38px';label.innerHTML='<input id="useRecentNormCache" type="checkbox" checked>复用 24 小时内已取得的有效结果（显示原查询时间）';strip?.append(label);
- function wrap(original){return async function(row,signal){let cache={};try{cache=JSON.parse(localStorage.getItem(KEY)||'{}');}catch{}const key=normalize(row.code)+'|'+normalize(row.name),hit=cache[key],now=Date.now();if(document.getElementById('useRecentNormCache')?.checked&&hit&&now-hit.at>=0&&now-hit.at<DAY){const result=structuredClone(hit.result);result.message=(result.message?result.message+'；':'')+'复用本机有效结果，原查询时间：'+new Date(hit.at).toLocaleString();window.logQuery?.('复用 '+row.code+' 的有效结果，来源日期：'+new Date(hit.at).toLocaleString(),'cache');return result;}
-  const wait=Math.max(0,3000-(Date.now()-last));if(wait){window.logQuery?.('等待查询间隔，减少连续访问','progress');await delay(wait,signal);}last=Date.now();try{sessionStorage.setItem('site-lab-query-last',String(last));}catch{}const r=await original(row,signal);
-  if(r.status&&!r.sourceRestricted&&!r.connectionBlocked&&!r.nameMismatch&&r.nameCheck!=='名称补查未完成'){cache[key]={at:Date.now(),result:r};const valid=Object.entries(cache).filter(([,v])=>Date.now()-v.at<DAY).sort((a,b)=>b[1].at-a[1].at).slice(0,300);try{localStorage.setItem(KEY,JSON.stringify(Object.fromEntries(valid)));}catch{window.logQuery?.('结果已取得，但本机缓存空间不足','warning');}}return r;};}
- window.SiteNormLookup={wrap};window.streamLookup=wrap(window.streamLookup);
+(()=>{'use strict';
+ // Only affect the visible list. Full ledger, saved history and exports retain their order.
+ const filter=$('resultFilter'),search=$('resultSearch'),status=$('filterStatus');
+ let shown=0,lastSession;
+ function match(d,q){
+  if(filter.value==='pending'&&d.status&&!needsSupplement(d))return false;
+  if(filter.value==='change'&&!d.upcoming&&!['updated','obsolete'].includes(d.status))return false;
+  if(filter.value==='name'&&!d.nameMismatch)return false;
+  return !q||[d.code,d.name,d.matchedName,d.matchedCode,d.newName,d.newCode].some(v=>batchName(v).includes(q));
+ }
+ function apply(indices){
+  if(state.sessionId!==lastSession){
+   search.value='';filter.value='';lastSession=state.sessionId;
+  }
+  const q=batchName(search.value),rows=$('checkList').rows;
+  if(!indices)shown=0;
+  for(const i of indices||state.session.keys()){
+   const row=rows[i];if(!row)continue;
+   if(indices&&row.dataset.shown==='1')shown--;
+   row.hidden=!match(state.session[i],q);
+   row.dataset.shown=row.hidden?'0':'1';
+   if(!row.hidden)shown++;
+  }
+  status.textContent=state.session.length&&(q||filter.value)?'已显示 '+shown+' / '+state.session.length+' 条，导出仍包含整份记录。':'';
+  $('resultTools').hidden=!state.session.length;
+  $('retryBtn').disabled=queryRunning||!state.session.some(d=>!d.status||needsSupplement(d));
+  $('manualBtn').disabled=queryRunning;
+  $('check').classList.toggle('running',queryRunning);
+ }
+ search.oninput=filter.onchange=()=>apply();
+ window.filterNormRows=apply;
+ window.closeMobilePanel=()=>{
+  if($('checkEditDialog').open){closeReview();return true;}
+  if($('editDialog').open){closeEdit();return true;}
+  return false;
+ };
+ apply();
 })();

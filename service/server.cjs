@@ -4,7 +4,7 @@ const {searchStandard}=require('./search.cjs');
 const {BUILD}=require('./service-control.cjs');
 function createApp(options={}){
  const token=options.token??process.env.NORM_API_TOKEN??'',origins=options.origins??(process.env.NORM_ALLOWED_ORIGINS||'').split(',').map(s=>s.trim()).filter(Boolean),lookup=options.lookup||searchStandard;
- const directory=options.directory||__dirname,control=options.control||(process.env.NORM_CONTROL_TOKEN?{token:process.env.NORM_CONTROL_TOKEN,instanceId:process.env.NORM_INSTANCE_ID}:null);let concurrent=0;const rates=new Map();
+ const directory=options.directory||__dirname,control=options.control||(process.env.NORM_CONTROL_TOKEN?{token:process.env.NORM_CONTROL_TOKEN,instanceId:process.env.NORM_INSTANCE_ID}:null);let concurrent=0;const rates=new Map(),runs=new Map();
  const files=new Set(['规范查新系统.html','assets/app.css','assets/app.js','assets/export.js','assets/xlsx.full.min.js','assets/icon.png','manifest.webmanifest','sw.js']);
  const types={'.html':'text/html; charset=utf-8','.css':'text/css; charset=utf-8','.js':'text/javascript; charset=utf-8','.png':'image/png','.webmanifest':'application/manifest+json'};
  const loopback=host=>['localhost','127.0.0.1','[::1]'].includes(host);
@@ -41,7 +41,17 @@ function createApp(options={}){
    const stream=data.stream===true;
    if(stream){res.writeHead(200,{'Content-Type':'application/x-ndjson; charset=utf-8','Cache-Control':'no-store','X-Accel-Buffering':'no'});res.flushHeaders();}
    const send=event=>{if(!res.destroyed)res.write(JSON.stringify(event)+'\n');};
-   try{const result=await lookup(data.code.trim(),data.name||'',controller.signal,undefined,stream?event=>send({type:'progress',...event}):undefined);if(!res.destroyed){if(stream){send({type:'result',result});res.end();}else json(200,result);}}catch(e){if(!res.destroyed){if(stream){send({type:'error',message:'查询服务暂不可用'});res.end();}else json(502,{error:'查询服务暂不可用'});}}finally{clearTimeout(timer);concurrent--;}
+   const runId=typeof data.runId==='string'&&/^[\w-]{1,80}$/.test(data.runId)?data.runId:'';
+   const batch=runs.get(runId)||{restricted:false};
+   if(data.skipCsres===true)batch.restricted=true;
+   if(runId&&!runs.has(runId)){
+    runs.set(runId,batch);
+    if(runs.size>256)runs.delete(runs.keys().next().value);
+   }
+   const progress=event=>{
+    if(stream)send({type:'progress',...event});
+   };
+   try{const result=await lookup(data.code.trim(),data.name||'',controller.signal,options.fetchPage,progress,batch);if(!res.destroyed){if(stream){send({type:'result',result});res.end();}else json(200,result);}}catch(e){if(!res.destroyed){if(stream){send({type:'error',message:'查询服务暂不可用'});res.end();}else json(502,{error:'查询服务暂不可用'});}}finally{clearTimeout(timer);concurrent--;}
    return;
   }
   if(!['GET','HEAD'].includes(req.method))return json(405,{error:'请求方法不支持'});

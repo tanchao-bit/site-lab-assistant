@@ -1,6 +1,6 @@
 {
   "name": "jc-sitelab",
-  "version": "1.2.4",
+  "version": "1.2.8",
   "description": "工地试验助手 Windows 桌面版",
   "main": "main.cjs",
   "author": "JC",
